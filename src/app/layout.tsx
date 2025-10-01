@@ -25,13 +25,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn(
-        "font-body antialiased bg-fixed bg-center bg-cover",
-        "bg-[url('https://images.unsplash.com/photo-1572282436346-ba26d3d31a24?q=80&w=2070&auto=format&fit=crop')]"
-        )}>
-        <div className="relative flex min-h-screen flex-col bg-background/95 backdrop-blur-sm">
-          <Header />
-          <main className="flex-1">{children}</main>
+      <body className={cn("font-body antialiased")}>
+        <div className="relative flex min-h-screen flex-col bg-background/95 bg-[url('https://images.unsplash.com/photo-1614728263952-84ea256ec677?q=80&w=2574&auto=format&fit=crop')] bg-cover bg-fixed bg-center">
+          <div className="relative flex min-h-screen flex-col bg-background/80 backdrop-blur-sm">
+            <Header />
+            <main className="flex-1">{children}</main>
+          </div>
         </div>
         <SOSButton />
         <Toaster />

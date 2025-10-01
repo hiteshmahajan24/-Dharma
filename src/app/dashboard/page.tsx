@@ -41,7 +41,7 @@ function QueueStatus() {
   ];
 
   return (
-    <Card className="w-full bg-gradient-to-br from-blue-50/10 via-purple-50/10 to-yellow-50/10 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-yellow-950/20 border-primary/20 backdrop-blur-sm">
+    <Card className="w-full bg-gradient-to-br from-blue-50/10 via-purple-50/10 to-yellow-50/10 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-yellow-950/20 border-primary/20 bg-card/80 backdrop-blur-sm">
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start">
           <div>
@@ -75,7 +75,7 @@ function QueueVisualization() {
     PlaceHolderImages.find((p) => p.id === 'avatar3'),
   ];
   return (
-    <Card className="bg-card/80 backdrop-blur-sm">
+    <Card className="bg-card/60 backdrop-blur-sm">
       <CardContent className="pt-6">
         <div className="relative flex items-center justify-between">
           <div className="flex items-center -space-x-4">
@@ -116,7 +116,7 @@ function SmartRerouting() {
   const [state, formAction] = useActionState(getSmartReroutingSuggestion, { status: 'idle' });
 
   return (
-    <Card className="flex flex-col bg-card/80 backdrop-blur-sm">
+    <Card className="flex flex-col bg-card/60 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Sparkles className="h-6 w-6 text-primary" />
@@ -206,7 +206,7 @@ export default function DashboardPage() {
           
           <TabsContent value="navigator" className="mt-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="bg-card/80 backdrop-blur-sm">
+              <Card className="bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner</CardTitle>
                 </CardHeader>
@@ -230,7 +230,7 @@ export default function DashboardPage() {
 
           <TabsContent value="explore" className="mt-6">
             <div className="space-y-8">
-                <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm">
+                <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm bg-card/60">
                     <CardHeader>
                         <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
                     </CardHeader>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
                 {attractions.map(attraction => {
                   const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
                   return (
-                    <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/80 backdrop-blur-sm">
+                    <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/60 backdrop-blur-sm">
                       {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video"/>}
                       <CardHeader>
                         <CardTitle className="font-headline">{attraction.name}</CardTitle>
@@ -266,7 +266,7 @@ export default function DashboardPage() {
 
           <TabsContent value="profile" className="mt-6">
              <div className="grid md:grid-cols-2 gap-8">
-                <Card className="bg-card/80 backdrop-blur-sm">
+                <Card className="bg-card/60 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><Users className="w-6 h-6 text-primary"/> My Group</CardTitle>
                     </CardHeader>
@@ -292,10 +292,10 @@ export default function DashboardPage() {
                         </CardContent>
                     </Card>
                  )}
-                 <Card className="bg-card/80 backdrop-blur-sm">
+                 <Card className="bg-card/60 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
-                    </CardHeader>
+                    </Header>
                      <CardContent>
                         <Alert variant="destructive">
                            <AlertCircle className="h-4 w-4"/>

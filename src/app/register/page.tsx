@@ -53,7 +53,7 @@ export default function RegisterPage() {
 
   return (
     <div className="container py-12 md:py-24 flex items-center justify-center">
-      <Card className="w-full max-w-lg shadow-2xl bg-card/80 backdrop-blur-sm">
+      <Card className="w-full max-w-lg shadow-2xl bg-card/60 backdrop-blur-sm">
         <CardHeader className="text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
               <Feather className="h-8 w-8 text-primary" />
