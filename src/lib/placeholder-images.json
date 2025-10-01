@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A serene view of a temple on the banks of the Ganges river.",
+      "imageUrl": "https://images.unsplash.com/photo-1717323821798-8cee2f6826ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZW1wbGUlMjBnYW5nZXN8ZW58MHx8fHwxNzU5MzM5MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple ganges"
+    },
+    {
+      "id": "attraction1",
+      "description": "A spiritual ceremony taking place at a ghat by the river.",
+      "imageUrl": "https://images.unsplash.com/photo-1667133196212-eba96a31539f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcGlyaXR1YWwlMjBjZXJlbW9ueXxlbnwwfHx8fDE3NTkzMzkxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spiritual ceremony"
+    },
+    {
+      "id": "attraction2",
+      "description": "A large, ancient banyan tree with sprawling roots.",
+      "imageUrl": "https://images.unsplash.com/photo-1422393682802-921122338109?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFueWFuJTIwdHJlZXxlbnwwfHx8fDE3NTkzMzkxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "banyan tree"
+    },
+    {
+      "id": "attraction3",
+      "description": "A bustling Indian market with colorful stalls.",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzM5MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian market"
+    },
+    {
+      "id": "map",
+      "description": "An illustrative map of a city area.",
+      "imageUrl": "https://images.unsplash.com/photo-1717700299588-ee73dc7de1fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2l0eSUyMG1hcHxlbnwwfHx8fDE3NTkyNzg0NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    },
+    {
+      "id": "avatar1",
+      "description": "Avatar for a user.",
+      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar2",
+      "description": "Avatar for another user.",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar3",
+      "description": "Avatar for a third user.",
+      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }

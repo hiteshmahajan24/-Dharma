@@ -1,0 +1,52 @@
+export const userQueueStatus = {
+  batchNumber: 128,
+  positionInQueue: 342,
+  currentZone: 'V', // V: Virtual, P: Physical, S: Special
+  eta: '25 mins',
+  gate: '3',
+  isSpecialAssistance: true,
+};
+
+export const nowServing = {
+  batchNumber: 115,
+};
+
+export const attractions = [
+  {
+    id: 'att1',
+    name: 'Ganga Aarti Ghat',
+    description: 'Witness the mesmerizing evening ceremony by the river.',
+    imageUrlId: 'attraction1',
+    congestion: 'Moderate',
+  },
+  {
+    id: 'att2',
+    name: 'Ancient Banyan Tree',
+    description: 'A serene and ancient spot perfect for quiet reflection.',
+    imageUrlId: 'attraction2',
+    congestion: 'Low',
+  },
+  {
+    id: 'att3',
+    name: 'Local Crafts Market',
+    description: 'Explore vibrant stalls with handmade goods and souvenirs.',
+    imageUrlId: 'attraction3',
+    congestion: 'High',
+  },
+];
+
+export const events = [
+    {
+        id: 'evt1',
+        title: 'Special Bhajan Sandhya',
+        time: '6:00 PM onwards',
+        location: 'Main Courtyard',
+        description: 'Join us for an evening of devotional songs.'
+    }
+]
+
+export const groupMembers = [
+    { name: 'R. Sharma', relation: 'Self' },
+    { name: 'S. Sharma', relation: 'Spouse' },
+    { name: 'A. Sharma', relation: 'Child' },
+];
