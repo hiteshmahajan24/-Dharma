@@ -27,9 +27,9 @@ export default function RootLayout({
       </head>
       <body className={cn(
         "font-body antialiased bg-fixed bg-center bg-cover",
-        "bg-[url('https://images.unsplash.com/photo-1621683446865-6b58833e21ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZWFjb2NrJTIwZmVhdGhlcnxlbnwwfHx8fDE3NTk0MTM0ODh8MA&ixlib=rb-4.1.0&q=80&w=1080')]"
+        "bg-[url('https://images.unsplash.com/photo-1542360253-23c2a0a25426?q=80&w=2070&auto=format&fit=crop')]"
         )}>
-        <div className="relative flex min-h-screen flex-col bg-background/90 backdrop-blur-sm">
+        <div className="relative flex min-h-screen flex-col bg-background/95 backdrop-blur-sm">
           <Header />
           <main className="flex-1">{children}</main>
         </div>
