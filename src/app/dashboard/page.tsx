@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useTransition } from 'react';
@@ -19,7 +20,7 @@ import {
   Warehouse,
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
-import type { SmartReroutingOutput } from '@/ai/flows/smart-rerouting-flow';
+import type { ActionState } from '@/app/actions';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -113,18 +114,13 @@ function QueueVisualization() {
   );
 }
 
-type ActionState = {
-  status: 'idle' | 'success' | 'error';
-  data?: SmartReroutingOutput;
-  message?: string;
-};
-
 function SmartRerouting() {
   const [state, setState] = useState<ActionState>({ status: 'idle' });
   const [isPending, startTransition] = useTransition();
 
   const handleSubmit = (formData: FormData) => {
     startTransition(async () => {
+      setState({ status: 'pending' });
       const result = await getSmartReroutingSuggestion({ status: 'idle' }, formData);
       setState(result);
     });
@@ -143,7 +139,7 @@ function SmartRerouting() {
       </CardHeader>
       <CardContent className="flex-grow flex flex-col justify-center">
         {state.status !== 'success' && (
-          <form action={handleSubmit}>
+          <form action={() => handleSubmit(new FormData())}>
             <Button type="submit" size="lg" className="w-full" disabled={isPending}>
               {isPending ? (
                 <>
@@ -180,7 +176,7 @@ function SmartRerouting() {
                 <p className="font-semibold flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" />Suggested Attractions</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedAttractions}</p>
             </div>
-            <form action={handleSubmit}>
+            <form action={() => handleSubmit(new FormData())}>
                  <Button type="submit" variant="outline" className="w-full mt-4" disabled={isPending}>
                     {isPending ? 'Analyzing...' : 'Recalculate Suggestion'}
                 </Button>
@@ -191,6 +187,7 @@ function SmartRerouting() {
     </Card>
   );
 }
+
 
 // --- Main Page ---
 
@@ -312,7 +309,7 @@ export default function DashboardPage() {
                      <Card className="bg-card/60 backdrop-blur-sm">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
-                        </Header>
+                        </CardHeader>
                          <CardContent>
                             <Alert variant="destructive">
                                <AlertCircle className="h-4 w-4"/>
@@ -330,3 +327,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
