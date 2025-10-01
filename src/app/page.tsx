@@ -54,7 +54,7 @@ export default function Home() {
                 Experience Tranquility, Not Queues.
               </h1>
               <p className="mt-6 text-xl leading-8 text-muted-foreground">
-                Project DHARMA transforms chaotic crowds into a predictable, comfortable flow, giving you the freedom to explore while you wait.
+                Dharma transforms chaotic crowds into a predictable, comfortable flow, giving you the freedom to explore while you wait.
               </p>
               <div className="mt-10 flex items-center justify-center md:justify-start gap-x-6">
                 <Button asChild size="lg" className="text-lg py-7 px-8">
@@ -75,7 +75,7 @@ export default function Home() {
                 Dignity, Fairness, and Tranquility
               </h2>
               <p className="mt-4 max-w-2xl mx-auto text-xl text-muted-foreground">
-                Core principles that guide the DHARMA Navigator.
+                Core principles that guide the Dharma app.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
