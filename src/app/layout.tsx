@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import SOSButton from '@/components/sos-button';
 import './globals.css';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'DHARMA Navigator',
@@ -24,8 +25,11 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased">
-        <div className="relative flex min-h-screen flex-col">
+      <body className={cn(
+        "font-body antialiased bg-fixed bg-center bg-cover",
+        "bg-[url('https://images.unsplash.com/photo-1621683446865-6b58833e21ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZWFjb2NrJTIwZmVhdGhlcnxlbnwwfHx8fDE3NTk0MTM0ODh8MA&ixlib=rb-4.1.0&q=80&w=1080')]"
+        )}>
+        <div className="relative flex min-h-screen flex-col bg-background/90 backdrop-blur-sm">
           <Header />
           <main className="flex-1">{children}</main>
         </div>

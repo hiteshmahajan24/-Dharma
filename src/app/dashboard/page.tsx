@@ -41,7 +41,7 @@ function QueueStatus() {
   ];
 
   return (
-    <Card className="w-full bg-gradient-to-br from-blue-50 via-purple-50 to-yellow-50 dark:from-blue-950/50 dark:via-purple-950/50 dark:to-yellow-950/50 border-primary/20">
+    <Card className="w-full bg-gradient-to-br from-blue-50/10 via-purple-50/10 to-yellow-50/10 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-yellow-950/20 border-primary/20 backdrop-blur-sm">
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start">
           <div>
@@ -75,7 +75,7 @@ function QueueVisualization() {
     PlaceHolderImages.find((p) => p.id === 'avatar3'),
   ];
   return (
-    <Card>
+    <Card className="bg-card/80 backdrop-blur-sm">
       <CardContent className="pt-6">
         <div className="relative flex items-center justify-between">
           <div className="flex items-center -space-x-4">
@@ -116,7 +116,7 @@ function SmartRerouting() {
   const [state, formAction] = useActionState(getSmartReroutingSuggestion, { status: 'idle' });
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col bg-card/80 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Sparkles className="h-6 w-6 text-primary" />
@@ -153,15 +153,15 @@ function SmartRerouting() {
         {state.status === 'success' && state.data && (
           <div className="space-y-4 text-sm">
             <h4 className="font-bold font-headline text-lg text-primary">AI Suggestion</h4>
-            <div className="p-4 bg-background rounded-lg border">
+            <div className="p-4 bg-background/80 rounded-lg border">
                 <p className="font-semibold flex items-center gap-2"><Lightbulb className="w-4 h-4 text-secondary" />Reasoning</p>
                 <p className="text-muted-foreground mt-1">{state.data.reasoning}</p>
             </div>
-            <div className="p-4 bg-background rounded-lg border">
+            <div className="p-4 bg-background/80 rounded-lg border">
                 <p className="font-semibold flex items-center gap-2"><Route className="w-4 h-4 text-secondary" />Suggested Route</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedRoute}</p>
             </div>
-            <div className="p-4 bg-background rounded-lg border">
+            <div className="p-4 bg-background/80 rounded-lg border">
                 <p className="font-semibold flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" />Suggested Attractions</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedAttractions}</p>
             </div>
@@ -189,7 +189,7 @@ export default function DashboardPage() {
         <QueueStatus />
         <QueueVisualization />
 
-        <Alert className="bg-accent/10 border-accent/20 text-accent-foreground">
+        <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
           <Feather className="h-5 w-5 !text-accent" />
           <AlertTitle className="font-headline text-accent">Divine Guidance</AlertTitle>
           <AlertDescription>
@@ -198,7 +198,7 @@ export default function DashboardPage() {
         </Alert>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-primary/5 dark:bg-primary/10">
+          <TabsList className="grid w-full grid-cols-3 bg-primary/5 dark:bg-primary/10 backdrop-blur-sm">
             <TabsTrigger value="navigator">Navigator</TabsTrigger>
             <TabsTrigger value="explore">Explore</TabsTrigger>
             <TabsTrigger value="profile">Profile & Support</TabsTrigger>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
           
           <TabsContent value="navigator" className="mt-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card>
+              <Card className="bg-card/80 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner</CardTitle>
                 </CardHeader>
@@ -230,7 +230,7 @@ export default function DashboardPage() {
 
           <TabsContent value="explore" className="mt-6">
             <div className="space-y-8">
-                <Card className="bg-gradient-to-r from-secondary/10 via-background to-accent/10">
+                <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
                     </CardHeader>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
                 {attractions.map(attraction => {
                   const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
                   return (
-                    <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
+                    <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/80 backdrop-blur-sm">
                       {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video"/>}
                       <CardHeader>
                         <CardTitle className="font-headline">{attraction.name}</CardTitle>
@@ -266,14 +266,14 @@ export default function DashboardPage() {
 
           <TabsContent value="profile" className="mt-6">
              <div className="grid md:grid-cols-2 gap-8">
-                <Card>
+                <Card className="bg-card/80 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><Users className="w-6 h-6 text-primary"/> My Group</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-3">
                            {groupMembers.map(member => (
-                             <li key={member.name} className="flex justify-between items-center p-3 bg-background rounded-lg border">
+                             <li key={member.name} className="flex justify-between items-center p-3 bg-background/80 rounded-lg border">
                                <span className="font-medium">{member.name}</span>
                                <Badge variant="outline">{member.relation}</Badge>
                              </li>
@@ -282,7 +282,7 @@ export default function DashboardPage() {
                     </CardContent>
                 </Card>
                  {userQueueStatus.isSpecialAssistance && (
-                    <Card className="border-primary bg-primary/10">
+                    <Card className="border-primary bg-primary/10 backdrop-blur-sm">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-3 text-primary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
                         </CardHeader>
@@ -292,7 +292,7 @@ export default function DashboardPage() {
                         </CardContent>
                     </Card>
                  )}
-                 <Card>
+                 <Card className="bg-card/80 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
                     </CardHeader>
