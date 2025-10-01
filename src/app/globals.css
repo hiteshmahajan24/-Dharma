@@ -10,9 +10,9 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 40 33% 97%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 215 80% 55%; /* Divine Blue */
+    --primary: 215 80% 55%;
     --primary-foreground: 45 90% 98%;
-    --secondary: 45 76% 62%; /* Radiant Gold */
+    --secondary: 45 76% 62%;
     --secondary-foreground: 45 90% 5%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
@@ -32,25 +32,25 @@
   }
  
   .dark {
-    --background: 220 30% 12%; /* Serene Dark Blue */
+    --background: 222 84% 4%; /* Deep Blue Night */
     --foreground: 210 40% 98%;
-    --card: 220 30% 15%;
+    --card: 222 84% 8%; /* Slightly Lighter Blue Card */
     --card-foreground: 210 40% 98%;
-    --popover: 220 30% 12%;
+    --popover: 222 84% 4%;
     --popover-foreground: 210 40% 98%;
-    --primary: 215 80% 65%; /* Divine Blue */
-    --primary-foreground: 45 90% 98%;
-    --secondary: 45 76% 62%; /* Radiant Gold */
-    --secondary-foreground: 45 90% 5%;
-    --muted: 220 30% 22%;
+    --primary: 45 76% 62%; /* Radiant Gold */
+    --primary-foreground: 355 90% 5%;
+    --secondary: 215 80% 65%; /* Divine Blue */
+    --secondary-foreground: 45 90% 98%;
+    --muted: 222 84% 12%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 215 80% 20%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 85.7% 97.3%;
-    --border: 220 30% 25%;
-    --input: 220 30% 25%;
-    --ring: 215 80% 65%;
+    --border: 222 84% 15%;
+    --input: 222 84% 15%;
+    --ring: 45 76% 62%;
   }
 }
 

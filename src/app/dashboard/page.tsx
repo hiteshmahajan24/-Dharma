@@ -31,8 +31,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
 
-// --- Sub-components for the Dashboard ---
-
 function QueueStatus() {
   const stats = [
     { name: 'Your Batch', value: userQueueStatus.batchNumber, icon: Users },
@@ -42,7 +40,7 @@ function QueueStatus() {
   ];
 
   return (
-    <Card className="w-full bg-gradient-to-br from-blue-50/10 via-purple-50/10 to-yellow-50/10 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-yellow-950/20 border-primary/20 bg-card/80 backdrop-blur-sm">
+    <Card className="w-full bg-card/80 backdrop-blur-sm border-primary/20">
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start">
           <div>
@@ -117,10 +115,10 @@ function SmartRerouting() {
   const [state, setState] = useState<ActionState>({ status: 'idle' });
   const [isPending, startTransition] = useTransition();
 
-  const handleSubmit = (formData: FormData) => {
+  const handleSubmit = () => {
     startTransition(async () => {
       setState({ status: 'pending' });
-      const result = await getSmartReroutingSuggestion({ status: 'idle' }, formData);
+      const result = await getSmartReroutingSuggestion({ status: 'idle' }, new FormData());
       setState(result);
     });
   };
@@ -138,7 +136,7 @@ function SmartRerouting() {
       </CardHeader>
       <CardContent className="flex-grow flex flex-col justify-center">
         {state.status !== 'success' && (
-          <form action={() => handleSubmit(new FormData())}>
+          <form action={handleSubmit}>
             <Button type="submit" size="lg" className="w-full" disabled={isPending}>
               {isPending ? (
                 <>
@@ -175,7 +173,7 @@ function SmartRerouting() {
                 <p className="font-semibold flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" />Suggested Attractions</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedAttractions}</p>
             </div>
-            <form action={() => handleSubmit(new FormData())}>
+            <form action={handleSubmit}>
                  <Button type="submit" variant="outline" className="w-full mt-4" disabled={isPending}>
                     {isPending ? 'Analyzing...' : 'Recalculate Suggestion'}
                 </Button>
@@ -214,13 +212,13 @@ function TravelPlanner() {
 function ExploreAttractions() {
   return (
     <div className="space-y-8">
-      <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm bg-card/60">
+      <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
               <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
           </CardHeader>
           <CardContent>
               {events.map(event => (
-                  <Alert key={event.id} className="bg-background/80 mb-4">
+                  <Alert key={event.id} className="bg-background/80 mb-4 border-primary/20">
                       <TempleIcon className="h-4 w-4 text-primary"/>
                       <AlertTitle>{event.title} - {event.time}</AlertTitle>
                       <AlertDescription>{event.description} at {event.location}.</AlertDescription>
@@ -268,13 +266,13 @@ function ProfileAndSupport() {
           </CardContent>
       </Card>
         {userQueueStatus.isSpecialAssistance && (
-          <Card className="border-primary bg-primary/10 backdrop-blur-sm">
+          <Card className="border-secondary bg-secondary/10 backdrop-blur-sm">
               <CardHeader>
-                  <CardTitle className="flex items-center gap-3 text-primary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
+                  <CardTitle className="flex items-center gap-3 text-secondary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                  <p className="text-primary-foreground/80 dark:text-primary/90">Special assistance is active for your group.</p>
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">Request Priority Service</Button>
+                  <p className="text-secondary-foreground/80 dark:text-secondary/90">Special assistance is active for your group.</p>
+                  <Button variant="secondary" className="w-full">Request Priority Service</Button>
               </CardContent>
           </Card>
         )}
@@ -294,8 +292,6 @@ function ProfileAndSupport() {
   );
 }
 
-// --- Main Dashboard Page ---
-
 export default function DashboardPage() {
   return (
     <div className="container mx-auto py-8">
@@ -304,8 +300,8 @@ export default function DashboardPage() {
         <QueueVisualization />
 
         <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
-          <Feather className="h-5 w-5 !text-accent" />
-          <AlertTitle className="font-headline text-accent">Divine Guidance</AlertTitle>
+          <Feather className="h-5 w-5 !text-accent-foreground" />
+          <AlertTitle className="font-headline text-accent-foreground">Divine Guidance</AlertTitle>
           <AlertDescription>
             Your darshan is now estimated at 3:40 PM due to a temporary rush—relax and explore nearby attractions!
           </AlertDescription>

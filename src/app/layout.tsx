@@ -26,7 +26,7 @@ export default function RootLayout({
         />
       </head>
       <body className={cn("font-body antialiased")}>
-        <div className="relative flex min-h-screen flex-col bg-background/95 bg-[url('https://images.unsplash.com/photo-1614728263952-84ea256ec677?q=80&w=2574&auto=format&fit=crop')] bg-cover bg-fixed bg-center">
+        <div className="relative flex min-h-screen flex-col bg-background/95 bg-[url('https://images.unsplash.com/photo-1542601907-4232BA2a5c9d?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-fixed bg-center">
           <div className="relative flex min-h-screen flex-col bg-background/80 backdrop-blur-sm">
             <Header />
             <main className="flex-1">{children}</main>

@@ -58,10 +58,10 @@ export default function Home() {
               </p>
               <div className="mt-10 flex items-center justify-center md:justify-start gap-x-6">
                 <Button asChild size="lg" className="text-lg py-7 px-8">
-                  <Link href="/register">New Registration</Link>
+                  <Link href="/register">Join Virtual Queue</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
-                  <Link href="/dashboard">Check Queue Status</Link>
+                  <Link href="/dashboard">Check My Status</Link>
                 </Button>
               </div>
             </div>

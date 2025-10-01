@@ -14,10 +14,10 @@ export default function Header() {
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
             <Button asChild variant="ghost">
-                <Link href="/dashboard">Dashboard</Link>
+                <Link href="/dashboard">My Dashboard</Link>
             </Button>
             <Button asChild>
-                <Link href="/register">Register</Link>
+                <Link href="/register">Join Queue</Link>
             </Button>
         </div>
       </div>
