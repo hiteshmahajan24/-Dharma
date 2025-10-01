@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
+import { Feather } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -52,10 +53,13 @@ export default function RegisterPage() {
 
   return (
     <div className="container py-12 md:py-24 flex items-center justify-center">
-      <Card className="w-full max-w-lg">
-        <CardHeader>
-          <CardTitle className="font-headline text-3xl">Virtual Queue Booking</CardTitle>
-          <CardDescription>Join the virtual queue to get your darshan time slot.</CardDescription>
+      <Card className="w-full max-w-lg shadow-2xl bg-card/80 backdrop-blur-sm">
+        <CardHeader className="text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+              <Feather className="h-8 w-8 text-primary" />
+          </div>
+          <CardTitle className="font-headline text-4xl">Virtual Queue Booking</CardTitle>
+          <CardDescription>Join the virtual queue to get your darshan time slot. A divine journey awaits.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -83,7 +87,7 @@ export default function RegisterPage() {
                       <Input type="number" min="1" max="10" {...field} />
                     </FormControl>
                     <FormDescription>
-                      Includes yourself.
+                      Includes yourself. Maximum 10 members.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -93,7 +97,7 @@ export default function RegisterPage() {
                 control={form.control}
                 name="specialAssistance"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-lg border p-4 bg-background/50 shadow-inner-sm">
                     <FormControl>
                       <Checkbox
                         checked={field.value}

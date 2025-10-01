@@ -32,10 +32,10 @@ export default function SOSButton() {
         <Button
           variant="destructive"
           size="icon"
-          className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50 animate-pulse"
+          className="fixed bottom-6 right-6 h-20 w-20 rounded-full shadow-2xl z-50 animate-pulse"
           aria-label="SOS Emergency Button"
         >
-          <Siren className="h-8 w-8" />
+          <Siren className="h-10 w-10" />
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
