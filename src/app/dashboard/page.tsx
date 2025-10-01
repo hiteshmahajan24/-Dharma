@@ -7,7 +7,7 @@ import {
   BarChart,
   ChevronRight,
   Clock,
-  HeartHand,
+  HeartHandshake,
   Lightbulb,
   Loader2,
   Map,
@@ -273,7 +273,7 @@ export default function DashboardPage() {
                  {userQueueStatus.isSpecialAssistance && (
                     <Card className="border-primary bg-primary/10">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-2 text-primary"><HeartHand className="w-5 h-5"/> Zone S Support</CardTitle>
+                            <CardTitle className="flex items-center gap-2 text-primary"><HeartHandshake className="w-5 h-5"/> Zone S Support</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <p className="text-primary-foreground/80">Special assistance is active for your group.</p>
