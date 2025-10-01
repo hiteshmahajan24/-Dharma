@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useActionState } from 'react';
+import { useState, useTransition } from 'react';
 import Image from 'next/image';
 import {
   AlertCircle,
@@ -19,6 +19,7 @@ import {
   Warehouse,
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
+import type { SmartReroutingOutput } from '@/ai/flows/smart-rerouting-flow';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -112,8 +113,22 @@ function QueueVisualization() {
   );
 }
 
+type ActionState = {
+  status: 'idle' | 'success' | 'error';
+  data?: SmartReroutingOutput;
+  message?: string;
+};
+
 function SmartRerouting() {
-  const [state, formAction] = useActionState(getSmartReroutingSuggestion, { status: 'idle' });
+  const [state, setState] = useState<ActionState>({ status: 'idle' });
+  const [isPending, startTransition] = useTransition();
+
+  const handleSubmit = (formData: FormData) => {
+    startTransition(async () => {
+      const result = await getSmartReroutingSuggestion({ status: 'idle' }, formData);
+      setState(result);
+    });
+  };
 
   return (
     <Card className="flex flex-col bg-card/60 backdrop-blur-sm">
@@ -128,9 +143,9 @@ function SmartRerouting() {
       </CardHeader>
       <CardContent className="flex-grow flex flex-col justify-center">
         {state.status !== 'success' && (
-          <form action={formAction}>
-            <Button type="submit" size="lg" className="w-full" disabled={state.status === 'pending'}>
-              {state.status === 'pending' ? (
+          <form action={handleSubmit}>
+            <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+              {isPending ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                   Analyzing...
@@ -165,9 +180,9 @@ function SmartRerouting() {
                 <p className="font-semibold flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" />Suggested Attractions</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedAttractions}</p>
             </div>
-            <form action={formAction}>
-                 <Button type="submit" variant="outline" className="w-full mt-4" disabled={state.status === 'pending'}>
-                    {state.status === 'pending' ? 'Analyzing...' : 'Recalculate Suggestion'}
+            <form action={handleSubmit}>
+                 <Button type="submit" variant="outline" className="w-full mt-4" disabled={isPending}>
+                    {isPending ? 'Analyzing...' : 'Recalculate Suggestion'}
                 </Button>
             </form>
           </div>
@@ -184,129 +199,133 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('navigator');
 
   return (
-    <div className="container mx-auto py-8">
-      <div className="space-y-8">
-        <QueueStatus />
-        <QueueVisualization />
+    <div className="relative flex min-h-screen flex-col bg-background/95 bg-[url('https://images.unsplash.com/photo-1542601907-4232BA2a5c9d?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-fixed bg-center">
+      <div className="relative flex min-h-screen flex-col bg-background/80 backdrop-blur-sm">
+        <div className="container mx-auto py-8">
+          <div className="space-y-8">
+            <QueueStatus />
+            <QueueVisualization />
 
-        <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
-          <Feather className="h-5 w-5 !text-accent" />
-          <AlertTitle className="font-headline text-accent">Divine Guidance</AlertTitle>
-          <AlertDescription>
-            Your darshan is now estimated at 3:40 PM due to a temporary rush—relax and explore nearby attractions!
-          </AlertDescription>
-        </Alert>
+            <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
+              <Feather className="h-5 w-5 !text-accent" />
+              <AlertTitle className="font-headline text-accent">Divine Guidance</AlertTitle>
+              <AlertDescription>
+                Your darshan is now estimated at 3:40 PM due to a temporary rush—relax and explore nearby attractions!
+              </AlertDescription>
+            </Alert>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-primary/5 dark:bg-primary/10 backdrop-blur-sm">
-            <TabsTrigger value="navigator">Navigator</TabsTrigger>
-            <TabsTrigger value="explore">Explore</TabsTrigger>
-            <TabsTrigger value="profile">Profile & Support</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="navigator" className="mt-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="bg-card/60 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {mapImage && (
-                    <Image
-                      src={mapImage.imageUrl}
-                      width={800}
-                      height={600}
-                      alt={mapImage.description}
-                      data-ai-hint={mapImage.imageHint}
-                      className="rounded-lg w-full aspect-[4/3] object-cover border-2 border-border"
-                    />
-                  )}
-                  <p className="text-muted-foreground text-sm mt-2">Map showing your location and points of interest.</p>
-                </CardContent>
-              </Card>
-              <SmartRerouting />
-            </div>
-          </TabsContent>
-
-          <TabsContent value="explore" className="mt-6">
-            <div className="space-y-8">
-                <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm bg-card/60">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-3 bg-primary/5 dark:bg-primary/10 backdrop-blur-sm">
+                <TabsTrigger value="navigator">Navigator</TabsTrigger>
+                <TabsTrigger value="explore">Explore</TabsTrigger>
+                <TabsTrigger value="profile">Profile & Support</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="navigator" className="mt-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  <Card className="bg-card/60 backdrop-blur-sm">
                     <CardHeader>
-                        <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
+                      <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        {events.map(event => (
-                            <Alert key={event.id} className="bg-background/80">
-                                <TempleIcon className="h-4 w-4 text-primary"/>
-                                <AlertTitle>{event.title} - {event.time}</AlertTitle>
-                                <AlertDescription>{event.description} at {event.location}.</AlertDescription>
-                            </Alert>
-                        ))}
+                      {mapImage && (
+                        <Image
+                          src={mapImage.imageUrl}
+                          width={800}
+                          height={600}
+                          alt={mapImage.description}
+                          data-ai-hint={mapImage.imageHint}
+                          className="rounded-lg w-full aspect-[4/3] object-cover border-2 border-border"
+                        />
+                      )}
+                      <p className="text-muted-foreground text-sm mt-2">Map showing your location and points of interest.</p>
                     </CardContent>
-                </Card>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {attractions.map(attraction => {
-                  const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
-                  return (
-                    <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/60 backdrop-blur-sm">
-                      {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video"/>}
-                      <CardHeader>
-                        <CardTitle className="font-headline">{attraction.name}</CardTitle>
-                        <Badge variant={attraction.congestion === 'Low' ? 'default' : attraction.congestion === 'Moderate' ? 'secondary' : 'destructive'} className="w-fit">{attraction.congestion} Congestion</Badge>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-muted-foreground text-sm">{attraction.description}</p>
-                      </CardContent>
-                    </Card>
-                  )
-                })}
-              </div>
-            </div>
-          </TabsContent>
+                  </Card>
+                  <SmartRerouting />
+                </div>
+              </TabsContent>
 
-          <TabsContent value="profile" className="mt-6">
-             <div className="grid md:grid-cols-2 gap-8">
-                <Card className="bg-card/60 backdrop-blur-sm">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Users className="w-6 h-6 text-primary"/> My Group</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <ul className="space-y-3">
-                           {groupMembers.map(member => (
-                             <li key={member.name} className="flex justify-between items-center p-3 bg-background/80 rounded-lg border">
-                               <span className="font-medium">{member.name}</span>
-                               <Badge variant="outline">{member.relation}</Badge>
-                             </li>
-                           ))}
-                        </ul>
-                    </CardContent>
-                </Card>
-                 {userQueueStatus.isSpecialAssistance && (
-                    <Card className="border-primary bg-primary/10 backdrop-blur-sm">
+              <TabsContent value="explore" className="mt-6">
+                <div className="space-y-8">
+                    <Card className="bg-gradient-to-r from-secondary/10 via-transparent to-accent/10 backdrop-blur-sm bg-card/60">
                         <CardHeader>
-                            <CardTitle className="flex items-center gap-3 text-primary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
+                            <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
                         </CardHeader>
-                        <CardContent className="space-y-3">
-                            <p className="text-primary-foreground/80 dark:text-primary/90">Special assistance is active for your group.</p>
-                            <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">Request Priority Service</Button>
+                        <CardContent>
+                            {events.map(event => (
+                                <Alert key={event.id} className="bg-background/80">
+                                    <TempleIcon className="h-4 w-4 text-primary"/>
+                                    <AlertTitle>{event.title} - {event.time}</AlertTitle>
+                                    <AlertDescription>{event.description} at {event.location}.</AlertDescription>
+                                </Alert>
+                            ))}
                         </CardContent>
                     </Card>
-                 )}
-                 <Card className="bg-card/60 backdrop-blur-sm">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
-                    </Header>
-                     <CardContent>
-                        <Alert variant="destructive">
-                           <AlertCircle className="h-4 w-4"/>
-                           <AlertTitle>Emergency Evacuation</AlertTitle>
-                           <AlertDescription>Follow the green-lit path to Exit Gate 4 immediately.</AlertDescription>
-                        </Alert>
-                     </CardContent>
-                 </Card>
-             </div>
-          </TabsContent>
-        </Tabs>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {attractions.map(attraction => {
+                      const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
+                      return (
+                        <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/60 backdrop-blur-sm">
+                          {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video"/>}
+                          <CardHeader>
+                            <CardTitle className="font-headline">{attraction.name}</CardTitle>
+                            <Badge variant={attraction.congestion === 'Low' ? 'default' : attraction.congestion === 'Moderate' ? 'secondary' : 'destructive'} className="w-fit">{attraction.congestion} Congestion</Badge>
+                          </CardHeader>
+                          <CardContent>
+                            <p className="text-muted-foreground text-sm">{attraction.description}</p>
+                          </CardContent>
+                        </Card>
+                      )
+                    })}
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="profile" className="mt-6">
+                 <div className="grid md:grid-cols-2 gap-8">
+                    <Card className="bg-card/60 backdrop-blur-sm">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2"><Users className="w-6 h-6 text-primary"/> My Group</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                               {groupMembers.map(member => (
+                                 <li key={member.name} className="flex justify-between items-center p-3 bg-background/80 rounded-lg border">
+                                   <span className="font-medium">{member.name}</span>
+                                   <Badge variant="outline">{member.relation}</Badge>
+                                 </li>
+                               ))}
+                            </ul>
+                        </CardContent>
+                    </Card>
+                     {userQueueStatus.isSpecialAssistance && (
+                        <Card className="border-primary bg-primary/10 backdrop-blur-sm">
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-3 text-primary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-3">
+                                <p className="text-primary-foreground/80 dark:text-primary/90">Special assistance is active for your group.</p>
+                                <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">Request Priority Service</Button>
+                            </CardContent>
+                        </Card>
+                     )}
+                     <Card className="bg-card/60 backdrop-blur-sm">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
+                        </Header>
+                         <CardContent>
+                            <Alert variant="destructive">
+                               <AlertCircle className="h-4 w-4"/>
+                               <AlertTitle>Emergency Evacuation</AlertTitle>
+                               <AlertDescription>Follow the green-lit path to Exit Gate 4 immediately.</AlertDescription>
+                            </Alert>
+                         </CardContent>
+                     </Card>
+                 </div>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
       </div>
     </div>
   );

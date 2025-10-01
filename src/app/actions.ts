@@ -3,7 +3,7 @@
 
 import { smartRerouting, type SmartReroutingInput, type SmartReroutingOutput } from '@/ai/flows/smart-rerouting-flow';
 
-type ActionState = {
+export type ActionState = {
   status: 'idle' | 'pending' | 'success' | 'error';
   data?: SmartReroutingOutput;
   message?: string;
