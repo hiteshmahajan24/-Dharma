@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useTransition } from 'react';
@@ -136,7 +135,12 @@ function SmartRerouting() {
       </CardHeader>
       <CardContent className="flex-grow flex flex-col justify-center">
         {state.status !== 'success' && (
-          <form action={handleSubmit}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSubmit();
+            }}
+          >
             <Button type="submit" size="lg" className="w-full" disabled={isPending}>
               {isPending ? (
                 <>
@@ -173,7 +177,12 @@ function SmartRerouting() {
                 <p className="font-semibold flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" />Suggested Attractions</p>
                 <p className="text-muted-foreground mt-1">{state.data.suggestedAttractions}</p>
             </div>
-            <form action={handleSubmit}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSubmit();
+              }}
+            >
                  <Button type="submit" variant="outline" className="w-full mt-4" disabled={isPending}>
                     {isPending ? 'Analyzing...' : 'Recalculate Suggestion'}
                 </Button>

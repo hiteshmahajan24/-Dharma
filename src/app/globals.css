@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 220 40% 10%;
-    --foreground: 210 40% 98%;
-    --card: 220 40% 14%;
-    --card-foreground: 210 40% 98%;
-    --popover: 220 40% 10%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 45 86% 62%;
-    --primary-foreground: 35 90% 10%;
-    --secondary: 215 80% 65%;
-    --secondary-foreground: 45 90% 98%;
-    --muted: 220 40% 20%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 215 40% 30%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 86% 97%;
-    --border: 220 40% 25%;
-    --input: 220 40% 25%;
-    --ring: 45 86% 62%;
+    --background: 49 100% 97%; /* Light, desaturated beige */
+    --foreground: 224 76% 15%; /* Deep Blue for text */
+    --card: 49 100% 99%;
+    --card-foreground: 224 76% 15%;
+    --popover: 49 100% 97%;
+    --popover-foreground: 224 76% 15%;
+    --primary: 45 86% 57%; /* Soft Gold */
+    --primary-foreground: 224 76% 10%;
+    --secondary: 205 60% 45%; /* Deep Blue accent */
+    --secondary-foreground: 49 100% 97%;
+    --muted: 49 50% 92%;
+    --muted-foreground: 224 40% 40%;
+    --accent: 49 40% 94%;
+    --accent-foreground: 224 76% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 60% 88%;
+    --input: 45 60% 88%;
+    --ring: 45 86% 57%;
     --radius: 0.8rem;
   }
  
   .dark {
-    --background: 222 84% 6%; /* Deep Blue Night */
-    --foreground: 210 40% 98%;
-    --card: 222 84% 10%; /* Slightly Lighter Blue Card */
-    --card-foreground: 210 40% 98%;
-    --popover: 222 84% 4%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 45 86% 62%; /* Radiant Gold */
-    --primary-foreground: 35 90% 5%;
-    --secondary: 215 80% 65%; /* Divine Blue */
-    --secondary-foreground: 45 90% 98%;
-    --muted: 222 84% 15%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 215 80% 25%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
-    --border: 222 84% 18%;
-    --input: 222 84% 18%;
-    --ring: 45 86% 62%;
+    --background: 224 76% 8%; /* Deepest Blue Night */
+    --foreground: 49 100% 97%; /* Light Beige Text */
+    --card: 224 76% 12%; /* Slightly lighter card background */
+    --card-foreground: 49 100% 97%;
+    --popover: 224 76% 8%;
+    --popover-foreground: 49 100% 97%;
+    --primary: 45 86% 57%; /* Soft Gold (#D4AF37) */
+    --primary-foreground: 224 76% 10%;
+    --secondary: 205 57% 41%; /* Deep Blue (#2E86AB) */
+    --secondary-foreground: 49 100% 97%;
+    --muted: 224 76% 18%;
+    --muted-foreground: 224 20% 65%;
+    --accent: 224 76% 22%;
+    --accent-foreground: 49 100% 97%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 224 76% 20%;
+    --input: 224 76% 20%;
+    --ring: 45 86% 57%;
   }
 }
 

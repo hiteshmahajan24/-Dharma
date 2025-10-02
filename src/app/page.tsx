@@ -68,7 +68,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="features" className="w-full py-20 md:py-32 bg-background/80">
+        <section id="features" className="w-full py-20 md:py-32">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
               <h2 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -80,7 +80,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
               {features.map((feature) => (
-                <Card key={feature.title} className="text-center bg-card/60 backdrop-blur-sm transition-all duration-300 hover:bg-card hover:shadow-2xl hover:-translate-y-2 hover:shadow-primary/20 border-primary/10">
+                <Card key={feature.title} className="text-center bg-card/80 backdrop-blur-sm transition-all duration-300 hover:bg-card hover:shadow-2xl hover:-translate-y-2 hover:shadow-primary/20 border-primary/10">
                   <CardHeader>
                     <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
                       {feature.icon}

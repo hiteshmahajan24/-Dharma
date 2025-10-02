@@ -26,8 +26,11 @@ export default function RootLayout({
         />
       </head>
       <body className={cn("font-body antialiased")}>
-        <div className="relative min-h-screen w-full bg-cover bg-fixed bg-center bg-[url('https://images.unsplash.com/photo-1542601907-4232BA2a5c9d?q=80&w=2670&auto=format&fit=crop')]">
-          <div className="relative flex min-h-screen flex-col bg-background/90 backdrop-blur-md">
+        <div className="relative min-h-screen w-full bg-cover bg-fixed bg-center bg-background">
+          {/* Peacock feather background texture */}
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1616353036429-f5295c5a0a95?q=80&w=2574&auto=format&fit=crop')] bg-repeat bg-blend-soft-light opacity-5"></div>
+          
+          <div className="relative flex min-h-screen flex-col z-10">
             <Header />
             <main className="flex-1">{children}</main>
           </div>

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { FeatherIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { Mountain } from 'lucide-react';
 
 export default function Header() {
   return (
