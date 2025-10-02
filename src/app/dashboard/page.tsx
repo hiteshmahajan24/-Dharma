@@ -220,45 +220,42 @@ function TravelPlanner() {
 
 function ExploreAttractions() {
   return (
-    <div className="space-y-8">
-      <Card className="bg-card/60 backdrop-blur-sm">
-          <CardHeader>
-              <CardTitle className="font-headline text-primary">Cultural & Informational Companion</CardTitle>
-          </CardHeader>
-          <CardContent>
-              {events.map(event => (
-                  <Alert key={event.id} className="bg-background/80 mb-4 border-primary/20">
-                      <TempleIcon className="h-4 w-4 text-primary"/>
-                      <AlertTitle>{event.title} - {event.time}</AlertTitle>
-                      <AlertDescription>{event.description} at {event.location}.</AlertDescription>
-                  </Alert>
-              ))}
-          </CardContent>
-      </Card>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {attractions.map(attraction => {
-        const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
-        return (
-          <Card key={attraction.id} className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 bg-card/60 backdrop-blur-sm">
-            {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video"/>}
-            <CardHeader>
-              <CardTitle className="font-headline">{attraction.name}</CardTitle>
-              <Badge variant={attraction.congestion === 'Low' ? 'default' : attraction.congestion === 'Moderate' ? 'secondary' : 'destructive'} className="w-fit">{attraction.congestion} Congestion</Badge>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">{attraction.description}</p>
-            </CardContent>
-          </Card>
-        )
-      })}
-    </div>
-  </div>
+    <Card className="bg-card/60 backdrop-blur-sm md:col-span-2">
+      <CardHeader>
+          <CardTitle className="font-headline text-primary">Explore Nearby</CardTitle>
+          <CardDescription>Discover cultural spots and events happening now.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {events.map(event => (
+            <Alert key={event.id} className="bg-background/80 mb-4 border-primary/20">
+                <TempleIcon className="h-4 w-4 text-primary"/>
+                <AlertTitle>{event.title} - {event.time}</AlertTitle>
+                <AlertDescription>{event.description} at {event.location}.</AlertDescription>
+            </Alert>
+        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+          {attractions.map(attraction => {
+            const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
+            return (
+              <div key={attraction.id} className="relative group overflow-hidden rounded-lg">
+                {img && <Image src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={400} height={300} className="object-cover aspect-video group-hover:scale-105 transition-transform duration-300"/>}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 p-4">
+                  <h3 className="font-semibold text-white font-headline">{attraction.name}</h3>
+                  <Badge variant={attraction.congestion === 'Low' ? 'default' : attraction.congestion === 'Moderate' ? 'secondary' : 'destructive'} className="mt-1 w-fit">{attraction.congestion} Congestion</Badge>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
 function ProfileAndSupport() {
   return (
-    <div className="grid md:grid-cols-2 gap-8">
+    <div className="space-y-8">
       <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
               <CardTitle className="flex items-center gap-2"><Users className="w-6 h-6 text-primary"/> My Group</CardTitle>
@@ -285,7 +282,7 @@ function ProfileAndSupport() {
               </CardContent>
           </Card>
         )}
-        <Card className="bg-card/60 backdrop-blur-sm md:col-span-2">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
               <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
           </CardHeader>
@@ -316,15 +313,16 @@ export default function DashboardPage() {
           </AlertDescription>
         </Alert>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <TravelPlanner />
-          <SmartRerouting />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <div className="lg:col-span-2 space-y-8">
+             <TravelPlanner />
+             <ExploreAttractions />
+          </div>
+          <div className="lg:col-span-1 space-y-8">
+            <SmartRerouting />
+            <ProfileAndSupport />
+          </div>
         </div>
-
-        <ExploreAttractions />
-        
-        <ProfileAndSupport />
-        
       </div>
     </div>
   );
