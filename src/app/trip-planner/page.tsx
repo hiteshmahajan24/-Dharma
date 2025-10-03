@@ -33,7 +33,7 @@ export default function TripPlannerPage() {
     setTimeout(() => {
         setStep('recommendation');
         setIsFindingTime(false);
-    }, 2000);
+    }, 500);
   };
 
   const today = new Date();
@@ -71,24 +71,26 @@ export default function TripPlannerPage() {
                       onClick={() => handleLocationSelect(loc.id)}
                       className="text-left rounded-lg overflow-hidden border-2 border-transparent hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 transform hover:-translate-y-1 block w-full"
                     >
-                      <Card className="overflow-hidden relative h-64 w-full">
-                        {img && (
-                          <>
-                            <Image
-                              src={img.imageUrl}
-                              alt={loc.name}
-                              data-ai-hint={img.imageHint}
-                              fill
-                              className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                          </>
-                        )}
-                        <CardHeader className="absolute bottom-0 left-0">
-                            <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
-                            <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
-                        </CardHeader>
-                      </Card>
+                      <div className="overflow-hidden relative h-64 w-full group">
+                        <Card className="overflow-hidden relative h-64 w-full">
+                            {img && (
+                            <>
+                                <Image
+                                src={img.imageUrl}
+                                alt={loc.name}
+                                data-ai-hint={img.imageHint}
+                                fill
+                                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                            </>
+                            )}
+                             <CardHeader className="absolute bottom-0 left-0">
+                                <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
+                                <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
+                            </CardHeader>
+                        </Card>
+                      </div>
                     </button>
                   );
                 })}
