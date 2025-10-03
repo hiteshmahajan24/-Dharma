@@ -17,12 +17,6 @@ export default function Header() {
             <Link href="/dashboard" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
                 Dashboard
             </Link>
-            <Link href="/day-planner" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                Day Planner
-            </Link>
-             <Link href="/trip-planner" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                Trip Planner
-            </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <Button asChild>
