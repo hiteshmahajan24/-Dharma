@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -20,7 +21,9 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { Feather, Loader2, Phone } from 'lucide-react';
+import { Feather, Loader2, PartyPopper, ArrowRight } from 'lucide-react';
+import { userQueueStatus } from '@/lib/data';
+import Link from 'next/link';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -38,6 +41,7 @@ export default function RegisterPage() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -74,7 +78,7 @@ export default function RegisterPage() {
               title: "Registration Successful!",
               description: `Welcome, ${values.name}. You have been added to the virtual queue.`,
             });
-            router.push('/dashboard');
+            setBookingConfirmed(true);
         }, 1500);
     });
   }
@@ -86,120 +90,148 @@ export default function RegisterPage() {
     <div className="container py-12 md:py-24 flex items-center justify-center">
       <Card className="w-full max-w-lg shadow-2xl bg-card/80 backdrop-blur-sm border-primary/20">
         <CardHeader className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
-              <Feather className="h-8 w-8 text-primary" />
-          </div>
-          <CardTitle className="font-headline text-4xl">Virtual Queue Booking</CardTitle>
-          <CardDescription>Join the virtual queue to get your darshan time slot. A divine journey awaits.</CardDescription>
+           {!bookingConfirmed ? (
+             <>
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+                    <Feather className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="font-headline text-4xl">Virtual Queue Booking</CardTitle>
+                <CardDescription>Join the virtual queue to get your darshan time slot. A divine journey awaits.</CardDescription>
+             </>
+           ) : (
+            <>
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+                    <PartyPopper className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="font-headline text-4xl">Booking Confirmed!</CardTitle>
+                <CardDescription>Your spot in the virtual queue is secured. Your estimated darshan time is around <span className="font-bold text-primary">{userQueueStatus.eta}</span>.</CardDescription>
+            </>
+           )}
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name (Group Head)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g. Ramesh Kumar" {...field} disabled={isOtpSent}/>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="space-y-2">
-                 <FormField
-                    control={form.control}
-                    name="mobile"
-                    render={({ field }) => (
+          {!bookingConfirmed ? (
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Mobile Number</FormLabel>
-                        <div className="flex items-center gap-2">
-                            <FormControl>
-                                <Input type="tel" placeholder="e.g. 9876543210" {...field} disabled={isOtpSent} />
-                            </FormControl>
-                            <Button 
-                                type="button" 
-                                variant="outline" 
-                                onClick={handleSendOtp} 
-                                disabled={!isMobileValid || isPending || isOtpSent}
-                            >
-                                {isPending && !isOtpSent ? <Loader2 className="h-4 w-4 animate-spin"/> : 'Send OTP'}
-                            </Button>
-                        </div>
-                        <FormMessage />
+                      <FormLabel>Full Name (Group Head)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g. Ramesh Kumar" {...field} disabled={isOtpSent}/>
+                      </FormControl>
+                      <FormMessage />
                     </FormItem>
-                    )}
+                  )}
                 />
-                {isOtpSent && (
-                    <FormField
-                        control={form.control}
-                        name="otp"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Enter OTP</FormLabel>
-                            <FormControl>
-                                <Input placeholder="6-digit OTP" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-                )}
-              </div>
 
-              <FormField
-                control={form.control}
-                name="groupSize"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Number of People in Group</FormLabel>
-                    <FormControl>
-                      <Input type="number" min="1" max="10" {...field} />
-                    </FormControl>
-                    <FormDescription>
-                      Includes yourself. Maximum 10 members.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="specialAssistance"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-lg border p-4 bg-background/50 shadow-inner-sm border-primary/20">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
+                <div className="space-y-2">
+                   <FormField
+                      control={form.control}
+                      name="mobile"
+                      render={({ field }) => (
+                      <FormItem>
+                          <FormLabel>Mobile Number</FormLabel>
+                          <div className="flex items-center gap-2">
+                              <FormControl>
+                                  <Input type="tel" placeholder="e.g. 9876543210" {...field} disabled={isOtpSent} />
+                              </FormControl>
+                              <Button 
+                                  type="button" 
+                                  variant="outline" 
+                                  onClick={handleSendOtp} 
+                                  disabled={!isMobileValid || isPending || isOtpSent}
+                              >
+                                  {isPending && !isOtpSent ? <Loader2 className="h-4 w-4 animate-spin"/> : 'Send OTP'}
+                              </Button>
+                          </div>
+                          <FormMessage />
+                      </FormItem>
+                      )}
+                  />
+                  {isOtpSent && (
+                      <FormField
+                          control={form.control}
+                          name="otp"
+                          render={({ field }) => (
+                          <FormItem>
+                              <FormLabel>Enter OTP</FormLabel>
+                              <FormControl>
+                                  <Input placeholder="6-digit OTP" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                          </FormItem>
+                          )}
                       />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel>
-                        Request Special Assistance (Zone S)
-                      </FormLabel>
+                  )}
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="groupSize"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Number of People in Group</FormLabel>
+                      <FormControl>
+                        <Input type="number" min="1" max="10" {...field} />
+                      </FormControl>
                       <FormDescription>
-                        For seniors or differently-abled devotees requiring priority service.
+                        Includes yourself. Maximum 10 members.
                       </FormDescription>
-                    </div>
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="w-full" size="lg" disabled={!isOtpSent || isVerifying || (form.watch('otp')?.length ?? 0) < 6}>
-                 {isVerifying ? (
-                    <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Verifying & Registering...
-                    </>
-                  ) : (
-                    'Get Token'
-                )}
-              </Button>
-            </form>
-          </Form>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="specialAssistance"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-lg border p-4 bg-background/50 shadow-inner-sm border-primary/20">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>
+                          Request Special Assistance (Zone S)
+                        </FormLabel>
+                        <FormDescription>
+                          For seniors or differently-abled devotees requiring priority service.
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full" size="lg" disabled={!isOtpSent || isVerifying || (form.watch('otp')?.length ?? 0) < 6}>
+                   {isVerifying ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Verifying & Registering...
+                      </>
+                    ) : (
+                      'Get Token'
+                  )}
+                </Button>
+              </form>
+            </Form>
+          ) : (
+            <div className="text-center space-y-4">
+                <p>What would you like to do next?</p>
+                <Button asChild size="lg" className="w-full">
+                    <Link href="/trip-planner">
+                        Plan My Day <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full" size="lg">
+                    <Link href="/dashboard">
+                        Go to Dashboard
+                    </Link>
+                </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
