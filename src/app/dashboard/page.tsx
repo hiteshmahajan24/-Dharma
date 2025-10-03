@@ -19,6 +19,7 @@ import {
   Warehouse,
   Footprints,
   CalendarDays,
+  Globe,
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
 import type { ActionState } from '@/app/actions';
@@ -30,9 +31,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
+import { attractions, events, groupMembers, nowServing, userQueueStatus, pilgrimageLocations } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
 import { Progress } from '@/components/ui/progress';
+import { cn } from '@/lib/utils';
 
 
 function QueueStatus() {
@@ -220,6 +222,59 @@ function TripPlannerCard() {
   );
 }
 
+const locationMapUrls = {
+  dwarka: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60045.63152658838!2d68.93923234979104!3d22.24891404134882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sDwarkadhish%20Temple%20OR%20Gomti%20Ghat%20OR%20Nageshwar%20Jyotirlinga%20OR%20Bet%20Dwarka!5e0!3m2!1sen!2sin!4v1759600127027!5m2!1sen!2sin',
+  somnath: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d30010.793833443345!2d70.3853113941455!3d20.89315699943265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sSomnath%20Temple!5e0!3m2!1sen!2sin!4v1759600216773!5m2!1sen!2sin',
+  ambaji: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d36369.37920150904!2d72.8336585474934!3d24.33144987723908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAmbaji%20Temple!5e0!3m2!1sen!2sin!4v1759600251781!5m2!1sen!2sin',
+  pavagadh: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d14748.810534571691!2d73.51139709923362!3d22.478704449831966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sKalika%20Mata%20Temple%2C%20Pavagadh!5e0!3m2!1sen!2sin!4v1759600282121!5m2!1sen!2sin',
+};
+
+type LocationId = keyof typeof locationMapUrls;
+
+function InteractiveMapPlanner() {
+  const [selectedLocation, setSelectedLocation] = useState<LocationId>('dwarka');
+  
+  return (
+    <Card className="bg-card/60 backdrop-blur-sm">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Globe className="w-6 h-6 text-primary" />
+          Pilgrimage Map Explorer
+        </CardTitle>
+        <CardDescription>
+          Select a pilgrimage site to view key temples and locations on the map.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {pilgrimageLocations.map((location) => (
+            <Button
+              key={location.id}
+              variant={selectedLocation === location.id ? 'default' : 'outline'}
+              onClick={() => setSelectedLocation(location.id as LocationId)}
+            >
+              {location.name.split(',')[0]}
+            </Button>
+          ))}
+        </div>
+        <div className="aspect-video w-full overflow-hidden rounded-lg border-2 border-primary/20 bg-muted">
+          <iframe
+            src={locationMapUrls[selectedLocation]}
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={false}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="opacity-90"
+          ></iframe>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+
 function ExploreAttractions() {
   return (
     <Card className="bg-card/60 backdrop-blur-sm md:col-span-2">
@@ -318,6 +373,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           <div className="lg:col-span-2 space-y-8">
              <TripPlannerCard />
+             <InteractiveMapPlanner />
              <ExploreAttractions />
           </div>
           <div className="lg:col-span-1 space-y-8">
@@ -329,3 +385,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
