@@ -74,8 +74,9 @@ export const events = [
     }
 ]
 
+// This is now example data of what would be captured from the form.
+// In a real app, this would come from a database after user registration.
 export const groupMembers = [
     { name: 'R. Sharma', relation: 'Self' },
     { name: 'S. Sharma', relation: 'Spouse' },
-    { name: 'A. Sharma', relation: 'Child' },
 ];

@@ -2,10 +2,10 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useFieldArray } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,9 +21,16 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { Feather, Loader2, PartyPopper, ArrowRight } from 'lucide-react';
+import { Feather, Loader2, PartyPopper, ArrowRight, UserPlus, Trash2 } from 'lucide-react';
 import { userQueueStatus, pilgrimageLocations } from '@/lib/data';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
+
+const memberSchema = z.object({
+    name: z.string().min(2, "Name must be at least 2 characters."),
+    relation: z.string().min(2, "Please enter a relation."),
+    aadhar: z.string().optional(),
+});
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -33,6 +40,7 @@ const formSchema = z.object({
   otp: z.string().length(6, { message: 'OTP must be 6 digits.' }).optional(),
   groupSize: z.coerce.number().min(1, 'Group must have at least 1 person.').max(10, 'Group size cannot exceed 10.'),
   specialAssistance: z.boolean().default(false).optional(),
+  members: z.array(memberSchema).optional(),
 });
 
 export default function RegisterPage() {
@@ -50,8 +58,31 @@ export default function RegisterPage() {
       mobile: '',
       groupSize: 1,
       specialAssistance: false,
+      members: [],
     },
   });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "members"
+  });
+
+  const groupSize = form.watch('groupSize');
+
+  useEffect(() => {
+    const currentMembers = fields.length;
+    const targetMembers = groupSize > 1 ? groupSize - 1 : 0;
+
+    if (currentMembers < targetMembers) {
+        for(let i = currentMembers; i < targetMembers; i++) {
+            append({ name: '', relation: '', aadhar: ''});
+        }
+    } else if (currentMembers > targetMembers) {
+        for(let i = currentMembers; i > targetMembers; i--) {
+            remove(i - 1);
+        }
+    }
+  }, [groupSize, fields.length, append, remove]);
 
   const handleSendOtp = () => {
     startTransition(() => {
@@ -187,6 +218,55 @@ export default function RegisterPage() {
                     </FormItem>
                   )}
                 />
+                
+                {fields.length > 0 && (
+                    <div className="space-y-6">
+                        <Separator/>
+                        <div className="space-y-2">
+                            <h3 className="font-medium">Group Member Details (Optional)</h3>
+                            <p className="text-sm text-muted-foreground">Add details for other members in your group.</p>
+                        </div>
+                        {fields.map((field, index) => (
+                            <div key={field.id} className="p-4 border rounded-lg bg-background/50 space-y-4">
+                                <h4 className="font-semibold">Member {index + 2}</h4>
+                                <FormField
+                                    control={form.control}
+                                    name={`members.${index}.name`}
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Name</FormLabel>
+                                            <FormControl><Input placeholder="Full Name" {...field} /></FormControl>
+                                            <FormMessage/>
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name={`members.${index}.relation`}
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Relation</FormLabel>
+                                            <FormControl><Input placeholder="e.g., Spouse, Child, Parent" {...field} /></FormControl>
+                                            <FormMessage/>
+                                        </FormItem>
+                                    )}
+                                />
+                                <FormField
+                                    control={form.control}
+                                    name={`members.${index}.aadhar`}
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Aadhaar Number (Optional)</FormLabel>
+                                            <FormControl><Input placeholder="12-digit number" {...field} /></FormControl>
+                                            <FormMessage/>
+                                        </FormItem>
+                                    )}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                )}
+                
                 <FormField
                   control={form.control}
                   name="specialAssistance"
