@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Playfair_Display, PT_Sans } from 'next/font/google';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import SOSButton from '@/components/sos-button';
@@ -6,6 +7,19 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { userQueueStatus } from '@/lib/data';
 import { LanguageProvider } from '@/context/language-context';
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-playfair-display',
+});
+
+const ptSans = PT_Sans({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-pt-sans',
+});
 
 export const metadata: Metadata = {
   title: 'Dharma',
@@ -20,14 +34,9 @@ export default function RootLayout({
   const showSOSButton = userQueueStatus.currentZone === 'P' || userQueueStatus.currentZone === 'S';
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={cn('dark', playfairDisplay.variable, ptSans.variable)}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
+        {/* Font links are removed from here and handled by next/font */}
       </head>
       <body className={cn("font-body antialiased")}>
         <LanguageProvider>
