@@ -9,6 +9,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BrainCircuit, Bot, Users, LayoutDashboard } from 'lucide-react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { useLanguage } from '@/context/language-context';
+import { FeatherIcon } from '@/components/icons';
 
 const pageContent = {
   en: {
@@ -209,7 +210,10 @@ export default function Home() {
                   <Link href="/trip-planner">{content.planButton}</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
-                  <Link href="/dashboard">{content.dashboardButton}</Link>
+                  <Link href="/dashboard" className="flex items-center gap-2">
+                    {content.dashboardButton}
+                    <FeatherIcon className="w-5 h-5 text-primary animate-glow" />
+                  </Link>
                 </Button>
               </div>
             </div>
