@@ -74,9 +74,9 @@
     },
     {
       "id": "feather",
-      "description": "A view of the Dwarka temple.",
-      "imageUrl": "https://images.unsplash.com/photo-1624030275207-77bac1c83be3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkd2Fya2F8ZW58MHx8fHwxNzU5NDE0Mjk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dwarka temple"
+      "description": "A vibrant and colorful peacock feather.",
+      "imageUrl": "https://images.unsplash.com/photo-1574056828551-f2d12fde7657?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZWFjb2NrJTIwZmVhdGhlcnxlbnwwfHx8fDE3NTk5NTg0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "peacock feather"
     }
   ]
 }

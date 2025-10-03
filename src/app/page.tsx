@@ -215,9 +215,9 @@ export default function Home() {
                         src={featherImage.imageUrl}
                         alt={featherImage.description}
                         data-ai-hint={featherImage.imageHint}
-                        width={100}
-                        height={100}
-                        className="absolute -top-8 -right-8 w-24 h-auto object-contain transform -rotate-45 opacity-70 group-hover:opacity-100 transition-opacity animate-glow z-0"
+                        width={150}
+                        height={150}
+                        className="absolute -top-12 -right-16 w-36 h-auto object-contain transform -rotate-45 opacity-70 group-hover:opacity-100 transition-opacity animate-glow z-0"
                      />
                   )}
                   <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50 relative z-10">
