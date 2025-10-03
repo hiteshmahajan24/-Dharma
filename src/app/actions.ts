@@ -57,13 +57,35 @@ export async function getItinerary(
   prevState: ItineraryActionState,
   formData: FormData
 ): Promise<ItineraryActionState> {
-  const preferences = formData.get('preferences') as string;
+  
+  const interests = formData.getAll('interests');
+  const pace = formData.get('pace');
+  const lunchTime = formData.get('lunchTime');
+  const otherPreferences = formData.get('otherPreferences');
+
+  let preferences = 'User preferences: ';
+  if (interests.length > 0) {
+    preferences += `Interested in ${interests.join(', ')}. `;
+  }
+  if (pace) {
+    preferences += `Prefers a ${pace} pace. `;
+  }
+  if (lunchTime) {
+    preferences += `Preferred lunch time is around ${lunchTime}. `;
+  }
+  if(otherPreferences) {
+    preferences += `Other notes: ${otherPreferences}.`;
+  }
+  if (preferences === 'User preferences: ') {
+    preferences = 'No specific preferences provided.';
+  }
+
 
   try {
     // For demo purposes, we are hardcoding some inputs.
     // In a real app, this would come from user data.
     const input: GenerateItineraryInput = {
-      preferences: preferences || 'No specific preferences.',
+      preferences: preferences,
       darshanTime: '3:00 PM - 4:00 PM',
       attractions: `
         - Dwarkadhish Temple: Main temple, central point.
@@ -73,6 +95,10 @@ export async function getItinerary(
         - Bet Dwarka: Island said to be Krishna's original residence. Requires ferry.
         - Sudama Setu: Pedestrian bridge with great views.
         - Local Market: For shopping and local food.
+        - Sunrise Point: Scenic spot for morning views.
+        - Sunset Point: Scenic spot for evening views.
+        - Dwarka Beach: For relaxation.
+        - Gopi Talav: A lake with historical and religious significance.
       `,
     };
 
