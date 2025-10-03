@@ -221,7 +221,7 @@ export default function RegisterPage() {
             <div className="text-center space-y-4">
                 <p>What would you like to do next?</p>
                 <Button asChild size="lg" className="w-full">
-                    <Link href="/trip-planner">
+                    <Link href="/day-planner">
                         Plan My Day <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                 </Button>

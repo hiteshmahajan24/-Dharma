@@ -2,17 +2,18 @@
 'use server';
 
 import { smartRerouting, type SmartReroutingInput, type SmartReroutingOutput } from '@/ai/flows/smart-rerouting-flow';
+import { generateItinerary, type GenerateItineraryInput, type GenerateItineraryOutput } from '@/ai/flows/generate-itinerary-flow';
 
-export type ActionState = {
+export type SmartReroutingActionState = {
   status: 'idle' | 'pending' | 'success' | 'error';
   data?: SmartReroutingOutput;
   message?: string;
 };
 
 export async function getSmartReroutingSuggestion(
-  prevState: ActionState,
+  prevState: SmartReroutingActionState,
   formData: FormData
-): Promise<ActionState> {
+): Promise<SmartReroutingActionState> {
   try {
     // For demo purposes, we are hardcoding the input to the AI flow.
     const input: SmartReroutingInput = {
@@ -41,5 +42,43 @@ export async function getSmartReroutingSuggestion(
     console.error(error);
     const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
     return { status: 'error', message: `Failed to get suggestions: ${errorMessage}` };
+  }
+}
+
+export type ItineraryActionState = {
+  status: 'idle' | 'pending' | 'success' | 'error';
+  data?: GenerateItineraryOutput;
+  message?: string;
+};
+
+export async function getItinerary(
+  prevState: ItineraryActionState,
+  formData: FormData
+): Promise<ItineraryActionState> {
+  const preferences = formData.get('preferences') as string;
+
+  try {
+    // For demo purposes, we are hardcoding some inputs.
+    // In a real app, this would come from user data.
+    const input: GenerateItineraryInput = {
+      preferences: preferences || 'No specific preferences.',
+      darshanTime: '3:00 PM - 4:00 PM',
+      attractions: `
+        - Dwarkadhish Temple: Main temple, central point.
+        - Gomti Ghat: Sacred bathing spot on the Gomti River.
+        - Nageshwar Jyotirlinga Temple: One of the 12 Jyotirlingas, a powerful Shiva shrine.
+        - Rukmini Devi Temple: Temple dedicated to Krishna's queen, Rukmini.
+        - Bet Dwarka: Island said to be Krishna's original residence. Requires ferry.
+        - Sudama Setu: Pedestrian bridge with great views.
+        - Local Market: For shopping and local food.
+      `,
+    };
+
+    const result = await generateItinerary(input);
+    return { status: 'success', data: result };
+  } catch (error) {
+    console.error(error);
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    return { status: 'error', message: `Failed to generate itinerary: ${errorMessage}` };
   }
 }
