@@ -11,22 +11,136 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { Clock, Users, Warehouse, Footprints, ChevronsRight } from 'lucide-react';
 import React from 'react';
+import { useLanguage } from '@/context/language-context';
 
-const stats = [
-    { name: 'Your Batch', value: userQueueStatus.batchNumber, icon: Users },
-    { name: 'Est. Darshan Time', value: userQueueStatus.eta, icon: Clock },
-    { name: 'Assigned Gate', value: userQueueStatus.gate, icon: Warehouse },
-];
-
-const queueZones = [
-  { name: 'Virtual Queue', progress: 100 },
-  { name: 'Physical Queue', progress: 100 },
-  { name: 'Inside Temple', progress: 30 },
-  { name: 'Darshan', progress: 0 },
-];
+const content = {
+    en: {
+        journeyTitle: 'Your Divine Journey',
+        journeyDescription: 'Track your real-time progress to darshan.',
+        yourBatch: 'Your Batch',
+        estDarshanTime: 'Est. Darshan Time',
+        assignedGate: 'Assigned Gate',
+        nowServing: 'Now Serving',
+        queueInMotion: 'Queue in Motion',
+        start: 'Start',
+        darshan: 'Darshan',
+        virtualQueue: 'Virtual Queue',
+        physicalQueue: 'Physical Queue',
+        insideTemple: 'Inside Temple',
+        completed: 'Completed',
+        inProgress: 'In Progress',
+        upcoming: 'Upcoming',
+        complete: 'Complete',
+    },
+    hi: {
+        journeyTitle: 'आपकी दिव्य यात्रा',
+        journeyDescription: 'दर्शन के लिए अपनी वास्तविक समय की प्रगति को ट्रैक करें।',
+        yourBatch: 'आपका बैच',
+        estDarshanTime: 'अनुमानित दर्शन समय',
+        assignedGate: 'निर्धारित गेट',
+        nowServing: 'अब सेवा में',
+        queueInMotion: 'गति में कतार',
+        start: 'शुरू',
+        darshan: 'दर्शन',
+        virtualQueue: 'वर्चुअल कतार',
+        physicalQueue: 'भौतिक कतार',
+        insideTemple: 'मंदिर के अंदर',
+        completed: 'पूर्ण',
+        inProgress: 'प्रगति में',
+        upcoming: 'आगामी',
+        complete: 'पूर्ण',
+    },
+    gu: {
+        journeyTitle: 'તમારી દિવ્ય યાત્રા',
+        journeyDescription: 'દર્શન માટે તમારી વાસ્તવિક સમયની પ્રગતિને ટ્રૅક કરો.',
+        yourBatch: 'તમારું બેચ',
+        estDarshanTime: 'અનુમાનિત દર્શન સમય',
+        assignedGate: 'નિયુક્ત ગેટ',
+        nowServing: 'હવે સેવામાં',
+        queueInMotion: 'ગતિમાં કતાર',
+        start: 'શરૂ',
+        darshan: 'દર્શન',
+        virtualQueue: 'વર્ચ્યુઅલ કતાર',
+        physicalQueue: 'ભૌતિક કતાર',
+        insideTemple: 'મંદિરની અંદર',
+        completed: 'પૂર્ણ',
+        inProgress: 'પ્રગતિમાં',
+        upcoming: 'આગામી',
+        complete: 'પૂર્ણ',
+    },
+    mr: {
+        journeyTitle: 'तुमची दिव्य यात्रा',
+        journeyDescription: 'दर्शनासाठी तुमची वास्तविक-वेळेची प्रगती ट्रॅक करा.',
+        yourBatch: 'तुमची बॅच',
+        estDarshanTime: 'अंदाजे दर्शन वेळ',
+        assignedGate: 'नियुक्त गेट',
+        nowServing: 'आता सेवा देत आहे',
+        queueInMotion: 'गतीमध्ये रांग',
+        start: 'सुरू',
+        darshan: 'दर्शन',
+        virtualQueue: 'आभासी रांग',
+        physicalQueue: 'प्रत्यक्ष रांग',
+        insideTemple: 'मंदिराच्या आत',
+        completed: 'पूर्ण झाले',
+        inProgress: 'प्रगतीपथावर',
+        upcoming: 'आगामी',
+        complete: 'पूर्ण',
+    },
+    bn: {
+        journeyTitle: 'আপনার দিব্য যাত্রা',
+        journeyDescription: 'দর্শনের জন্য আপনার রিয়েল-টাইম অগ্রগতি ট্র্যাক করুন।',
+        yourBatch: 'আপনার ব্যাচ',
+        estDarshanTime: 'আনুমানিক দর্শন সময়',
+        assignedGate: 'নির্ধারিত গেট',
+        nowServing: 'এখন পরিবেশন করা হচ্ছে',
+        queueInMotion: 'গতিতে কিউ',
+        start: 'শুরু',
+        darshan: 'দর্শন',
+        virtualQueue: 'ভার্চুয়াল কিউ',
+        physicalQueue: 'শারীরিক কিউ',
+        insideTemple: 'মন্দিরের ভিতরে',
+        completed: 'সম্পন্ন',
+        inProgress: 'চলছে',
+        upcoming: 'আসন্ন',
+        complete: 'সম্পূর্ণ',
+    },
+    ta: {
+        journeyTitle: 'உங்கள் தெய்வீக பயணம்',
+        journeyDescription: 'தரிசனத்திற்கான உங்கள் நிகழ்நேர முன்னேற்றத்தைக் கண்காணிக்கவும்.',
+        yourBatch: 'உங்கள் தொகுதி',
+        estDarshanTime: 'மதிப்பிடப்பட்ட தரிசன நேரம்',
+        assignedGate: 'ஒதுக்கப்பட்ட வாயில்',
+        nowServing: 'இப்போது சேவை செய்கிறது',
+        queueInMotion: 'இயக்கத்தில் வரிசை',
+        start: 'தொடங்கு',
+        darshan: 'தரிசனம்',
+        virtualQueue: 'மெய்நிகர் வரிசை',
+        physicalQueue: 'உடல் வரிசை',
+        insideTemple: 'கோவிலுக்குள்',
+        completed: 'முடிந்தது',
+        inProgress: 'செயலில்',
+        upcoming: 'வரவிருக்கிறது',
+        complete: 'முழுமையானது',
+    },
+};
 
 export default function QueuePage() {
+  const { language } = useLanguage();
+  const t = content[language];
   const avatar = PlaceHolderImages.find((p) => p.id === 'avatar1');
+
+  const stats = [
+    { name: t.yourBatch, value: userQueueStatus.batchNumber, icon: Users },
+    { name: t.estDarshanTime, value: userQueueStatus.eta, icon: Clock },
+    { name: t.assignedGate, value: userQueueStatus.gate, icon: Warehouse },
+  ];
+  
+  const queueZones = [
+    { name: t.virtualQueue, progress: 100 },
+    { name: t.physicalQueue, progress: 100 },
+    { name: t.insideTemple, progress: 30 },
+    { name: t.darshan, progress: 0 },
+  ];
 
   // Calculate the overall progress
   const totalProgress = queueZones.reduce((acc, zone, index) => {
@@ -50,8 +164,8 @@ export default function QueuePage() {
              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4 border-2 border-primary/20">
                 <Footprints className="h-8 w-8 text-primary" />
             </div>
-            <CardTitle className="font-headline text-4xl text-primary/90">Your Divine Journey</CardTitle>
-            <CardDescription className="text-lg">Track your real-time progress to darshan.</CardDescription>
+            <CardTitle className="font-headline text-4xl text-primary/90">{t.journeyTitle}</CardTitle>
+            <CardDescription className="text-lg">{t.journeyDescription}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-8 pt-4">
             {/* Stats Section */}
@@ -68,13 +182,13 @@ export default function QueuePage() {
             {/* Now Serving */}
             <div className="text-center">
                 <Badge variant="secondary" className="text-base bg-yellow-400/20 text-yellow-700 dark:bg-yellow-400/10 dark:text-yellow-300 border-yellow-400/30">
-                    Now Serving: Batch {nowServing.batchNumber}
+                    {t.nowServing}: Batch {nowServing.batchNumber}
                 </Badge>
             </div>
 
             {/* Queue Visualization */}
             <div className="space-y-6">
-                <h3 className="text-center font-headline text-2xl text-primary">Queue in Motion</h3>
+                <h3 className="text-center font-headline text-2xl text-primary">{t.queueInMotion}</h3>
                 <div className="relative w-full h-4 rounded-full bg-muted overflow-hidden">
                     <Progress value={totalProgress} className="h-4" />
                     <div 
@@ -89,9 +203,9 @@ export default function QueuePage() {
                 </div>
 
                 <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>Start</span>
+                    <span>{t.start}</span>
                     <TempleIcon className="h-4 w-4 text-primary"/>
-                    <span>Darshan</span>
+                    <span>{t.darshan}</span>
                 </div>
             </div>
 
@@ -107,14 +221,14 @@ export default function QueuePage() {
                                 <div>
                                     <p className={cn("font-semibold", zone.progress > 0 && zone.progress < 100 && "text-primary")}>{zone.name}</p>
                                     <p className="text-sm text-muted-foreground">
-                                        {zone.progress === 100 ? "Completed" : zone.progress > 0 ? "In Progress" : "Upcoming"}
+                                        {zone.progress === 100 ? t.completed : zone.progress > 0 ? t.inProgress : t.upcoming}
                                     </p>
                                 </div>
                             </div>
                             {zone.progress > 0 && zone.progress < 100 && (
                                 <div className="text-right">
                                     <p className="font-bold text-lg text-primary animate-pulse">{zone.progress}%</p>
-                                    <p className="text-xs text-muted-foreground">Complete</p>
+                                    <p className="text-xs text-muted-foreground">{t.complete}</p>
                                 </div>
                             )}
                         </CardContent>

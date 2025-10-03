@@ -4,7 +4,7 @@ export const userQueueStatus = {
   positionInQueue: 342,
   currentZone: 'V', // V: Virtual, P: Physical, S: Special
   progress: 45,
-  eta: '25 mins',
+  eta: '3:00 PM - 4:00 PM',
   gate: '3',
   isSpecialAssistance: true,
 };
