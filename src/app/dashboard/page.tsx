@@ -244,10 +244,10 @@ function DayPlannerCard() {
 }
 
 const locationMapUrls = {
-  dwarka: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d14530.8252825832!2d68.96024984920626!3d22.25143328898109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDE1JzEwLjEiTiA2OMKwNTcnNDkuMSJF!5e1!3m2!1sen!2sin!4v1760368119045!5m2!1sen!2sin&maptype=satellite&zoom=15',
-  somnath: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3698.530361394103!2d70.40003507510214!3d20.88935708092834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDUzJzIxLjciTiA3MMKwMjQnMDkuMyJF!5e1!3m2!1sen!2sin!4v1760368181674!5m2!1sen!2sin&maptype=satellite&zoom=15',
-  ambaji: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3637.382061556857!2d72.85215687516135!3d24.33158878029513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDE5JzUzLjciTiA3MsKwNTEnMTcuMSJF!5e1!3m2!1sen!2sin!4v1760368212952!5m2!1sen!2sin&maptype=satellite&zoom=15',
-  pavagadh: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3681.439818818274!2d73.52229507511815!3d22.47847998012678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDI4JzQyLjUiTiA3M8KwMzEnMjkuNSJF!5e1!3m2!1sen!2sin!4v1760368241772!5m2!1sen!2sin&maptype=satellite&zoom=15',
+  dwarka: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3691.83457490333!2d68.96545207609331!3d22.28420604285883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDE3JzAzLjEiTiA2OMKwNTgnMDMuMCJF!5e1!3m2!1sen!2sin!4v1760460303893!5m2!1sen!2sin&maptype=satellite&zoom=17',
+  somnath: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3744.183492652156!2d70.39883387604675!3d20.885621480931135!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDUzJzA4LjIiTiA3MMKwMjQnMDQuOSJF!5e1!3m2!1sen!2sin!4v1760460424564!5m2!1sen!2sin&maptype=satellite&zoom=16',
+  ambaji: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3637.382061556857!2d72.85215687516135!3d24.33158878029513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDE5JzUzLjciTiA3MsKwNTEnMTcuMSJF!5e1!3m2!1sen!2sin!4v1760368212952!5m2!1sen!2sin&maptype=satellite&zoom=17',
+  pavagadh: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d7362.860161474551!2d73.519534891158!3d22.47895420063231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDI4JzQyLjUiTiA3M8KwMzEnMjkuNSJF!5e1!3m2!1sen!2sin!4v1760460228781!5m2!1sen!2sin&maptype=satellite&zoom=15',
 };
 
 type LocationId = keyof typeof locationMapUrls;
