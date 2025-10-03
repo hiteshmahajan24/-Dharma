@@ -22,7 +22,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { Feather, Loader2, PartyPopper, ArrowRight } from 'lucide-react';
-import { userQueueStatus } from '@/lib/data';
+import { userQueueStatus, pilgrimageLocations } from '@/lib/data';
 import Link from 'next/link';
 
 const formSchema = z.object({
@@ -85,6 +85,10 @@ export default function RegisterPage() {
 
   const mobileField = form.watch('mobile');
   const isMobileValid = /^\d{10}$/.test(mobileField);
+  const bookedLocation = pilgrimageLocations[0]; // For demo, assuming Dwarka
+  const darshanTime = userQueueStatus.eta;
+  const dayPlannerUrl = `/day-planner?location=${bookedLocation.id}&darshanTime=${encodeURIComponent(darshanTime)}`;
+
 
   return (
     <div className="container py-12 md:py-24 flex items-center justify-center">
@@ -221,7 +225,7 @@ export default function RegisterPage() {
             <div className="text-center space-y-4">
                 <p>What would you like to do next?</p>
                 <Button asChild size="lg" className="w-full">
-                    <Link href="/day-planner">
+                    <Link href={dayPlannerUrl}>
                         Plan My Day <ArrowRight className="ml-2 h-5 w-5" />
                     </Link>
                 </Button>

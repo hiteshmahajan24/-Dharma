@@ -52,7 +52,9 @@ export default function TripPlannerPage() {
   };
 
   const handleBooking = () => {
-    router.push('/register');
+    // In a real app, this would be more complex. Here we simulate getting a darshan time.
+    const darshanTime = "3:00 PM - 4:00 PM";
+    router.push(`/day-planner?location=${selectedLocation}&darshanTime=${encodeURIComponent(darshanTime)}`);
   }
 
   const today = new Date();
@@ -193,7 +195,7 @@ export default function TripPlannerPage() {
                                 <p className="font-headline text-4xl text-primary my-2">{format(recommendedDate, 'EEEE, LLL do')}</p>
                                 <p className="text-muted-foreground max-w-md mx-auto">{recommendationReason}</p>
                                 <Button size="lg" className="mt-6" onClick={handleBooking}>
-                                    Book Virtual Queue Slot <ArrowRight className="ml-2"/>
+                                    Book & Plan My Day <ArrowRight className="ml-2"/>
                                 </Button>
                             </div>
                         ) : (

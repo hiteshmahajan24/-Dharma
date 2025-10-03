@@ -62,6 +62,9 @@ export async function getItinerary(
   const pace = formData.get('pace');
   const lunchTime = formData.get('lunchTime');
   const otherPreferences = formData.get('otherPreferences');
+  const location = formData.get('location') as string;
+  const darshanTime = formData.get('darshanTime') as string;
+
 
   let preferences = 'User preferences: ';
   if (interests.length > 0) {
@@ -80,26 +83,44 @@ export async function getItinerary(
     preferences = 'No specific preferences provided.';
   }
 
-
-  try {
-    // For demo purposes, we are hardcoding some inputs.
-    // In a real app, this would come from user data.
-    const input: GenerateItineraryInput = {
-      preferences: preferences,
-      darshanTime: '3:00 PM - 4:00 PM',
-      attractions: `
+  // A real app would have a database of attractions per location.
+  // For this demo, we'll use a hardcoded map.
+  const attractionsMap: Record<string, string> = {
+      dwarka: `
         - Dwarkadhish Temple: Main temple, central point.
         - Gomti Ghat: Sacred bathing spot on the Gomti River.
         - Nageshwar Jyotirlinga Temple: One of the 12 Jyotirlingas, a powerful Shiva shrine.
         - Rukmini Devi Temple: Temple dedicated to Krishna's queen, Rukmini.
         - Bet Dwarka: Island said to be Krishna's original residence. Requires ferry.
         - Sudama Setu: Pedestrian bridge with great views.
-        - Local Market: For shopping and local food.
-        - Sunrise Point: Scenic spot for morning views.
-        - Sunset Point: Scenic spot for evening views.
-        - Dwarka Beach: For relaxation.
-        - Gopi Talav: A lake with historical and religious significance.
       `,
+      somnath: `
+        - Somnath Temple: The main Jyotirlinga shrine.
+        - Triveni Sangam Ghat: Confluence of three rivers.
+        - Paanch Pandav Gufa: Caves associated with the Pandavas.
+        - Bhalka Tirth: Spot where Lord Krishna is said to have left his mortal form.
+        - Somnath Beach: Scenic beach near the temple.
+      `,
+      ambaji: `
+        - Ambaji Temple: The main Shakti Peeth.
+        - Gabbar Hill: A small hill with another temple and great views.
+        - Kamakshi Mandir: A temple dedicated to Goddess Kamakshi.
+        - Kailash Hill: A scenic spot with a temple.
+      `,
+      pavagadh: `
+        - Kalika Mata Temple: The main temple on Pavagadh Hill.
+        - Ropeway to Temple: A cable car ride up the hill.
+        - Jain Temples: A complex of beautiful Jain temples.
+        - Pavagadh Fort (Champaner-Pavagadh Archaeological Park): A UNESCO World Heritage site.
+      `
+  }
+
+  try {
+    const input: GenerateItineraryInput = {
+      preferences: preferences,
+      darshanTime: darshanTime || '3:00 PM - 4:00 PM', // Fallback
+      attractions: attractionsMap[location] || attractionsMap['dwarka'], // Fallback
+      location: location
     };
 
     const result = await generateItinerary(input);

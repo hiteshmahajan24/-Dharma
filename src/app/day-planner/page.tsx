@@ -3,10 +3,11 @@
 
 import { useFormState, useFormStatus } from 'react-dom';
 import { getItinerary, type ItineraryActionState } from '@/app/actions';
-import { AlertCircle, Bot, CalendarCheck, Car, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise } from 'lucide-react';
+import { AlertCircle, Bot, CalendarCheck, Car, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise, MapPin } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useSearchParams } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +18,7 @@ import { TempleIcon } from '@/components/icons';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { pilgrimageLocations } from '@/lib/data';
 
 const interests = [
   { id: 'markets', label: 'Local Markets', icon: ShoppingBasket },
@@ -24,7 +26,16 @@ const interests = [
   { id: 'sunriseSunset', label: 'Sunrise/Sunset Points', icon: Sunrise },
 ] as const;
 
+const allLocations = [
+    ...pilgrimageLocations,
+    // Add non-functional locations for show
+    { id: 'shrinathji', name: 'Shrinathji Temple, Nathdwara', description: 'A major pilgrimage center for Vaishnavas.', imageUrlId: '' },
+    { id: 'dakor', name: 'Dakor Ranchhodraiji, Dakor', description: 'Famous temple dedicated to Lord Krishna.', imageUrlId: ''},
+]
+
 const formSchema = z.object({
+  location: z.string().min(1, { message: "Please select a location." }),
+  darshanTime: z.string().optional(),
   interests: z.array(z.string()).optional(),
   pace: z.string().default('standard'),
   lunchTime: z.string().default('1:00 PM'),
@@ -116,12 +127,19 @@ function ItineraryResult({ state }: { state: ItineraryActionState }) {
 }
 
 export default function DayPlannerPage() {
+  const searchParams = useSearchParams();
+  const locationFromURL = searchParams.get('location');
+  const darshanTimeFromURL = searchParams.get('darshanTime');
+  const hasBooking = !!locationFromURL;
+
   const initialState: ItineraryActionState = { status: 'idle' };
   const [state, formAction] = useFormState(getItinerary, initialState);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      location: locationFromURL || '',
+      darshanTime: darshanTimeFromURL || '3:00 PM - 4:00 PM',
       interests: [],
       pace: 'standard',
       lunchTime: '1:00 PM',
@@ -129,19 +147,114 @@ export default function DayPlannerPage() {
     },
   });
 
+  const selectedLocationId = form.watch('location');
+  const selectedLocationDetails = allLocations.find(l => l.id === selectedLocationId);
+
   return (
     <div className="container mx-auto py-12">
       <div className="max-w-4xl mx-auto space-y-8">
         <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
           <CardHeader>
             <CardTitle className="font-headline text-4xl text-primary">AI Day Planner</CardTitle>
-            <CardDescription className="text-lg">
-              You've secured your darshan slot! Now, let's craft the perfect day around it. Tell us what you'd like to do.
-            </CardDescription>
+            {hasBooking ? (
+                 <CardDescription className="text-lg">
+                    Your booking for <span className="font-bold text-primary">{selectedLocationDetails?.name.split(',')[0]}</span> is confirmed! Let's craft the perfect day around your darshan.
+                 </CardDescription>
+            ) : (
+                <CardDescription className="text-lg">
+                    Let our AI craft the perfect day for your pilgrimage. Select a location and tell us your preferences.
+                </CardDescription>
+            )}
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form action={formAction} className="space-y-6">
+                
+                {/* Hidden fields to pass location and darshan time to server action */}
+                <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <input type="hidden" {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="darshanTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <input type="hidden" {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+
+                {hasBooking ? (
+                     <Alert className="bg-green-600/10 border-green-600/20 text-green-700 dark:text-green-300">
+                        <MapPin className="h-4 w-4 !text-current" />
+                        <AlertTitle>Planning for {selectedLocationDetails?.name}</AlertTitle>
+                        <AlertDescription>Darshan Time: {darshanTimeFromURL}</AlertDescription>
+                    </Alert>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="location"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Select Location</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Choose your pilgrimage site" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {allLocations.map(loc => (
+                                <SelectItem 
+                                  key={loc.id} 
+                                  value={loc.id}
+                                  disabled={!pilgrimageLocations.some(pl => pl.id === loc.id)}
+                                >
+                                  {loc.name.split(',')[0]}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="darshanTime"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Estimated Darshan Time</FormLabel>
+                           <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select a time slot"/>
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</SelectItem>
+                                <SelectItem value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</SelectItem>
+                                <SelectItem value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</SelectItem>
+                                <SelectItem value="5:00 PM - 6:00 PM">5:00 PM - 6:00 PM</SelectItem>
+                            </SelectContent>
+                           </Select>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                )}
+                
                 <FormField
                   control={form.control}
                   name="interests"

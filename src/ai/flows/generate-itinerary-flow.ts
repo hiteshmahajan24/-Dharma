@@ -19,14 +19,14 @@ const prompt = ai.definePrompt({
   name: 'generateItineraryPrompt',
   input: {schema: GenerateItineraryInputSchema},
   output: {schema: GenerateItineraryOutputSchema},
-  prompt: `You are an expert travel planner for religious pilgrimages in Gujarat, India. Your task is to create a well-structured, realistic, and enjoyable full-day itinerary for a user.
+  prompt: `You are an expert travel planner for religious pilgrimages in Gujarat, India. Your task is to create a well-structured, realistic, and enjoyable full-day itinerary for a user visiting {{location}}.
 
 The most important event of the day is the temple darshan. The entire schedule must be built around this fixed time slot.
 
 **Core Requirements:**
 1.  **Anchor the Schedule:** The user's darshan slot is {{darshanTime}}. This is the main event and can take up the full duration of the time slot. Plan all other activities around it.
 2.  **Incorporate Preferences:** The user has expressed the following preferences: {{{preferences}}}. Prioritize activities that align with these interests.
-3.  **Use Available Attractions:** Select from the following list of available attractions.
+3.  **Use Available Attractions:** Select from the following list of available attractions for {{location}}. Do not suggest attractions not on this list.
     {{{attractions}}}
 4.  **Structure the Day:** Create a chronological schedule starting in the morning (e.g., 9:00 AM) and ending in the evening (e.g., 8:00 PM).
 5.  **Logistical Realism:**

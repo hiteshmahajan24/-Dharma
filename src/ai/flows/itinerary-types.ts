@@ -12,8 +12,9 @@ const ItineraryItemSchema = z.object({
 });
 
 export const GenerateItineraryInputSchema = z.object({
+  location: z.string().describe("The city or primary pilgrimage site. E.g., 'Dwarka', 'Somnath'"),
   darshanTime: z.string().describe('The confirmed time slot for the main temple darshan. E.g., "3:00 PM - 4:00 PM".'),
-  attractions: z.string().describe('A list of available attractions, temples, and points of interest with descriptions.'),
+  attractions: z.string().describe('A list of available attractions, temples, and points of interest with descriptions for the specified location.'),
   preferences: z.string().describe("User's preferences for the day. E.g., 'focus on spiritual sites', 'family-friendly activities', 'try local food'."),
 });
 export type GenerateItineraryInput = z.infer<typeof GenerateItineraryInputSchema>;
