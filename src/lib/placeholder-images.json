@@ -39,13 +39,13 @@
     {
       "id": "avatar2",
       "description": "Avatar for another user.",
-      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar3",
       "description": "Avatar for a third user.",
-      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
@@ -57,20 +57,26 @@
     {
       "id": "somnath",
       "description": "The historic Somnath Temple by the sea.",
-      "imageUrl": "https://images.unsplash.com/photo-1717310686662-d1d0ca8427ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb21uYXRoJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ4NDI0Nnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1717310686662-d1d0ca8427ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb21uYXRoJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ4NDI0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "somnath temple"
     },
     {
       "id": "ambaji",
       "description": "The vibrant Ambaji Temple, a major pilgrimage site.",
-      "imageUrl": "https://images.unsplash.com/photo-1668160747331-4275e35f0713?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbWJhamklMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1668160747331-4275e35f0713?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbWJhamklMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ambaji temple"
     },
     {
       "id": "pavagadh",
       "description": "The Kalika Mata Temple atop Pavagadh Hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1672215041347-c76cd1b652fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXZhZ2FkaCUyMHRlbXBsZXxlbnwwfHx8fDE3NTk1MDM2MTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1672215041347-c76cd1b652fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXZhZ2FkaCUyMHRlbXBsZXxlbnwwfHx8fDE3NTk1MDM2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pavagadh temple"
+    },
+    {
+      "id": "feather",
+      "description": "A single, elegant peacock feather.",
+      "imageUrl": "https://images.unsplash.com/photo-1574056828551-f2d12fde7657?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZWFjb2NrJTIwZmVhdGhlcnxlbnwwfHx8fDE3NTk5NTg0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "peacock feather"
     }
   ]
 }

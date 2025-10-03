@@ -9,7 +9,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BrainCircuit, Bot, Users, LayoutDashboard } from 'lucide-react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { useLanguage } from '@/context/language-context';
-import { FeatherIcon } from '@/components/icons';
 
 const pageContent = {
   en: {
@@ -181,6 +180,7 @@ export default function Home() {
   const { language } = useLanguage();
   const content = pageContent[language];
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
+  const featherImage = PlaceHolderImages.find(p => p.id === 'feather');
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -209,12 +209,23 @@ export default function Home() {
                 <Button asChild size="lg" className="text-lg py-7 px-8">
                   <Link href="/trip-planner">{content.planButton}</Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
-                  <Link href="/dashboard" className="flex items-center gap-2">
-                    {content.dashboardButton}
-                    <FeatherIcon className="w-5 h-5 text-primary animate-glow" />
-                  </Link>
-                </Button>
+                <div className="relative group">
+                  {featherImage && (
+                     <Image 
+                        src={featherImage.imageUrl}
+                        alt={featherImage.description}
+                        data-ai-hint={featherImage.imageHint}
+                        width={100}
+                        height={100}
+                        className="absolute -top-8 -right-8 w-24 h-auto object-contain transform -rotate-45 opacity-70 group-hover:opacity-100 transition-opacity animate-glow z-0"
+                     />
+                  )}
+                  <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50 relative z-10">
+                    <Link href="/dashboard">
+                      {content.dashboardButton}
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
