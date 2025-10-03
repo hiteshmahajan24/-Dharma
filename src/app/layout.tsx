@@ -5,6 +5,7 @@ import SOSButton from '@/components/sos-button';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { userQueueStatus } from '@/lib/data';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'Dharma',
@@ -29,17 +30,19 @@ export default function RootLayout({
         />
       </head>
       <body className={cn("font-body antialiased")}>
-        <div className="relative min-h-screen w-full bg-cover bg-fixed bg-center bg-background">
-          {/* Peacock feather background texture */}
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1616353036429-f5295c5a0a95?q=80&w=2574&auto=format&fit=crop')] bg-repeat bg-blend-soft-light opacity-5"></div>
-          
-          <div className="relative flex min-h-screen flex-col z-10">
-            <Header />
-            <main className="flex-1">{children}</main>
+        <LanguageProvider>
+          <div className="relative min-h-screen w-full bg-cover bg-fixed bg-center bg-background">
+            {/* Peacock feather background texture */}
+            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1616353036429-f5295c5a0a95?q=80&w=2574&auto=format&fit=crop')] bg-repeat bg-blend-soft-light opacity-5"></div>
+            
+            <div className="relative flex min-h-screen flex-col z-10">
+              <Header />
+              <main className="flex-1">{children}</main>
+            </div>
           </div>
-        </div>
-        {showSOSButton && <SOSButton />}
-        <Toaster />
+          {showSOSButton && <SOSButton />}
+          <Toaster />
+        </LanguageProvider>
       </body>
     </html>
   );

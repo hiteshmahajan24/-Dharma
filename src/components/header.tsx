@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { FeatherIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
+import LanguageSwitcher from './language-switcher';
 
 export default function Header() {
   return (
@@ -22,6 +23,7 @@ export default function Header() {
             </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
+          <LanguageSwitcher />
           <Button asChild>
             <Link href="/register">Book Now</Link>
           </Button>
