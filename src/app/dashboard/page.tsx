@@ -29,7 +29,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { attractions, events, groupMembers, nowServing, userQueueStatus, dwarkaLocations } from '@/lib/data';
+import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
 import { Progress } from '@/components/ui/progress';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -200,49 +200,44 @@ function SmartRerouting() {
 }
 
 function TravelPlanner() {
-  const mapImage = PlaceHolderImages.find((p) => p.id === 'dwarkaMap');
   return (
       <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner: Dwarka</CardTitle>
-          <CardDescription>Explore the sacred sites of Dwarka.</CardDescription>
+          <CardDescription>Explore the sacred sites of Dwarka with a live map.</CardDescription>
         </CardHeader>
         <CardContent>
-          <TooltipProvider>
-            <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border-2 border-border">
-              {mapImage && (
-                <Image
-                  src={mapImage.imageUrl}
-                  alt={mapImage.description}
-                  data-ai-hint={mapImage.imageHint}
-                  fill
-                  className="object-cover"
-                />
-              )}
-              {dwarkaLocations.map(location => (
-                  <Tooltip key={location.id}>
-                    <TooltipTrigger asChild>
-                      <button className="absolute w-8 h-8 flex items-center justify-center" style={{ top: location.y, left: location.x }}>
-                        <MapPin className="w-6 h-6 text-destructive drop-shadow-lg animate-pulse" />
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p className="font-bold">{location.name}</p>
-                      <p className="text-sm text-muted-foreground">{location.description}</p>
-                    </TooltipContent>
-                  </Tooltip>
-              ))}
-            </div>
-          </TooltipProvider>
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-border">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60036.79469956407!2d68.9329994399723!3d22.25301889851674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sDwarkadhish%20Temple%2C%20Gomti%20Ghat%2C%20Nageshwar%20Jyotirlinga%2C%20Bet%20Dwarka!5e0!3m2!1sen!2sin!4v1760190154333!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Dwarka Pilgrimage Map"
+            ></iframe>
+          </div>
           <div className="mt-4 space-y-2">
-            <h4 className="font-semibold text-muted-foreground">Points of Interest:</h4>
+            <h4 className="font-semibold text-muted-foreground">Highlighted Locations:</h4>
             <div className="flex flex-wrap gap-2">
-                {dwarkaLocations.map(location => (
-                    <Badge key={location.id} variant="outline" className="flex items-center gap-1.5">
-                        <MapPin className="h-3 w-3 text-destructive" />
-                        {location.name}
-                    </Badge>
-                ))}
+                <Badge variant="outline" className="flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 text-destructive" />
+                    Dwarkadhish Temple
+                </Badge>
+                 <Badge variant="outline" className="flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 text-destructive" />
+                    Gomti Ghat
+                </Badge>
+                 <Badge variant="outline" className="flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 text-destructive" />
+                    Nageshwar Jyotirlinga
+                </Badge>
+                 <Badge variant="outline" className="flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 text-destructive" />
+                    Bet Dwarka
+                </Badge>
             </div>
           </div>
         </CardContent>

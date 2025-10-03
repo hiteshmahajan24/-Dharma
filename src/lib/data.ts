@@ -53,42 +53,6 @@ export const groupMembers = [
     { name: 'A. Sharma', relation: 'Child' },
 ];
 
-export const dwarkaLocations = [
-    {
-        id: 'dwarkadhish',
-        name: 'Dwarkadhish Temple',
-        description: 'The main temple, also known as Jagat Mandir.',
-        x: '45%',
-        y: '40%',
-    },
-    {
-        id: 'gomti',
-        name: 'Gomti Ghat',
-        description: 'A sacred bathing spot at the mouth of the Gomti River.',
-        x: '55%',
-        y: '55%',
-    },
-    {
-        id: 'nageshwar',
-        name: 'Nageshwar Jyotirlinga',
-        description: 'One of the 12 self-existent Jyotirlinga shrines.',
-        x: '15%',
-        y: '20%',
-    },
-    {
-        id: 'bet',
-        name: 'Bet Dwarka',
-        description: 'An island believed to be the original residence of Krishna.',
-        x: '80%',
-        y: '10%',
-    },
-    {
-        id: 'rukmini',
-        name: 'Rukmini Devi Temple',
-        description: 'Dedicated to Krishna\'s consort, Rukmini.',
-        x: '70%',
-        y: '75%',
-    }
-]
+
 
     
