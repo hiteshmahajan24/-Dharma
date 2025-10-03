@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,12 +20,14 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
-import { Feather } from 'lucide-react';
+import { Feather, Loader2, Phone } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Name must be at least 2 characters.',
   }),
+  mobile: z.string().regex(/^\d{10}$/, { message: 'Please enter a valid 10-digit mobile number.' }),
+  otp: z.string().length(6, { message: 'OTP must be 6 digits.' }).optional(),
   groupSize: z.coerce.number().min(1, 'Group must have at least 1 person.').max(10, 'Group size cannot exceed 10.'),
   specialAssistance: z.boolean().default(false).optional(),
 });
@@ -32,24 +35,52 @@ const formSchema = z.object({
 export default function RegisterPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const [isOtpSent, setIsOtpSent] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
+      mobile: '',
       groupSize: 1,
       specialAssistance: false,
     },
   });
 
+  const handleSendOtp = () => {
+    startTransition(() => {
+        // In a real app, this would trigger an API call to send an OTP.
+        // For this demo, we'll just simulate it.
+        setTimeout(() => {
+            setIsOtpSent(true);
+            toast({
+                title: "OTP Sent",
+                description: "An OTP has been sent to your mobile number.",
+            });
+        }, 1000);
+    });
+  };
+
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
-    toast({
-      title: "Registration Successful!",
-      description: `Welcome, ${values.name}. You have been added to the virtual queue.`,
+    // In a real app, you'd verify the OTP on the backend before proceeding.
+    setIsVerifying(true);
+    startTransition(() => {
+        setTimeout(() => {
+            setIsVerifying(false);
+            toast({
+              title: "Registration Successful!",
+              description: `Welcome, ${values.name}. You have been added to the virtual queue.`,
+            });
+            router.push('/dashboard');
+        }, 1500);
     });
-    router.push('/dashboard');
   }
+
+  const mobileField = form.watch('mobile');
+  const isMobileValid = /^\d{10}$/.test(mobileField);
 
   return (
     <div className="container py-12 md:py-24 flex items-center justify-center">
@@ -71,12 +102,54 @@ export default function RegisterPage() {
                   <FormItem>
                     <FormLabel>Full Name (Group Head)</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Ramesh Kumar" {...field} />
+                      <Input placeholder="e.g. Ramesh Kumar" {...field} disabled={isOtpSent}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
+              <div className="space-y-2">
+                 <FormField
+                    control={form.control}
+                    name="mobile"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Mobile Number</FormLabel>
+                        <div className="flex items-center gap-2">
+                            <FormControl>
+                                <Input type="tel" placeholder="e.g. 9876543210" {...field} disabled={isOtpSent} />
+                            </FormControl>
+                            <Button 
+                                type="button" 
+                                variant="outline" 
+                                onClick={handleSendOtp} 
+                                disabled={!isMobileValid || isPending || isOtpSent}
+                            >
+                                {isPending && !isOtpSent ? <Loader2 className="h-4 w-4 animate-spin"/> : 'Send OTP'}
+                            </Button>
+                        </div>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                {isOtpSent && (
+                    <FormField
+                        control={form.control}
+                        name="otp"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Enter OTP</FormLabel>
+                            <FormControl>
+                                <Input placeholder="6-digit OTP" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                )}
+              </div>
+
               <FormField
                 control={form.control}
                 name="groupSize"
@@ -115,7 +188,16 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" size="lg">Get Token</Button>
+              <Button type="submit" className="w-full" size="lg" disabled={!isOtpSent || isVerifying || (form.watch('otp')?.length ?? 0) < 6}>
+                 {isVerifying ? (
+                    <>
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                      Verifying & Registering...
+                    </>
+                  ) : (
+                    'Get Token'
+                )}
+              </Button>
             </form>
           </Form>
         </CardContent>
