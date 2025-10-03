@@ -68,26 +68,25 @@ export default function TripPlannerPage() {
                     <button
                       key={loc.id}
                       onClick={() => handleLocationSelect(loc.id)}
-                      className="text-left rounded-lg overflow-hidden border-2 border-transparent hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 transform hover:-translate-y-1"
+                      className="text-left rounded-lg overflow-hidden border-2 border-transparent hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 transform hover:-translate-y-1 block w-full"
                     >
-                      <Card>
+                      <Card className="overflow-hidden">
                         {img && (
-                          <div className="relative h-48 w-full">
+                          <div className="relative h-64 w-full">
                             <Image
                               src={img.imageUrl}
                               alt={loc.name}
                               data-ai-hint={img.imageHint}
-                              width={800}
-                              height={600}
+                              fill
                               className="object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                            <div className="absolute bottom-0 left-0 p-6">
+                                <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
+                                <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
+                            </div>
                           </div>
                         )}
-                        <CardHeader>
-                          <CardTitle className="text-xl font-headline text-primary/90">{loc.name}</CardTitle>
-                          <CardDescription className="text-sm">{loc.description}</CardDescription>
-                        </CardHeader>
                       </Card>
                     </button>
                   );
