@@ -15,7 +15,10 @@ export default function Header() {
           </Link>
         </div>
         <nav className="hidden md:flex flex-1 items-center space-x-6">
-            <Link href="/dashboard" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            <Link 
+              href="/dashboard" 
+              className="text-sm font-medium text-primary transition-colors hover:text-primary/80 relative rounded-full px-3 py-1.5 animate-glow"
+            >
                 Dashboard
             </Link>
              <Link href="/#features" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">

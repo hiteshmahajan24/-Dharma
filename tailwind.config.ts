@@ -78,12 +78,21 @@ export default {
             "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--primary) / 0.4)" },
             "50%": { boxShadow: "0 0 20px 5px hsl(var(--primary) / 0.8)" },
         },
+        "glow": {
+          "0%, 100%": {
+            boxShadow: "0 0 5px -2px hsl(var(--primary))",
+          },
+          "50%": {
+            boxShadow: "0 0 10px 2px hsl(var(--primary) / 0.6)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "spin-once": "spin 1s ease-in-out",
         "aura-pulse-once": "aura-pulse 1s ease-in-out",
+        "glow": "glow 3s ease-in-out infinite",
       },
       boxShadow: {
         'inner-sm': 'inset 0 1px 2px 0 rgb(0 0 0 / 0.05)',
