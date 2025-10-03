@@ -101,9 +101,9 @@ export default function TripPlannerPage() {
                           />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                        <CardHeader className="absolute bottom-0 left-0">
+                        <CardHeader className="absolute bottom-0 left-0 w-full p-4">
                             <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
-                            <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
+                            <CardDescription className="text-sm text-white/80 mt-1">{loc.description}</CardDescription>
                         </CardHeader>
                       </div>
                     </button>
@@ -113,100 +113,96 @@ export default function TripPlannerPage() {
             </CardContent>
           </Card>
 
-          {/* Step 2: Date Selection */}
+          {/* Step 2 & 3: Date and Recommendation */}
           <Card className={cn(
               "bg-card/80 backdrop-blur-sm border-primary/20",
-              step !== 'date' && "opacity-50"
+              step === 'location' && "opacity-50"
           )}>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <div className={cn("flex h-8 w-8 items-center justify-center rounded-full", step === 'date' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>2</div>
-                Select Your Available Dates
+                 <div className={cn("flex h-8 w-8 items-center justify-center rounded-full", step !== 'location' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
+                  {step === 'recommendation' ? '3' : '2'}
+                </div>
+                {step === 'recommendation' ? 'AI Recommendation' : 'Select Your Available Dates'}
               </CardTitle>
-              {location && step !== 'location' && (
+              {location && step === 'date' && (
                   <CardDescription>
                     When would you like to visit <span className="font-bold text-primary">{location.name}</span>?
                   </CardDescription>
               )}
-            </CardHeader>
-            <CardContent className={cn("flex flex-col md:flex-row items-center justify-center gap-8", step !== 'date' && 'pointer-events-none')}>
-                <Calendar
-                    mode="range"
-                    selected={dateRange}
-                    onSelect={setDateRange}
-                    fromDate={today}
-                    toDate={addDays(today, 30)}
-                    className="rounded-md border bg-background/50"
-                    numberOfMonths={1}
-                />
-                <div className="text-center md:text-left">
-                    <p className="text-muted-foreground mb-4">
-                        Select a date range for your visit. Our AI will recommend the best day within this period based on predicted crowd levels.
-                    </p>
-                    <Button size="lg" disabled={!dateRange?.from || !dateRange?.to || isFindingTime} onClick={handleFindBestTime}>
-                        {isFindingTime ? (
-                            <>
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Finding Best Day...
-                            </>
-                        ) : (
-                            <>
-                                Find Best Day <Wand2 className="ml-2" />
-                            </>
-                        )}
-                    </Button>
-                     {dateRange?.from && (
-                        <p className="text-sm mt-4 text-muted-foreground">
-                          Selected Period:{" "}
-                          <span className="font-semibold text-foreground">
-                            {format(dateRange.from, "LLL dd, y")}
-                            {dateRange.to && ` - ${format(dateRange.to, "LLL dd, y")}`}
-                          </span>
-                        </p>
-                    )}
-                </div>
-            </CardContent>
-          </Card>
-
-          {/* Step 3: AI Recommendation */}
-          <Card className={cn(
-              "bg-card/80 backdrop-blur-sm border-primary/20",
-              step !== 'recommendation' && "opacity-50"
-          )}>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <div className={cn("flex h-8 w-8 items-center justify-center rounded-full", step === 'recommendation' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>3</div>
-                AI Recommendation
-              </CardTitle>
-               {!recommendedDate && (
+               {step === 'recommendation' && !recommendedDate && (
                  <CardDescription>
                     Our AI is analyzing crowd patterns to suggest the optimal time for your visit.
                 </CardDescription>
                )}
             </CardHeader>
-            <CardContent className="text-center">
-                 {isFindingTime ? (
-                    <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-lg bg-background/50 border-dashed border-2">
-                        <Wand2 className="h-10 w-10 text-primary animate-pulse" />
-                        <p className="font-semibold text-lg">Analyzing best times for {location?.name.split(',')[0]}...</p>
-                        <p className="text-muted-foreground">This may take a moment. Please wait.</p>
-                        <Loader2 className="h-6 w-6 animate-spin mt-4" />
+            <CardContent className={cn("transition-all duration-300", step === 'location' && 'pointer-events-none')}>
+                {step === 'date' && (
+                    <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+                        <Calendar
+                            mode="range"
+                            selected={dateRange}
+                            onSelect={setDateRange}
+                            fromDate={today}
+                            toDate={addDays(today, 30)}
+                            className="rounded-md border bg-background/50"
+                            numberOfMonths={1}
+                        />
+                        <div className="text-center md:text-left">
+                            <p className="text-muted-foreground mb-4">
+                                Select a date range for your visit. Our AI will recommend the best day within this period based on predicted crowd levels.
+                            </p>
+                            <Button size="lg" disabled={!dateRange?.from || !dateRange?.to || isFindingTime} onClick={handleFindBestTime}>
+                                {isFindingTime ? (
+                                    <>
+                                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                        Finding Best Day...
+                                    </>
+                                ) : (
+                                    <>
+                                        Find Best Day <Wand2 className="ml-2" />
+                                    </>
+                                )}
+                            </Button>
+                            {dateRange?.from && (
+                                <p className="text-sm mt-4 text-muted-foreground">
+                                Selected Period:{" "}
+                                <span className="font-semibold text-foreground">
+                                    {format(dateRange.from, "LLL dd, y")}
+                                    {dateRange.to && ` - ${format(dateRange.to, "LLL dd, y")}`}
+                                </span>
+                                </p>
+                            )}
+                        </div>
                     </div>
-                 ) : recommendedDate ? (
-                    <div className="p-6 bg-background/50 rounded-lg border-2 border-primary/20 text-center">
-                        <PartyPopper className="h-12 w-12 text-primary mx-auto mb-4"/>
-                        <p className="text-muted-foreground">The best day for your visit is:</p>
-                        <p className="font-headline text-4xl text-primary my-2">{format(recommendedDate, 'EEEE, LLL do')}</p>
-                        <p className="text-muted-foreground max-w-md mx-auto">{recommendationReason}</p>
-                        <Button size="lg" className="mt-6" onClick={handleBooking}>
-                            Book Virtual Queue Slot <ArrowRight className="ml-2"/>
-                        </Button>
+                )}
+
+                {step === 'recommendation' && (
+                    <div className="text-center">
+                        {isFindingTime ? (
+                            <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-lg bg-background/50 border-dashed border-2">
+                                <Wand2 className="h-10 w-10 text-primary animate-pulse" />
+                                <p className="font-semibold text-lg">Analyzing best times for {location?.name.split(',')[0]}...</p>
+                                <p className="text-muted-foreground">This may take a moment. Please wait.</p>
+                                <Loader2 className="h-6 w-6 animate-spin mt-4" />
+                            </div>
+                        ) : recommendedDate ? (
+                            <div className="p-6 bg-background/50 rounded-lg border-2 border-primary/20 text-center">
+                                <PartyPopper className="h-12 w-12 text-primary mx-auto mb-4"/>
+                                <p className="text-muted-foreground">The best day for your visit is:</p>
+                                <p className="font-headline text-4xl text-primary my-2">{format(recommendedDate, 'EEEE, LLL do')}</p>
+                                <p className="text-muted-foreground max-w-md mx-auto">{recommendationReason}</p>
+                                <Button size="lg" className="mt-6" onClick={handleBooking}>
+                                    Book Virtual Queue Slot <ArrowRight className="ml-2"/>
+                                </Button>
+                            </div>
+                        ) : (
+                            <div className="text-muted-foreground p-8">
+                                Please select a date range above to get a recommendation.
+                            </div>
+                        )}
                     </div>
-                 ) : (
-                    <div className="text-muted-foreground p-8">
-                        Please select a date range above to get a recommendation.
-                    </div>
-                 )}
+                )}
             </CardContent>
           </Card>
         </div>
