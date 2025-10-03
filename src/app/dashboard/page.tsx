@@ -1,10 +1,10 @@
+
 'use client';
 
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
 import {
   AlertCircle,
-  ChevronRight,
   Clock,
   Feather,
   HeartHandshake,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
 import type { ActionState } from '@/app/actions';
+import Link from 'next/link';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -44,13 +45,18 @@ function QueueStatus() {
         <div className="flex justify-between items-start">
           <div>
             <CardTitle className="font-headline text-3xl text-primary/90">Live Queue Status</CardTitle>
-            <CardDescription>Your real-time progress</CardDescription>
+            <CardDescription>Your real-time progress to Darshan.</CardDescription>
           </div>
-          <Badge variant="secondary" className="bg-yellow-400/20 text-yellow-700 dark:bg-yellow-400/10 dark:text-yellow-300 border-yellow-400/30">Now Serving: Batch {nowServing.batchNumber}</Badge>
+           <Button asChild>
+                <Link href="/queue">View Details</Link>
+            </Button>
         </div>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="text-center">
+            <Badge variant="secondary" className="bg-yellow-400/20 text-yellow-700 dark:bg-yellow-400/10 dark:text-yellow-300 border-yellow-400/30">Now Serving: Batch {nowServing.batchNumber}</Badge>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
           {stats.map((stat) => (
             <div key={stat.name} className="flex items-center gap-4 p-4 bg-background/70 rounded-lg shadow-inner-sm">
               <stat.icon className="h-8 w-8 text-secondary" />
@@ -60,50 +66,6 @@ function QueueStatus() {
               </div>
             </div>
           ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function QueueVisualization() {
-  const avatars = [
-    PlaceHolderImages.find((p) => p.id === 'avatar1'),
-    PlaceHolderImages.find((p) => p.id === 'avatar2'),
-    PlaceHolderImages.find((p) => p.id === 'avatar3'),
-  ];
-  return (
-    <Card className="bg-card/60 backdrop-blur-sm">
-      <CardContent className="pt-6">
-        <div className="relative flex items-center justify-between">
-          <div className="flex items-center -space-x-4">
-            {Array(5)
-              .fill(0)
-              .map((_, i) => (
-                <Avatar key={i} className="border-4 border-background">
-                  <AvatarImage src={avatars[i % 3]?.imageUrl} data-ai-hint={avatars[i % 3]?.imageHint} />
-                  <AvatarFallback>Q</AvatarFallback>
-                </Avatar>
-              ))}
-          </div>
-          <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
-            <div className="flex items-center gap-2 text-muted-foreground animate-pulse">
-                <ChevronRight className="h-5 w-5" />
-                <ChevronRight className="h-5 w-5 -ml-4" />
-                <ChevronRight className="h-5 w-5 -ml-4" />
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">Queue in motion</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="text-right">
-              <p className="font-bold text-lg">Your Group</p>
-              <p className="text-sm text-muted-foreground">Position {userQueueStatus.positionInQueue}</p>
-            </div>
-             <Avatar className="border-4 border-primary ring-4 ring-primary/30 h-16 w-16">
-              <AvatarImage src={avatars[0]?.imageUrl} data-ai-hint={avatars[0]?.imageHint}/>
-              <AvatarFallback>YOU</AvatarFallback>
-            </Avatar>
-          </div>
         </div>
       </CardContent>
     </Card>
@@ -303,7 +265,6 @@ export default function DashboardPage() {
     <div className="container mx-auto py-8">
       <div className="space-y-8">
         <QueueStatus />
-        <QueueVisualization />
 
         <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
           <Feather className="h-5 w-5 !text-accent-foreground" />

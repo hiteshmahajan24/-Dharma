@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { FeatherIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -25,7 +26,7 @@ export default function Header() {
         </nav>
         <div className="flex items-center justify-end space-x-2 ml-auto">
             <Button asChild variant="ghost">
-                <Link href="/dashboard">Check Status</Link>
+                <Link href="/queue">Check Status</Link>
             </Button>
             <Button asChild>
                 <Link href="/register">Join Queue</Link>

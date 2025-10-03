@@ -61,7 +61,7 @@ export default function Home() {
                   <Link href="/register">Join Virtual Queue</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
-                  <Link href="/dashboard">Check My Status</Link>
+                  <Link href="/queue">Check My Status</Link>
                 </Button>
               </div>
             </div>
