@@ -1,3 +1,4 @@
+
 import type { SVGProps } from 'react';
 
 export function TempleIcon(props: SVGProps<SVGSVGElement>) {
@@ -24,6 +25,34 @@ export function TempleIcon(props: SVGProps<SVGSVGElement>) {
       <path d="M6 16h12" />
     </svg>
   );
+}
+
+export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...props}
+        >
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="m12 9 0-5" />
+            <path d="m12 15 0 5" />
+            <path d="m9 12 -5 0" />
+            <path d="m15 12 5 0" />
+            <path d="m19.07 4.93 -1.41 1.41" />
+            <path d="m6.34 17.66 -1.41 1.41" />
+            <path d="m19.07 19.07 -1.41-1.41" />
+            <path d="m6.34 6.34 -1.41-1.41" />
+        </svg>
+    )
 }
 
 export function FeatherIcon(props: SVGProps<SVGSVGElement>) {
