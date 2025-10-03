@@ -4,29 +4,29 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CheckCircle2, Route, Shield, Users } from 'lucide-react';
+import { CheckCircle2, Route, Shield, Users, Bot, CalendarDays, LayoutDashboard, BrainCircuit } from 'lucide-react';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 
 const features = [
   {
-    icon: <CheckCircle2 className="h-10 w-10 text-primary" />,
-    title: 'Fair & Transparent',
-    description: 'Our Nyaya engine ensures a fair, transparent queue for everyone.',
+    icon: <BrainCircuit className="h-10 w-10 text-primary" />,
+    title: 'Smart Trip Planning',
+    description: 'Our AI analyzes crowd patterns to recommend the best, most serene dates for your visit.',
   },
   {
-    icon: <Route className="h-10 w-10 text-primary" />,
-    title: 'Freedom to Explore',
-    description: "Don't wait in line. Explore the city while you hold your spot virtually.",
-  },
-  {
-    icon: <Shield className="h-10 w-10 text-primary" />,
-    title: 'Safety First',
-    description: 'Real-time monitoring and SOS features keep you safe.',
+    icon: <Bot className="h-10 w-10 text-primary" />,
+    title: 'AI-Powered Itinerary',
+    description: "Get a personalized, hour-by-hour schedule for your entire day, tailored to your preferences.",
   },
   {
     icon: <Users className="h-10 w-10 text-primary" />,
-    title: 'Inclusive by Design',
-    description: 'Priority services and assistance for seniors and differently-abled devotees.',
+    title: 'Virtual Queuing',
+    description: 'Book your spot from anywhere and explore the city freely instead of waiting in line for hours.',
+  },
+  {
+    icon: <LayoutDashboard className="h-10 w-10 text-primary" />,
+    title: 'Live Dashboard',
+    description: 'Stay updated with real-time queue status, alerts, and smart re-routing suggestions.',
   },
 ];
 
@@ -51,17 +51,17 @@ export default function Home() {
           <div className="relative container mx-auto flex h-full items-end pb-16 md:pb-24 text-center md:text-left">
             <div className="max-w-3xl">
               <h1 className="font-headline text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-8xl">
-                Experience Tranquility, Not Queues.
+                Your Smart Pilgrimage Planner
               </h1>
               <p className="mt-6 text-xl leading-8 text-muted-foreground">
-                Dharma transforms chaotic crowds into a predictable, comfortable flow, giving you the freedom to explore while you wait.
+                Intelligently plan your sacred journey with AI-powered itineraries, smart booking, and virtual queues. Experience divinity, not delays.
               </p>
               <div className="mt-10 flex items-center justify-center md:justify-start gap-x-6">
                 <Button asChild size="lg" className="text-lg py-7 px-8">
-                  <Link href="/register">Join Virtual Queue</Link>
+                  <Link href="/trip-planner">Plan Your Trip</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
-                  <Link href="/queue">Check My Status</Link>
+                  <Link href="/dashboard">Go to Dashboard</Link>
                 </Button>
               </div>
             </div>
@@ -72,10 +72,10 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
               <h2 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                Dignity, Fairness, and Tranquility
+                A Divine Experience, Intelligently Designed
               </h2>
               <p className="mt-4 max-w-2xl mx-auto text-xl text-muted-foreground">
-                Core principles that guide the Dharma app.
+                From planning to darshan, every step is seamless.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">

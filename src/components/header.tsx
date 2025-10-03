@@ -13,23 +13,23 @@ export default function Header() {
             <span className="font-bold font-headline text-lg tracking-wider">Dharma</span>
           </Link>
         </div>
-        <nav className="hidden md:flex flex-1 items-center justify-center space-x-4">
+        <nav className="hidden md:flex flex-1 items-center justify-center space-x-2">
             <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/#features">Features</Link>
+                <Link href="/dashboard">Dashboard</Link>
             </Button>
             <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/#faq">FAQ</Link>
+                <Link href="/day-planner">Day Planner</Link>
             </Button>
              <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/dashboard">Dashboard</Link>
+                <Link href="/trip-planner">Trip Planner</Link>
             </Button>
         </nav>
         <div className="flex items-center justify-end space-x-2 ml-auto">
             <Button asChild variant="ghost">
-                <Link href="/queue">Check Status</Link>
+                <Link href="/dashboard">My Dashboard</Link>
             </Button>
             <Button asChild>
-                <Link href="/register">Join Queue</Link>
+                <Link href="/trip-planner">Plan Your Trip</Link>
             </Button>
         </div>
       </div>
