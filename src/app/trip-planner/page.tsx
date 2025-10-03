@@ -11,13 +11,14 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { ArrowRight, Calendar as CalendarIcon, Loader2, Wand2 } from 'lucide-react';
 import { addDays, format } from 'date-fns';
+import { type DateRange } from 'react-day-picker';
 
 type TripPlannerStep = 'location' | 'date' | 'recommendation';
 
 export default function TripPlannerPage() {
   const [step, setStep] = useState<TripPlannerStep>('location');
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [dateRange, setDateRange] = useState<DateRange | undefined>();
   const [isFindingTime, setIsFindingTime] = useState(false);
 
   const handleLocationSelect = (locationId: string) => {
@@ -26,7 +27,7 @@ export default function TripPlannerPage() {
   };
 
   const handleFindBestTime = () => {
-    if (!selectedDate) return;
+    if (!dateRange?.from || !dateRange?.to) return;
     setIsFindingTime(true);
     // Simulate AI analysis
     setTimeout(() => {
@@ -70,9 +71,9 @@ export default function TripPlannerPage() {
                       onClick={() => handleLocationSelect(loc.id)}
                       className="text-left rounded-lg overflow-hidden border-2 border-transparent hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 transform hover:-translate-y-1 block w-full"
                     >
-                      <Card className="overflow-hidden">
+                      <Card className="overflow-hidden relative h-64 w-full">
                         {img && (
-                          <div className="relative h-64 w-full">
+                          <>
                             <Image
                               src={img.imageUrl}
                               alt={loc.name}
@@ -81,12 +82,12 @@ export default function TripPlannerPage() {
                               className="object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                            <div className="absolute bottom-0 left-0 p-6">
-                                <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
-                                <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
-                            </div>
-                          </div>
+                          </>
                         )}
+                        <CardHeader className="absolute bottom-0 left-0">
+                            <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
+                            <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
+                        </CardHeader>
                       </Card>
                     </button>
                   );
@@ -103,7 +104,7 @@ export default function TripPlannerPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
                 <div className={cn("flex h-8 w-8 items-center justify-center rounded-full", step === 'date' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>2</div>
-                Select Visit Date
+                Select Your Available Dates
               </CardTitle>
               {location && step !== 'location' && (
                   <CardDescription>
@@ -113,31 +114,38 @@ export default function TripPlannerPage() {
             </CardHeader>
             <CardContent className={cn("flex flex-col md:flex-row items-center justify-center gap-8", step !== 'date' && 'pointer-events-none')}>
                 <Calendar
-                    mode="single"
-                    selected={selectedDate}
-                    onSelect={setSelectedDate}
+                    mode="range"
+                    selected={dateRange}
+                    onSelect={setDateRange}
                     fromDate={today}
-                    toDate={addDays(today, 3)}
+                    toDate={addDays(today, 30)}
                     className="rounded-md border bg-background/50"
+                    numberOfMonths={1}
                 />
                 <div className="text-center md:text-left">
                     <p className="text-muted-foreground mb-4">
-                        Select a date within the next 3 days. Our AI will recommend the best time to visit based on predicted crowd levels.
+                        Select a date range for your visit. Our AI will recommend the best day within this period based on predicted crowd levels.
                     </p>
-                    <Button size="lg" disabled={!selectedDate || isFindingTime} onClick={handleFindBestTime}>
+                    <Button size="lg" disabled={!dateRange?.from || !dateRange?.to || isFindingTime} onClick={handleFindBestTime}>
                         {isFindingTime ? (
                             <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Finding Best Time...
+                                Finding Best Day...
                             </>
                         ) : (
                             <>
-                                Find Best Time <ArrowRight className="ml-2" />
+                                Find Best Day <ArrowRight className="ml-2" />
                             </>
                         )}
                     </Button>
-                     {selectedDate && (
-                        <p className="text-sm mt-4 text-muted-foreground">Selected Date: <span className="font-semibold text-foreground">{format(selectedDate, "PPP")}</span></p>
+                     {dateRange?.from && (
+                        <p className="text-sm mt-4 text-muted-foreground">
+                          Selected Period:{" "}
+                          <span className="font-semibold text-foreground">
+                            {format(dateRange.from, "LLL dd, y")}
+                            {dateRange.to && ` - ${format(dateRange.to, "LLL dd, y")}`}
+                          </span>
+                        </p>
                     )}
                 </div>
             </CardContent>
