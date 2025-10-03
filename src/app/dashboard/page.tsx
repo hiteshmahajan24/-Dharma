@@ -72,7 +72,7 @@ const content = {
         mapExplorerDescription: 'Select a pilgrimage site to view key temples and locations on the map.',
         exploreNearbyTitle: 'Explore Nearby',
         exploreNearbyDescription: 'Discover cultural spots and events happening now.',
-        congestion: 'Congestion',
+        congestion: 'Crowd Level',
         low: 'Low',
         moderate: 'Moderate',
         high: 'High',
@@ -120,7 +120,7 @@ const content = {
         mapExplorerDescription: 'मानचित्र पर प्रमुख मंदिरों और स्थानों को देखने के लिए एक तीर्थ स्थल का चयन करें।',
         exploreNearbyTitle: 'आस-पास का अन्वेषण करें',
         exploreNearbyDescription: 'अभी हो रहे सांस्कृतिक स्थलों और घटनाओं की खोज करें।',
-        congestion: 'भीड़',
+        congestion: 'भीड़ का स्तर',
         low: 'कम',
         moderate: 'मध्यम',
         high: 'उच्च',
@@ -168,8 +168,8 @@ const content = {
         mapExplorerDescription: 'નકશા પર મુખ્ય મંદિરો અને સ્થાનો જોવા માટે તીર્થસ્થળ પસંદ કરો.',
         exploreNearbyTitle: 'નજીકમાં અન્વેષણ કરો',
         exploreNearbyDescription: 'હમણાં થતી સાંસ્કૃતિક જગ્યાઓ અને ઇવેન્ટ્સ શોધો.',
-        congestion: 'ભીડ',
-        low: 'ઓછી',
+        congestion: 'ભીડનું સ્તર',
+        low: 'ઓછું',
         moderate: 'મધ્યમ',
         high: 'વધુ',
         myGroupTitle: 'મારું જૂથ',
@@ -216,7 +216,7 @@ const content = {
         mapExplorerDescription: 'नकाशावर प्रमुख मंदिरे आणि ठिकाणे पाहण्यासाठी तीर्थक्षेत्र निवडा.',
         exploreNearbyTitle: 'जवळपास एक्सप्लोर करा',
         exploreNearbyDescription: 'आता होत असलेली सांस्कृतिक ठिकाणे आणि कार्यक्रम शोधा.',
-        congestion: 'गर्दी',
+        congestion: 'गर्दीची पातळी',
         low: 'कमी',
         moderate: 'मध्यम',
         high: 'उच्च',
@@ -264,7 +264,7 @@ const content = {
         mapExplorerDescription: 'মানচিত্রে প্রধান মন্দির এবং অবস্থানগুলি দেখতে একটি তীর্থস্থান নির্বাচন করুন।',
         exploreNearbyTitle: 'কাছাকাছি অন্বেষণ করুন',
         exploreNearbyDescription: 'এখন ঘটছে এমন সাংস্কৃতিক স্থান এবং ইভেন্টগুলি আবিষ্কার করুন।',
-        congestion: 'ভিড়',
+        congestion: 'ভিড়ের স্তর',
         low: 'কম',
         moderate: 'মাঝারি',
         high: 'উচ্চ',
@@ -308,11 +308,11 @@ const content = {
         dayPlannerTitle: 'AI-இயங்கும் நாள் திட்டமிடுபவர்',
         dayPlannerDescription: 'ஏற்கனவே முன்பதிவு உள்ளதா அல்லது விருப்பங்களை ஆராய விரும்புகிறீர்களா? உடனடியாக ஒரு தனிப்பயன் திட்டத்தை உருவாக்கவும்.',
         generatePlan: 'திட்டத்தை உருவாக்கு',
-        mapExplorerTitle: 'புனித யாத்திரை வரைபட எக்ஸ்ப்ளோரர்',
+        mapExplorerTitle: 'புனித யாத்திரை வரைபட எக்ஸ்ப்ளோரర్',
         mapExplorerDescription: 'வரைபடத்தில் முக்கிய கோயில்கள் மற்றும் இடங்களைக் காண ஒரு புனித யாத்திரை தளத்தைத் தேர்ந்தெடுக்கவும்.',
         exploreNearbyTitle: 'அருகிலுள்ளவற்றை ஆராயுங்கள்',
         exploreNearbyDescription: 'இப்போது நடக்கும் கலாச்சார இடங்கள் மற்றும் நிகழ்வுகளைக் கண்டறியவும்.',
-        congestion: 'கூட்டம்',
+        congestion: 'கூட்ட நிலை',
         low: 'குறைந்த',
         moderate: 'மிதமான',
         high: 'அதிக',
@@ -610,7 +610,7 @@ function ExploreAttractions({t}: {t: typeof content.en}) {
                 <AlertDescription>{event.description} at {event.location}.</AlertDescription>
             </Alert>
         ))}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
           {attractions.map(attraction => {
             const img = PlaceHolderImages.find(p => p.id === attraction.imageUrlId);
             const typedCongestion = attraction.congestion as keyof typeof congestionMap;
@@ -716,3 +716,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
