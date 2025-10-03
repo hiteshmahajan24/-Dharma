@@ -13,24 +13,21 @@ export default function Header() {
             <span className="font-bold font-headline text-lg tracking-wider">Dharma</span>
           </Link>
         </div>
-        <nav className="hidden md:flex flex-1 items-center justify-center space-x-2">
-            <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/dashboard">Dashboard</Link>
-            </Button>
-            <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/day-planner">Day Planner</Link>
-            </Button>
-             <Button asChild variant="link" className="text-muted-foreground hover:text-primary">
-                <Link href="/trip-planner">Trip Planner</Link>
-            </Button>
+        <nav className="hidden md:flex flex-1 items-center space-x-6">
+            <Link href="/dashboard" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+                Dashboard
+            </Link>
+            <Link href="/day-planner" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+                Day Planner
+            </Link>
+             <Link href="/trip-planner" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+                Trip Planner
+            </Link>
         </nav>
-        <div className="flex items-center justify-end space-x-2 ml-auto">
-            <Button asChild variant="ghost">
-                <Link href="/dashboard">My Dashboard</Link>
-            </Button>
-            <Button asChild>
-                <Link href="/trip-planner">Plan Your Trip</Link>
-            </Button>
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <Button asChild>
+            <Link href="/register">Book Now</Link>
+          </Button>
         </div>
       </div>
     </header>
