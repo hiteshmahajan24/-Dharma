@@ -3,7 +3,7 @@
 
 import { useFormState, useFormStatus } from 'react-dom';
 import { getItinerary, type ItineraryActionState } from '@/app/actions';
-import { AlertCircle, Bot, CalendarCheck, Car, FerrisWheel, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise, Sunset } from 'lucide-react';
+import { AlertCircle, Bot, CalendarCheck, Car, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
