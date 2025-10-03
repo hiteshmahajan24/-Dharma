@@ -13,6 +13,33 @@ export const nowServing = {
   batchNumber: 115,
 };
 
+export const pilgrimageLocations = [
+    {
+        id: 'dwarka',
+        name: 'Dwarkadhish Temple, Dwarka',
+        imageUrlId: 'dwarka',
+        description: 'A sacred Hindu temple dedicated to Lord Krishna, located in the ancient city of Dwarka.'
+    },
+    {
+        id: 'somnath',
+        name: 'Somnath Temple, Somnath',
+        imageUrlId: 'somnath',
+        description: 'The first among the twelve Jyotirlinga shrines of Shiva, a testament to resilience and faith.'
+    },
+    {
+        id: 'ambaji',
+        name: 'Ambaji Temple, Ambaji',
+        imageUrlId: 'ambaji',
+        description: 'A major Shakti Peeth, attracting millions of devotees to the mother goddess Amba.'
+    },
+    {
+        id: 'pavagadh',
+        name: 'Kalika Mata Temple, Pavagadh',
+        imageUrlId: 'pavagadh',
+        description: 'Situated atop Pavagadh Hill, this ancient temple is a revered Shakti Peeth.'
+    }
+];
+
 export const attractions = [
   {
     id: 'att1',
@@ -52,7 +79,3 @@ export const groupMembers = [
     { name: 'S. Sharma', relation: 'Spouse' },
     { name: 'A. Sharma', relation: 'Child' },
 ];
-
-
-
-    

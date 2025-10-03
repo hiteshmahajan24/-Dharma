@@ -18,6 +18,7 @@ import {
   Users,
   Warehouse,
   Footprints,
+  CalendarDays,
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
 import type { ActionState } from '@/app/actions';
@@ -32,7 +33,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
 import { Progress } from '@/components/ui/progress';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 
 function QueueStatus() {
@@ -199,49 +199,24 @@ function SmartRerouting() {
   );
 }
 
-function TravelPlanner() {
+function TripPlannerCard() {
   return (
-      <Card className="bg-card/60 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner: Dwarka</CardTitle>
-          <CardDescription>Explore the sacred sites of Dwarka with a live map.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-border">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60036.79469956407!2d68.9329994399723!3d22.25301889851674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sDwarkadhish%20Temple%2C%20Gomti%20Ghat%2C%20Nageshwar%20Jyotirlinga%2C%20Bet%20Dwarka!5e0!3m2!1sen!2sin!4v1760190154333!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Dwarka Pilgrimage Map"
-            ></iframe>
-          </div>
-          <div className="mt-4 space-y-2">
-            <h4 className="font-semibold text-muted-foreground">Highlighted Locations:</h4>
-            <div className="flex flex-wrap gap-2">
-                <Badge variant="outline" className="flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-destructive" />
-                    Dwarkadhish Temple
-                </Badge>
-                 <Badge variant="outline" className="flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-destructive" />
-                    Gomti Ghat
-                </Badge>
-                 <Badge variant="outline" className="flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-destructive" />
-                    Nageshwar Jyotirlinga
-                </Badge>
-                 <Badge variant="outline" className="flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-destructive" />
-                    Bet Dwarka
-                </Badge>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+    <Card className="bg-card/60 backdrop-blur-sm">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <CalendarDays className="w-6 h-6 text-primary" /> 
+          Plan Your Divine Journey
+        </CardTitle>
+        <CardDescription>
+          Book your virtual queue slot, get AI-powered time suggestions, and plan your entire day.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Button asChild size="lg" className="w-full">
+          <Link href="/trip-planner">Start Planning</Link>
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -298,29 +273,29 @@ function ProfileAndSupport() {
               </ul>
           </CardContent>
       </Card>
-        {userQueueStatus.isSpecialAssistance && (
-          <Card className="border-secondary bg-secondary/10 backdrop-blur-sm">
-              <CardHeader>
-                  <CardTitle className="flex items-center gap-3 text-secondary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                  <p className="text-secondary-foreground/80 dark:text-secondary/90">Special assistance is active for your group.</p>
-                  <Button variant="secondary" className="w-full">Request Priority Service</Button>
-              </CardContent>
-          </Card>
-        )}
-        <Card className="bg-card/60 backdrop-blur-sm">
-          <CardHeader>
-              <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
-          </CardHeader>
-            <CardContent>
-              <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4"/>
-                  <AlertTitle>Emergency Evacuation</AlertTitle>
-                  <AlertDescription>Follow the green-lit path to Exit Gate 4 immediately.</AlertDescription>
-              </Alert>
+      {userQueueStatus.isSpecialAssistance && (
+        <Card className="border-secondary bg-secondary/10 backdrop-blur-sm">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-secondary"><HeartHandshake className="w-6 h-6"/> Zone S Support</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+                <p className="text-secondary-foreground/80 dark:text-secondary/90">Special assistance is active for your group.</p>
+                <Button variant="secondary" className="w-full">Request Priority Service</Button>
             </CardContent>
         </Card>
+      )}
+      <Card className="bg-card/60 backdrop-blur-sm">
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary"/> Safety & Alerts</CardTitle>
+        </CardHeader>
+          <CardContent>
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4"/>
+                <AlertTitle>Emergency Evacuation</AlertTitle>
+                <AlertDescription>Follow the green-lit path to Exit Gate 4 immediately.</AlertDescription>
+            </Alert>
+          </CardContent>
+      </Card>
     </div>
   );
 }
@@ -342,7 +317,7 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           <div className="lg:col-span-2 space-y-8">
-             <TravelPlanner />
+             <TripPlannerCard />
              <ExploreAttractions />
           </div>
           <div className="lg:col-span-1 space-y-8">
@@ -354,5 +329,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
