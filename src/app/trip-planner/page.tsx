@@ -9,17 +9,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { ArrowRight, Calendar as CalendarIcon, Loader2, Wand2 } from 'lucide-react';
-import { addDays, format } from 'date-fns';
+import { ArrowRight, Calendar as CalendarIcon, Loader2, Wand2, PartyPopper } from 'lucide-react';
+import { addDays, format, differenceInDays } from 'date-fns';
 import { type DateRange } from 'react-day-picker';
+import { useRouter } from 'next/navigation';
 
 type TripPlannerStep = 'location' | 'date' | 'recommendation';
 
 export default function TripPlannerPage() {
+  const router = useRouter();
   const [step, setStep] = useState<TripPlannerStep>('location');
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
   const [dateRange, setDateRange] = useState<DateRange | undefined>();
-  const [isFindingTime, setIsFindingTime] = useState(false);
+  const [isFindingTime, startTransition] = useTransition();
+
+  const [recommendedDate, setRecommendedDate] = useState<Date | null>(null);
+  const [recommendationReason, setRecommendationReason] = useState<string | null>(null);
 
   const handleLocationSelect = (locationId: string) => {
     setSelectedLocation(locationId);
@@ -28,13 +33,27 @@ export default function TripPlannerPage() {
 
   const handleFindBestTime = () => {
     if (!dateRange?.from || !dateRange?.to) return;
-    setIsFindingTime(true);
-    // Simulate AI analysis
-    setTimeout(() => {
+    
+    startTransition(() => {
+      // Simulate AI analysis
+      setTimeout(() => {
+        const from = dateRange.from!;
+        const to = dateRange.to!;
+        const dayDifference = differenceInDays(to, from);
+        const randomDayOffset = Math.floor(Math.random() * (dayDifference + 1));
+        const newRecommendedDate = addDays(from, randomDayOffset);
+        
+        setRecommendedDate(newRecommendedDate);
+        setRecommendationReason(`This ${format(newRecommendedDate, "EEEE")} is recommended due to typically lower footfall on weekdays, offering a more serene darshan experience.`);
+        
         setStep('recommendation');
-        setIsFindingTime(false);
-    }, 500);
+      }, 500);
+    });
   };
+
+  const handleBooking = () => {
+    router.push('/register');
+  }
 
   const today = new Date();
   const location = pilgrimageLocations.find(l => l.id === selectedLocation);
@@ -72,24 +91,20 @@ export default function TripPlannerPage() {
                       className="text-left rounded-lg overflow-hidden border-2 border-transparent hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 transform hover:-translate-y-1 block w-full"
                     >
                       <div className="overflow-hidden relative h-64 w-full group">
-                        <Card className="overflow-hidden relative h-64 w-full">
-                            {img && (
-                            <>
-                                <Image
-                                src={img.imageUrl}
-                                alt={loc.name}
-                                data-ai-hint={img.imageHint}
-                                fill
-                                className="object-cover group-hover:scale-105 transition-transform duration-300"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                            </>
-                            )}
-                             <CardHeader className="absolute bottom-0 left-0">
-                                <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
-                                <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
-                            </CardHeader>
-                        </Card>
+                        {img && (
+                          <Image
+                            src={img.imageUrl}
+                            alt={loc.name}
+                            data-ai-hint={img.imageHint}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                        <CardHeader className="absolute bottom-0 left-0">
+                            <CardTitle className="text-2xl font-headline text-white">{loc.name}</CardTitle>
+                            <CardDescription className="text-sm text-white/80 mt-2">{loc.description}</CardDescription>
+                        </CardHeader>
                       </div>
                     </button>
                   );
@@ -136,7 +151,7 @@ export default function TripPlannerPage() {
                             </>
                         ) : (
                             <>
-                                Find Best Day <ArrowRight className="ml-2" />
+                                Find Best Day <Wand2 className="ml-2" />
                             </>
                         )}
                     </Button>
@@ -163,17 +178,35 @@ export default function TripPlannerPage() {
                 <div className={cn("flex h-8 w-8 items-center justify-center rounded-full", step === 'recommendation' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>3</div>
                 AI Recommendation
               </CardTitle>
-               <CardDescription>
+               {!recommendedDate && (
+                 <CardDescription>
                     Our AI is analyzing crowd patterns to suggest the optimal time for your visit.
                 </CardDescription>
+               )}
             </CardHeader>
             <CardContent className="text-center">
-                 <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-lg bg-background/50 border-dashed border-2">
-                    <Wand2 className="h-10 w-10 text-primary animate-pulse" />
-                    <p className="font-semibold text-lg">Analyzing best times for {location?.name.split(',')[0]}...</p>
-                    <p className="text-muted-foreground">This may take a moment. Please wait.</p>
-                    <Loader2 className="h-6 w-6 animate-spin mt-4" />
-                </div>
+                 {isFindingTime ? (
+                    <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-lg bg-background/50 border-dashed border-2">
+                        <Wand2 className="h-10 w-10 text-primary animate-pulse" />
+                        <p className="font-semibold text-lg">Analyzing best times for {location?.name.split(',')[0]}...</p>
+                        <p className="text-muted-foreground">This may take a moment. Please wait.</p>
+                        <Loader2 className="h-6 w-6 animate-spin mt-4" />
+                    </div>
+                 ) : recommendedDate ? (
+                    <div className="p-6 bg-background/50 rounded-lg border-2 border-primary/20 text-center">
+                        <PartyPopper className="h-12 w-12 text-primary mx-auto mb-4"/>
+                        <p className="text-muted-foreground">The best day for your visit is:</p>
+                        <p className="font-headline text-4xl text-primary my-2">{format(recommendedDate, 'EEEE, LLL do')}</p>
+                        <p className="text-muted-foreground max-w-md mx-auto">{recommendationReason}</p>
+                        <Button size="lg" className="mt-6" onClick={handleBooking}>
+                            Book Virtual Queue Slot <ArrowRight className="ml-2"/>
+                        </Button>
+                    </div>
+                 ) : (
+                    <div className="text-muted-foreground p-8">
+                        Please select a date range above to get a recommendation.
+                    </div>
+                 )}
             </CardContent>
           </Card>
         </div>
