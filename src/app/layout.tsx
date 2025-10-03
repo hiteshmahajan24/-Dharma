@@ -4,6 +4,7 @@ import Header from '@/components/header';
 import SOSButton from '@/components/sos-button';
 import './globals.css';
 import { cn } from '@/lib/utils';
+import { userQueueStatus } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Dharma',
@@ -15,6 +16,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showSOSButton = userQueueStatus.currentZone === 'P' || userQueueStatus.currentZone === 'S';
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -35,7 +38,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
           </div>
         </div>
-        <SOSButton />
+        {showSOSButton && <SOSButton />}
         <Toaster />
       </body>
     </html>
