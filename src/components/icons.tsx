@@ -31,8 +31,6 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -41,27 +39,21 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
             strokeLinejoin="round"
             {...props}
         >
-            <circle cx="12" cy="12" r="10" />
-            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+            <path d="M12 2.5l1.5 2.5 -1.5 1.5 -1.5 -1.5z" />
+            <path d="M21.5 12l-2.5 1.5 -1.5 -1.5 1.5 -1.5z" />
+            <path d="M12 21.5l-1.5 -2.5 1.5 -1.5 1.5 1.5z" />
+            <path d="M2.5 12l2.5 -1.5 1.5 1.5 -1.5 1.5z" />
             
-            {/* 8 main spokes */}
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="m4.93 19.07 1.41-1.41" />
-            <path d="m17.66 6.34 1.41-1.41" />
-
-            {/* Inner jagged ring */}
-            <circle cx="12" cy="12" r="6" strokeDasharray="2 2" strokeWidth="1.5"/>
-
-            {/* Outer flame-like pattern */}
-            <path d="M20.34 10.34 22 12l-1.66 1.66" />
-            <path d="M3.66 10.34 2 12l1.66 1.66" />
-            <path d="M10.34 3.66 12 2l1.66 1.66" />
-            <path d="M10.34 20.34 12 22l1.66-1.66" />
+            <path d="M5.5 5.5l2.1 2.1 -1.06 1.06 -2.1 -2.1z" transform="rotate(0 12 12)" />
+            <path d="M18.5 5.5l-2.1 2.1 1.06 1.06 2.1 -2.1z" transform="rotate(0 12 12)" />
+            <path d="M5.5 18.5l2.1 -2.1 -1.06 -1.06 -2.1 2.1z" transform="rotate(0 12 12)" />
+            <path d="M18.5 18.5l-2.1 -2.1 1.06 -1.06 2.1 2.1z" transform="rotate(0 12 12)" />
+            
+            <path d="M8.5 3.5l2 2 -2 1.5 -2 -2z" />
+            <path d="M20.5 8.5l-2 2 -1.5 -2 2 -2z" />
+            <path d="M15.5 20.5l-2 -2 2 -1.5 2 2z" />
+            <path d="M3.5 15.5l2 -2 1.5 2 -2 2z" />
         </svg>
     )
 }
