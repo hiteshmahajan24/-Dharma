@@ -17,7 +17,7 @@ export async function getSmartReroutingSuggestion(
     // For demo purposes, we are hardcoding the input to the AI flow.
     const input: SmartReroutingInput = {
       // Using a placeholder image data URI as required by the schema.
-      currentLocation: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+      currentLocation: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
       plannedPath: 'Walk to main temple entrance via East Gate path.',
       nearbyAttractions: `
         - Ganga Aarti Ghat: Spiritual ceremony on the river bank.
