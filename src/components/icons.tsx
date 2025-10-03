@@ -39,21 +39,16 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
             strokeLinejoin="round"
             {...props}
         >
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
-            <path d="M12 2.5l1.5 2.5 -1.5 1.5 -1.5 -1.5z" />
-            <path d="M21.5 12l-2.5 1.5 -1.5 -1.5 1.5 -1.5z" />
-            <path d="M12 21.5l-1.5 -2.5 1.5 -1.5 1.5 1.5z" />
-            <path d="M2.5 12l2.5 -1.5 1.5 1.5 -1.5 1.5z" />
-            
-            <path d="M5.5 5.5l2.1 2.1 -1.06 1.06 -2.1 -2.1z" transform="rotate(0 12 12)" />
-            <path d="M18.5 5.5l-2.1 2.1 1.06 1.06 2.1 -2.1z" transform="rotate(0 12 12)" />
-            <path d="M5.5 18.5l2.1 -2.1 -1.06 -1.06 -2.1 2.1z" transform="rotate(0 12 12)" />
-            <path d="M18.5 18.5l-2.1 -2.1 1.06 -1.06 2.1 2.1z" transform="rotate(0 12 12)" />
-            
-            <path d="M8.5 3.5l2 2 -2 1.5 -2 -2z" />
-            <path d="M20.5 8.5l-2 2 -1.5 -2 2 -2z" />
-            <path d="M15.5 20.5l-2 -2 2 -1.5 2 2z" />
-            <path d="M3.5 15.5l2 -2 1.5 2 -2 2z" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 4L14 7L12 6L10 7L12 4Z" />
+            <path d="M20 12L17 14L18 12L17 10L20 12Z" />
+            <path d="M12 20L10 17L12 18L14 17L12 20Z" />
+            <path d="M4 12L7 10L6 12L7 14L4 12Z" />
+            <path d="M6.34 6.34L8.46 8.46L7.76 9.17L5.64 7.05L6.34 6.34Z" />
+            <path d="M17.66 6.34L15.54 8.46L16.24 9.17L18.36 7.05L17.66 6.34Z" />
+            <path d="M17.66 17.66L15.54 15.54L16.24 14.83L18.36 16.95L17.66 17.66Z" />
+            <path d="M6.34 17.66L8.46 15.54L7.76 14.83L5.64 16.95L6.34 17.66Z" />
         </svg>
     )
 }
