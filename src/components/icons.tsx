@@ -41,14 +41,27 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
         >
             <circle cx="12" cy="12" r="1.5" fill="currentColor" />
             <circle cx="12" cy="12" r="10" />
-            <path d="M12 4L14 7L12 6L10 7L12 4Z" />
-            <path d="M20 12L17 14L18 12L17 10L20 12Z" />
-            <path d="M12 20L10 17L12 18L14 17L12 20Z" />
-            <path d="M4 12L7 10L6 12L7 14L4 12Z" />
-            <path d="M6.34 6.34L8.46 8.46L7.76 9.17L5.64 7.05L6.34 6.34Z" />
-            <path d="M17.66 6.34L15.54 8.46L16.24 9.17L18.36 7.05L17.66 6.34Z" />
-            <path d="M17.66 17.66L15.54 15.54L16.24 14.83L18.36 16.95L17.66 17.66Z" />
-            <path d="M6.34 17.66L8.46 15.54L7.76 14.83L5.64 16.95L6.34 17.66Z" />
+            {/* 16 sharp blades around the circumference */}
+            <path d="M12 2 L13 4 L11 4 Z" />
+            <path d="M22 12 L20 13 L20 11 Z" />
+            <path d="M12 22 L11 20 L13 20 Z" />
+            <path d="M2 12 L4 11 L4 13 Z" />
+
+            <path d="M5.64 5.64 L7.05 7.05 L5.64 8.46 Z" />
+            <path d="M18.36 5.64 L16.95 7.05 L18.36 8.46 Z" />
+            <path d="M18.36 18.36 L16.95 16.95 L18.36 15.54 Z" />
+            <path d="M5.64 18.36 L7.05 16.95 L5.64 15.54 Z" />
+            
+            <path d="M4 12 L4 11 L2 12 L4 13 L4 12" transform="rotate(22.5, 12, 12)" />
+            <path d="M20 12 L20 13 L22 12 L20 11 L20 12" transform="rotate(22.5, 12, 12)" />
+
+            <path d="M4 12 L4 11 L2 12 L4 13 L4 12" transform="rotate(-22.5, 12, 12)" />
+            <path d="M20 12 L20 13 L22 12 L20 11 L20 12" transform="rotate(-22.5, 12, 12)" />
+
+            <path d="M12 2 L13 4 L11 4 Z" transform="rotate(45, 12, 12)" />
+            <path d="M12 22 L11 20 L13 20 Z" transform="rotate(45, 12, 12)" />
+            <path d="M12 2 L13 4 L11 4 Z" transform="rotate(-45, 12, 12)" />
+            <path d="M12 22 L11 20 L13 20 Z" transform="rotate(-45, 12, 12)" />
         </svg>
     )
 }
