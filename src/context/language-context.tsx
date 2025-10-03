@@ -3,7 +3,7 @@
 
 import { createContext, useContext, useState, ReactNode } from 'react';
 
-type Language = 'en' | 'hi' | 'gu';
+type Language = 'en' | 'hi' | 'gu' | 'mr' | 'bn' | 'ta';
 
 type LanguageContextType = {
   language: Language;

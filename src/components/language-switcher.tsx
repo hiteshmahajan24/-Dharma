@@ -32,6 +32,15 @@ export default function LanguageSwitcher() {
         <DropdownMenuItem onClick={() => setLanguage('gu')}>
           ગુજરાતી (Gujarati)
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('mr')}>
+          मराठी (Marathi)
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('bn')}>
+          বাংলা (Bengali)
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('ta')}>
+          தமிழ் (Tamil)
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
