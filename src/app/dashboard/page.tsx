@@ -17,6 +17,8 @@ import {
   Sparkles,
   Users,
   Warehouse,
+  Footprints,
+  ChevronsRight
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
 import type { ActionState } from '@/app/actions';
@@ -30,6 +32,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
+import { Progress } from '@/components/ui/progress';
+import { cn } from '@/lib/utils';
+import React from 'react';
+
 
 function QueueStatus() {
   const stats = [
@@ -71,6 +77,64 @@ function QueueStatus() {
     </Card>
   );
 }
+
+const queueZones = [
+  { name: 'Virtual', progress: 100 },
+  { name: 'Physical', progress: 30 },
+  { name: 'Darshan', progress: 0 },
+];
+
+const Check = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" {...props}><polyline points="20 6 9 17 4 12"></polyline></svg>
+)
+
+function QueueVisualization() {
+  const avatar = PlaceHolderImages.find((p) => p.id === 'avatar1');
+  const totalProgress = queueZones.reduce((acc, zone, index) => {
+    const zoneWeight = 100 / (queueZones.length);
+    if (zone.progress === 100) {
+      return acc + zoneWeight;
+    }
+    if (zone.progress > 0 && zone.progress < 100) {
+      return acc + (zone.progress / 100) * zoneWeight;
+    }
+    return acc;
+  }, 0);
+
+  return (
+    <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 font-headline text-primary">
+          <Footprints className="h-6 w-6" />
+          Queue in Motion
+        </CardTitle>
+        <CardDescription>A visual representation of your journey.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="relative w-full h-4 rounded-full bg-muted overflow-hidden">
+          <Progress value={totalProgress} className="h-4" />
+          <div
+            className="absolute top-0 h-full flex items-center transition-all duration-1000 ease-in-out"
+            style={{ left: `calc(${totalProgress}% - 1.25rem)` }}
+          >
+            {avatar && (
+              <Avatar className="h-10 w-10 border-4 border-background ring-4 ring-primary bg-background">
+                <AvatarImage src={avatar.imageUrl} data-ai-hint={avatar.imageHint} />
+                <AvatarFallback>YOU</AvatarFallback>
+              </Avatar>
+            )}
+          </div>
+        </div>
+        <div className="flex justify-between text-xs text-muted-foreground mt-2">
+          <span>Start</span>
+          <TempleIcon className="h-4 w-4 text-primary" />
+          <span>Darshan</span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 function SmartRerouting() {
   const [state, setState] = useState<ActionState>({ status: 'idle' });
@@ -265,6 +329,7 @@ export default function DashboardPage() {
     <div className="container mx-auto py-8">
       <div className="space-y-8">
         <QueueStatus />
+        <QueueVisualization />
 
         <Alert className="bg-accent/10 border-accent/20 text-accent-foreground backdrop-blur-sm">
           <Feather className="h-5 w-5 !text-accent-foreground" />
@@ -288,3 +353,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
