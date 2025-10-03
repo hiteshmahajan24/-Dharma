@@ -18,7 +18,6 @@ import {
   Users,
   Warehouse,
   Footprints,
-  ChevronsRight
 } from 'lucide-react';
 import { getSmartReroutingSuggestion } from '@/app/actions';
 import type { ActionState } from '@/app/actions';
@@ -30,11 +29,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { attractions, events, groupMembers, nowServing, userQueueStatus } from '@/lib/data';
+import { attractions, events, groupMembers, nowServing, userQueueStatus, dwarkaLocations } from '@/lib/data';
 import { TempleIcon } from '@/components/icons';
 import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
-import React from 'react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 
 function QueueStatus() {
@@ -78,28 +76,9 @@ function QueueStatus() {
   );
 }
 
-const queueZones = [
-  { name: 'Virtual', progress: 100 },
-  { name: 'Physical', progress: 30 },
-  { name: 'Darshan', progress: 0 },
-];
-
-const Check = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" {...props}><polyline points="20 6 9 17 4 12"></polyline></svg>
-)
-
 function QueueVisualization() {
   const avatar = PlaceHolderImages.find((p) => p.id === 'avatar1');
-  const totalProgress = queueZones.reduce((acc, zone, index) => {
-    const zoneWeight = 100 / (queueZones.length);
-    if (zone.progress === 100) {
-      return acc + zoneWeight;
-    }
-    if (zone.progress > 0 && zone.progress < 100) {
-      return acc + (zone.progress / 100) * zoneWeight;
-    }
-    return acc;
-  }, 0);
+  const totalProgress = userQueueStatus.progress;
 
   return (
     <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
@@ -221,24 +200,51 @@ function SmartRerouting() {
 }
 
 function TravelPlanner() {
-  const mapImage = PlaceHolderImages.find((p) => p.id === 'map');
+  const mapImage = PlaceHolderImages.find((p) => p.id === 'dwarkaMap');
   return (
       <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/> Travel Day Planner: Dwarka</CardTitle>
+          <CardDescription>Explore the sacred sites of Dwarka.</CardDescription>
         </CardHeader>
         <CardContent>
-          {mapImage && (
-            <Image
-              src={mapImage.imageUrl}
-              width={800}
-              height={600}
-              alt={mapImage.description}
-              data-ai-hint={mapImage.imageHint}
-              className="rounded-lg w-full aspect-[4/3] object-cover border-2 border-border"
-            />
-          )}
-          <p className="text-muted-foreground text-sm mt-2">Map showing your location and points of interest.</p>
+          <TooltipProvider>
+            <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden border-2 border-border">
+              {mapImage && (
+                <Image
+                  src={mapImage.imageUrl}
+                  alt={mapImage.description}
+                  data-ai-hint={mapImage.imageHint}
+                  fill
+                  className="object-cover"
+                />
+              )}
+              {dwarkaLocations.map(location => (
+                  <Tooltip key={location.id}>
+                    <TooltipTrigger asChild>
+                      <button className="absolute w-8 h-8 flex items-center justify-center" style={{ top: location.y, left: location.x }}>
+                        <MapPin className="w-6 h-6 text-destructive drop-shadow-lg animate-pulse" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="font-bold">{location.name}</p>
+                      <p className="text-sm text-muted-foreground">{location.description}</p>
+                    </TooltipContent>
+                  </Tooltip>
+              ))}
+            </div>
+          </TooltipProvider>
+          <div className="mt-4 space-y-2">
+            <h4 className="font-semibold text-muted-foreground">Points of Interest:</h4>
+            <div className="flex flex-wrap gap-2">
+                {dwarkaLocations.map(location => (
+                    <Badge key={location.id} variant="outline" className="flex items-center gap-1.5">
+                        <MapPin className="h-3 w-3 text-destructive" />
+                        {location.name}
+                    </Badge>
+                ))}
+            </div>
+          </div>
         </CardContent>
       </Card>
   );
