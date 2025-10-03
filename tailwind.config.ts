@@ -95,6 +95,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "spin": "spin 1s linear infinite",
         "spin-once": "spin 2s ease-in-out",
         "aura-pulse-once": "aura-pulse 2s ease-in-out",
         "glow": "glow 3s ease-in-out infinite",
@@ -107,4 +108,3 @@ export default {
   },
   plugins: [require('tailwindcss-animate')],
 } satisfies Config;
-
