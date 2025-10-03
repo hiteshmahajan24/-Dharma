@@ -20,9 +20,9 @@ import {
   Footprints,
   CalendarDays,
   Globe,
+  Bot,
 } from 'lucide-react';
-import { getSmartReroutingSuggestion } from '@/app/actions';
-import type { ActionState } from '@/app/actions';
+import { getSmartReroutingSuggestion, type SmartReroutingActionState } from '@/app/actions';
 import Link from 'next/link';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -118,7 +118,7 @@ function QueueVisualization() {
 
 
 function SmartRerouting() {
-  const [state, setState] = useState<ActionState>({ status: 'idle' });
+  const [state, setState] = useState<SmartReroutingActionState>({ status: 'idle' });
   const [isPending, startTransition] = useTransition();
 
   const handleSubmit = () => {
@@ -201,21 +201,42 @@ function SmartRerouting() {
   );
 }
 
-function TripPlannerCard() {
+function BookingCard() {
   return (
     <Card className="bg-card/60 backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CalendarDays className="w-6 h-6 text-primary" /> 
-          Plan Your Divine Journey
+          Book a New Trip
         </CardTitle>
         <CardDescription>
-          Book your virtual queue slot, get AI-powered time suggestions, and plan your entire day.
+          Find the best time for your pilgrimage and secure your virtual queue slot.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Button asChild size="lg" className="w-full">
-          <Link href="/trip-planner">Start Planning</Link>
+          <Link href="/trip-planner">Start Full Planning</Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+function DayPlannerCard() {
+  return (
+    <Card className="bg-card/60 backdrop-blur-sm">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Bot className="w-6 h-6 text-primary" /> 
+          AI-Powered Day Planner
+        </CardTitle>
+        <CardDescription>
+          Already have a booking or want to explore options? Instantly generate a custom itinerary.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Button asChild size="lg" className="w-full">
+          <Link href="/day-planner">Generate Itinerary</Link>
         </Button>
       </CardContent>
     </Card>
@@ -372,7 +393,10 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           <div className="lg:col-span-2 space-y-8">
-             <TripPlannerCard />
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <BookingCard />
+                <DayPlannerCard />
+             </div>
              <InteractiveMapPlanner />
              <ExploreAttractions />
           </div>
