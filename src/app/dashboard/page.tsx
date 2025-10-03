@@ -244,10 +244,10 @@ function DayPlannerCard() {
 }
 
 const locationMapUrls = {
-  dwarka: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d60045.63152658838!2d68.93923234979104!3d22.24891404134882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sDwarkadhish%20Temple%20OR%20Gomti%20Ghat%20OR%20Nageshwar%20Jyotirlinga%20OR%20Bet%20Dwarka!5e0!3m2!1sen!2sin!4v1759600127027!5m2!1sen!2sin',
-  somnath: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d30010.793833443345!2d70.3853113941455!3d20.89315699943265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sSomnath%20Temple!5e0!3m2!1sen!2sin!4v1759600216773!5m2!1sen!2sin',
-  ambaji: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d36369.37920150904!2d72.8336585474934!3d24.33144987723908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAmbaji%20Temple!5e0!3m2!1sen!2sin!4v1759600251781!5m2!1sen!2sin',
-  pavagadh: 'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d14748.810534571691!2d73.51139709923362!3d22.478704449831966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sKalika%20Mata%20Temple%2C%20Pavagadh!5e0!3m2!1sen!2sin!4v1759600282121!5m2!1sen!2sin',
+  dwarka: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d14530.8252825832!2d68.96024984920626!3d22.25143328898109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDE1JzEwLjEiTiA2OMKwNTcnNDkuMSJF!5e1!3m2!1sen!2sin!4v1760368119045!5m2!1sen!2sin',
+  somnath: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3698.530361394103!2d70.40003507510214!3d20.88935708092834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDUzJzIxLjciTiA3MMKwMjQnMDkuMyJF!5e1!3m2!1sen!2sin!4v1760368181674!5m2!1sen!2sin',
+  ambaji: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3637.382061556857!2d72.85215687516135!3d24.33158878029513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDE5JzUzLjciTiA3MsKwNTEnMTcuMSJF!5e1!3m2!1sen!2sin!4v1760368212952!5m2!1sen!2sin',
+  pavagadh: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3681.439818818274!2d73.52229507511815!3d22.47847998012678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDI4JzQyLjUiTiA3M8KwMzEnMjkuNSJF!5e1!3m2!1sen!2sin!4v1760368241772!5m2!1sen!2sin',
 };
 
 type LocationId = keyof typeof locationMapUrls;
@@ -409,5 +409,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
