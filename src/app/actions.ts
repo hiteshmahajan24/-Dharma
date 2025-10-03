@@ -2,7 +2,9 @@
 'use server';
 
 import { smartRerouting, type SmartReroutingInput, type SmartReroutingOutput } from '@/ai/flows/smart-rerouting-flow';
-import { generateItinerary, type GenerateItineraryInput, type GenerateItineraryOutput } from '@/ai/flows/generate-itinerary-flow';
+import { generateItinerary } from '@/ai/flows/generate-itinerary-flow';
+import type { GenerateItineraryInput, GenerateItineraryOutput } from '@/ai/flows/itinerary-types';
+
 
 export type SmartReroutingActionState = {
   status: 'idle' | 'pending' | 'success' | 'error';
