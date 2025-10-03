@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getItinerary, type ItineraryActionState } from '@/app/actions';
 import { AlertCircle, Bot, CalendarCheck, Car, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise, MapPin } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -15,7 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { TempleIcon } from '@/components/icons';
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { pilgrimageLocations } from '@/lib/data';
@@ -133,7 +134,7 @@ export default function DayPlannerPage() {
   const hasBooking = !!locationFromURL;
 
   const initialState: ItineraryActionState = { status: 'idle' };
-  const [state, formAction] = useFormState(getItinerary, initialState);
+  const [state, formAction] = useActionState(getItinerary, initialState);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -390,4 +391,5 @@ export default function DayPlannerPage() {
       </div>
     </div>
   );
-}
+
+    
