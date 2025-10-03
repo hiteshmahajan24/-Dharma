@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
@@ -23,24 +25,29 @@ export default function LanguageSwitcher() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setLanguage('en')}>
-          English
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('hi')}>
-          हिन्दी (Hindi)
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('gu')}>
-          ગુજરાતી (Gujarati)
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('mr')}>
-          मराठी (Marathi)
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('bn')}>
-          বাংলা (Bengali)
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setLanguage('ta')}>
-          தமிழ் (Tamil)
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuItem onClick={() => setLanguage('en')}>
+            English
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLanguage('hi')}>
+            हिन्दी (Hindi)
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLanguage('gu')}>
+            ગુજરાતી (Gujarati)
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuItem onClick={() => setLanguage('mr')}>
+            मराठी (Marathi)
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLanguage('bn')}>
+            বাংলা (Bengali)
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLanguage('ta')}>
+            தமிழ் (Tamil)
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
