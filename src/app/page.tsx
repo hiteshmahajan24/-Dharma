@@ -180,7 +180,6 @@ export default function Home() {
   const { language } = useLanguage();
   const content = pageContent[language];
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
-  const featherImage = PlaceHolderImages.find(p => p.id === 'feather');
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -209,23 +208,11 @@ export default function Home() {
                 <Button asChild size="lg" className="text-lg py-7 px-8">
                   <Link href="/trip-planner">{content.planButton}</Link>
                 </Button>
-                <div className="relative group">
-                  {featherImage && (
-                     <Image 
-                        src={featherImage.imageUrl}
-                        alt={featherImage.description}
-                        data-ai-hint={featherImage.imageHint}
-                        width={150}
-                        height={150}
-                        className="absolute -top-12 -right-16 w-36 h-auto object-contain transform -rotate-45 opacity-70 group-hover:opacity-100 transition-opacity animate-glow z-0"
-                     />
-                  )}
-                  <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50 relative z-10">
-                    <Link href="/dashboard">
-                      {content.dashboardButton}
-                    </Link>
-                  </Button>
-                </div>
+                <Button asChild variant="outline" size="lg" className="text-lg py-7 px-8 bg-background/50">
+                  <Link href="/dashboard">
+                    {content.dashboardButton}
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>
