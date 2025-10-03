@@ -29,6 +29,9 @@ export default function LanguageSwitcher() {
         <DropdownMenuItem onClick={() => setLanguage('hi')}>
           हिन्दी (Hindi)
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setLanguage('gu')}>
+          ગુજરાતી (Gujarati)
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
