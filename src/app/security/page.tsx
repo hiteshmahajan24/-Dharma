@@ -27,7 +27,7 @@ const content = {
       High: 'High',
     },
     liveFeedsTitle: 'Live Camera Feeds',
-    liveFeedsDescription: 'Click a zone on the map to highlight its corresponding camera feed below.',
+    liveFeedsDescription: 'Click a zone on the map to view its corresponding camera feed below.',
     crowdAnalyticsTitle: 'Crowd Analytics',
     crowdThroughoutDay: 'Crowd throughout the day',
     interactiveMapTitle: 'Interactive Temple Map',
@@ -242,6 +242,15 @@ export default function SecurityDashboardPage() {
   const activeFeedId = zoneData[selectedZone || '']?.cameraFeedId;
   const hoveredZoneDetails: ZoneDetail | undefined = hoveredZone ? zoneDetails[hoveredZone as keyof typeof zoneDetails] : undefined;
 
+  const feedsToShow = cameraFeeds.filter(feed => {
+      if (!selectedZone) return feed.id === 'cam1';
+      return feed.id === activeFeedId;
+  });
+  if(feedsToShow.length === 0 && cameraFeeds.length > 0) {
+      const mainGateFeed = cameraFeeds.find(f => f.id === 'cam1');
+      if (mainGateFeed) feedsToShow.push(mainGateFeed);
+  }
+
 
   return (
     <div className="container mx-auto py-8 md:py-12">
@@ -324,7 +333,7 @@ export default function SecurityDashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {cameraFeeds.map((feed) => {
+          {feedsToShow.map((feed) => {
             const img = PlaceHolderImages.find((p) => p.id === feed.imageUrlId);
             const typedDensity = feed.crowd_density as keyof typeof densityMap;
 
@@ -413,5 +422,3 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
-
-    

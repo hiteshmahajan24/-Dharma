@@ -2,129 +2,87 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "A serene view of a temple on the banks of the Ganges river.",
-      "imageUrl": "https://images.unsplash.com/photo-1717323821798-8cee2f6826ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZW1wbGUlMjBnYW5nZXN8ZW58MHx8fHwxNzU5MzM5MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A serene view of a temple on the banks of a holy river in India.",
+      "imageUrl": "https://images.unsplash.com/photo-1582712988846-9a217a1a0179?q=80&w=1920&auto=format&fit=crop",
       "imageHint": "temple ganges"
-    },
-    {
-      "id": "features_bg",
-      "description": "A beautiful and intricate pattern on a temple wall.",
-      "imageUrl": "https://images.unsplash.com/photo-1588422256291-d4a3b2b0dd47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjB0ZW1wbGUlMjBwYXR0ZXJufGVufDB8fHx8MTc1OTg3MzIzNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple pattern"
-    },
-    {
-      "id": "attraction1",
-      "description": "A spiritual ceremony taking place at a ghat by the river.",
-      "imageUrl": "https://images.unsplash.com/photo-1667133196212-eba96a31539f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcGlyaXR1YWwlMjBjZXJlbW9ueXxlbnwwfHx8fDE3NTkzMzkxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "spiritual ceremony"
-    },
-    {
-      "id": "attraction2",
-      "description": "A large, ancient banyan tree with sprawling roots.",
-      "imageUrl": "https://images.unsplash.com/photo-1422393682802-921122338109?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFueWFuJTIwdHJlZXxlbnwwfHx8fDE3NTkzMzkxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "banyan tree"
-    },
-    {
-      "id": "attraction3",
-      "description": "A bustling Indian market with colorful stalls.",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzMzkxNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "indian market"
-    },
-    {
-      "id": "avatar1",
-      "description": "Avatar for a user.",
-      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
-    },
-    {
-      "id": "avatar2",
-      "description": "Avatar for another user.",
-      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
-    },
-    {
-      "id": "avatar3",
-      "description": "Avatar for a third user.",
-      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTkzMDY0NTd8MA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
     },
     {
       "id": "dwarka",
       "description": "The majestic Dwarkadhish Temple in Gujarat.",
-      "imageUrl": "https://images.unsplash.com/photo-1717326630036-029bbed12f7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkd2Fya2ElMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1620173834372-f2d6b34d4d7c?q=80&w=1920&auto=format&fit=crop",
       "imageHint": "dwarka temple"
     },
     {
       "id": "somnath",
       "description": "The historic Somnath Temple by the sea.",
-      "imageUrl": "https://images.unsplash.com/photo-1717310686662-d1d0ca8427ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb21uYXRoJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ4NDI0Nnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1602086183353-062b19d45369?q=80&w=1920&auto=format&fit=crop",
       "imageHint": "somnath temple"
     },
     {
       "id": "ambaji",
       "description": "The vibrant Ambaji Temple, a major pilgrimage site.",
-      "imageUrl": "https://images.unsplash.com/photo-1668160747331-4275e35f0713?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbWJhamklMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ2fDA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "ambaji temple"
+      "imageUrl": "https://images.unsplash.com/photo-1594102227194-91322a346853?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "indian temple"
     },
     {
       "id": "pavagadh",
       "description": "The Kalika Mata Temple atop Pavagadh Hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1672215041347-c76cd1b652fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXZhZ2FkaCUyMHRlbXBsZXxlbnwwfHx8fDE3NTk1MDM2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pavagadh temple"
+      "imageUrl": "https://images.unsplash.com/photo-1605224355229-0d1c0a2948c8?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "temple hill"
+    },
+    {
+      "id": "attraction1",
+      "description": "A spiritual ceremony taking place at a ghat by the river.",
+      "imageUrl": "https://images.unsplash.com/photo-1534436500844-c3c3a647e38c?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "ganga aarti"
+    },
+    {
+      "id": "attraction2",
+      "description": "A large, ancient banyan tree with sprawling roots.",
+      "imageUrl": "https://images.unsplash.com/photo-1510705494435-8fb6b43a95c9?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "banyan tree"
+    },
+    {
+      "id": "attraction3",
+      "description": "A bustling Indian market with colorful stalls.",
+      "imageUrl": "https://images.unsplash.com/photo-1599421497952-5441b632943e?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "indian market"
+    },
+    {
+      "id": "avatar1",
+      "description": "Avatar for a user.",
+      "imageUrl": "https://images.unsplash.com/photo-1583244275992-9844c53d42b9?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "indian man"
     },
     {
       "id": "security-cam-1",
       "description": "A CCTV view of a crowded temple entrance.",
-      "imageUrl": "https://images.unsplash.com/photo-1592933517548-f65267a96178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjY3R2JTIwY3Jvd2R8ZW58MHx8fHwxNzU5NTU4MzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cctv crowd"
+      "imageUrl": "https://images.unsplash.com/photo-1542652303-0857395a4502?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "temple crowd"
     },
     {
       "id": "security-cam-2",
-      "description": "A CCTV view of a temple hall.",
-      "imageUrl": "https://images.unsplash.com/photo-1628177303584-6d976a147817?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZW1wbGUlMjBoYWxsfGVufDB8fHx8MTc2MDY4NDAwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple hall"
+      "description": "A CCTV view of a temple queue hall.",
+      "imageUrl": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "temple interior"
     },
     {
       "id": "security-cam-3",
-      "description": "A CCTV view of a counter area.",
-      "imageUrl": "https://images.unsplash.com/photo-1710448987634-b87f116f4d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjY3R2JTIwY291bnRlcnxlbnwwfHx8fDE3NTk1NTgzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cctv counter"
+      "description": "A CCTV view of a prasad counter area.",
+      "imageUrl": "https://images.unsplash.com/photo-1598214886806-2c94a7a8f323?q=80&w=1920&auto=format&fit=crop",
+      "imageHint": "market stall"
     },
     {
       "id": "security-cam-4",
       "description": "A CCTV view of ghat steps by a river in India.",
-      "imageUrl": "https://images.unsplash.com/photo-1536399139755-a7b34015b63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2YXJhbmFzaSUyMGdoYXR8ZW58MHx8fHwxNzYwNjg0MjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1529653762956-b0a27238ab8a?q=80&w=1920&auto=format&fit=crop",
       "imageHint": "varanasi ghat"
     },
     {
       "id": "security-cam-parking",
       "description": "A CCTV view of a parking lot near a temple in India.",
-      "imageUrl": "https://images.unsplash.com/photo-1588602444988-34448add1926?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBwYXJraW5nJTIwbG90fGVufDB8fHx8MTc2MDY4NDEzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560965383-025988631165?q=80&w=1920&auto=format&fit=crop",
       "imageHint": "india parking"
-    },
-    {
-      "id": "security-cam-corridor-1",
-      "description": "A CCTV view of a temple corridor.",
-      "imageUrl": "https://images.unsplash.com/photo-1604724838618-245c78d78b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZW1wbGUlMjBjb3JyaWRvcnxlbnwwfHx8fDE3NjA2ODEwMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple corridor"
-    },
-    {
-      "id": "security-cam-corridor-2",
-      "description": "A CCTV view of another temple corridor.",
-      "imageUrl": "https://images.unsplash.com/photo-1583003468925-5a5f1b835974?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZW1wbGUlMjBjb3JyaWRvcnxlbnwwfHx8fDE3NjA2ODEwMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple corridor"
-    },
-    {
-      "id": "security-cam-office",
-      "description": "A CCTV view of an office.",
-      "imageUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvZmZpY2V8ZW58MHx8fHwxNzYwNjgxMTg5fDA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "office space"
-    },
-    {
-      "id": "security-cam-exit",
-      "description": "A CCTV view of an exit door.",
-      "imageUrl": "https://images.unsplash.com/photo-1552528352-5a5e381413a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxleGl0JTIwZG9vcnxlbnwwfHx8fDE3NjA2ODEyNTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "exit door"
     }
   ]
 }
