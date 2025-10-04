@@ -16,6 +16,8 @@ import { type DateRange } from 'react-day-picker';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/language-context';
 
+type TripPlannerStep = 'location' | 'date' | 'recommendation';
+
 const content = {
   en: {
     title: "Plan Your Divine Journey",
@@ -332,5 +334,3 @@ export default function TripPlannerPage() {
     </div>
   );
 }
-
-    
