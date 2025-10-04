@@ -306,7 +306,7 @@ export default function SecurityDashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-sm text-muted-foreground mb-4">{t.crowdThroughoutDay}</p>
-                    <div className="h-40 w-full">
+                    <div className="h-60 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)"/>
@@ -336,7 +336,7 @@ export default function SecurityDashboardPage() {
                     </div>
                 </CardContent>
               </Card>
-               <Card className="bg-card/60 backdrop-blur-sm h-48">
+               <Card className="bg-card/60 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 text-primary">{t.zoneInfo}</CardTitle>
                         <CardDescription>{hoveredZoneDetails ? hoveredZoneDetails.name : t.hoverZone}</CardDescription>
