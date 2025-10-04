@@ -1,4 +1,14 @@
 
+
+export type CameraFeed = {
+    id: string;
+    location: string;
+    imageUrlId: string;
+    crowd_density: 'Low' | 'Moderate' | 'High';
+    detected_objects: string[];
+    sos_active: boolean;
+};
+
 export const userQueueStatus = {
   batchNumber: 128,
   positionInQueue: 342,
@@ -81,7 +91,7 @@ export const groupMembers = [
     { name: 'S. Sharma', relation: 'Spouse' },
 ];
 
-export const cameraFeeds = [
+export const cameraFeeds: CameraFeed[] = [
   {
     id: 'cam1',
     location: 'Main Temple Entrance',
@@ -114,4 +124,17 @@ export const cameraFeeds = [
     detected_objects: ['person', 'boat', 'umbrella'],
     sos_active: false,
   },
+];
+
+export const crowdData = [
+  { time: '9 AM', density: 35 },
+  { time: '10 AM', density: 50 },
+  { time: '11 AM', density: 65 },
+  { time: '12 PM', density: 80 },
+  { time: '1 PM', density: 70 },
+  { time: '2 PM', density: 60 },
+  { time: '3 PM', density: 75 },
+  { time: '4 PM', density: 90 },
+  { time: '5 PM', density: 85 },
+  { time: '6 PM', density: 75 },
 ];

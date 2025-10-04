@@ -6,10 +6,12 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cameraFeeds } from '@/lib/data';
+import { cameraFeeds, crowdData, type CameraFeed } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { Video, Users, Package, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Video, Users, Package, AlertTriangle, ShieldCheck, TrendingUp, Map } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import { useState } from 'react';
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
 
 const content = {
   en: {
@@ -24,6 +26,12 @@ const content = {
       Moderate: 'Moderate',
       High: 'High',
     },
+    liveFeedsTitle: 'Live Camera Feeds',
+    crowdAnalyticsTitle: 'Crowd Analytics',
+    crowdThroughoutDay: 'Crowd throughout the day',
+    interactiveMapTitle: 'Interactive Temple Map',
+    hoverZone: 'Hover over a zone to see details',
+    selectZone: 'Click a zone to focus on its feed below.',
   },
   hi: {
     title: 'सुरक्षा और भीड़ प्रबंधन',
@@ -37,6 +45,12 @@ const content = {
       Moderate: 'मध्यम',
       High: 'उच्च',
     },
+    liveFeedsTitle: 'लाइव कैमरा फीड',
+    crowdAnalyticsTitle: 'भीड़ विश्लेषण',
+    crowdThroughoutDay: 'दिन भर की भीड़',
+    interactiveMapTitle: 'इंटरैक्टिव मंदिर मानचित्र',
+    hoverZone: 'विवरण देखने के लिए किसी क्षेत्र पर होवर करें',
+    selectZone: 'नीचे इसकी फ़ीड पर ध्यान केंद्रित करने के लिए किसी क्षेत्र पर क्लिक करें।',
   },
   gu: {
     title: 'સુરક્ષા અને ભીડ સંચાલન',
@@ -50,6 +64,12 @@ const content = {
       Moderate: 'મધ્યમ',
       High: 'વધુ',
     },
+    liveFeedsTitle: 'લાઈવ કેમેરા ફીડ્સ',
+    crowdAnalyticsTitle: 'ભીડ વિશ્લેષણ',
+    crowdThroughoutDay: 'દિવસ દરમિયાન ભીડ',
+    interactiveMapTitle: 'ઇન્ટરેક્ટિવ મંદિરનો નકશો',
+    hoverZone: 'વિગતો જોવા માટે ઝોન પર હોવર કરો',
+    selectZone: 'નીચે તેની ફીડ પર ધ્યાન કેન્દ્રિત કરવા માટે એક ઝોન પર ક્લિક કરો.',
   },
   mr: {
     title: 'सुरक्षा आणि गर्दी व्यवस्थापन',
@@ -63,6 +83,12 @@ const content = {
       Moderate: 'मध्यम',
       High: 'उच्च',
     },
+    liveFeedsTitle: 'थेट कॅमेरा फीड',
+    crowdAnalyticsTitle: 'गर्दी विश्लेषण',
+    crowdThroughoutDay: 'दिवसभरातील गर्दी',
+    interactiveMapTitle: 'परस्परसंवादी मंदिर नकाशा',
+    hoverZone: 'तपशील पाहण्यासाठी झोनवर होव्हर करा',
+    selectZone: 'खाली त्याच्या फीडवर लक्ष केंद्रित करण्यासाठी एका झोनवर क्लिक करा.',
   },
   bn: {
     title: 'নিরাপত্তা ও ভিড় ব্যবস্থাপনা',
@@ -76,10 +102,16 @@ const content = {
       Moderate: 'মাঝারি',
       High: 'উচ্চ',
     },
+    liveFeedsTitle: 'লাইভ ক্যামেরা ফিড',
+    crowdAnalyticsTitle: 'ভিড় বিশ্লেষণ',
+    crowdThroughoutDay: 'দিনভর ভিড়',
+    interactiveMapTitle: 'ইন্টারেক্টিভ মন্দির মানচিত্র',
+    hoverZone: 'বিশদ দেখতে একটি জোনের উপর হোভার করুন',
+    selectZone: 'নীচে তার ফিডে ফোকাস করতে একটি জোনে ক্লিক করুন।',
   },
   ta: {
     title: 'பாதுகாப்பு மற்றும் கூட்ட மேலாண்மை',
-    description: 'கூட்ட அடர்த்தி, பொருள் கண்டறிதல் மற்றும் விழிப்பூட்டல்களுக்கான நேரடி YOLO அமைப்பு கண்காணிப்பு.',
+    description: 'கூட்ட அடர்த்தி, பொருள் கண்டறிதல் மற்றும் விழிப்பூட்டல்களுக்கான நேரடி YOLO அமைப்பு கண்காணிப்பு।',
     crowdDensity: 'கூட்ட அடர்த்தி',
     detectedObjects: 'கண்டறியப்பட்ட பொருள்கள்',
     sosSignal: 'SOS சிக்னல் கண்டறியப்பட்டது!',
@@ -89,6 +121,12 @@ const content = {
       Moderate: 'மிதமான',
       High: 'அதிக',
     },
+    liveFeedsTitle: 'நேரடி கேமரா ஊட்டங்கள்',
+    crowdAnalyticsTitle: 'கூட்ட பகுப்பாய்வு',
+    crowdThroughoutDay: 'நாள் முழுவதும் கூட்டம்',
+    interactiveMapTitle: 'ஊடாடும் கோயில் வரைபடம்',
+    hoverZone: 'விவரங்களைப் பார்க்க ஒரு மண்டலத்தின் மீது வட்டமிடுக',
+    selectZone: 'கீழே உள்ள அதன் ஊட்டங்களில் கவனம் செலுத்த ஒரு மண்டலத்தைக் கிளிக் செய்யவும்.',
   },
 };
 
@@ -105,22 +143,105 @@ function getDensityClass(density: string) {
   }
 }
 
+const zoneData: Record<string, { path: string; name: string, cameraFeedId: string }> = {
+    'Z1': { path: "M50,2 L98,50 L50,98 L2,50 Z", name: 'Main Temple Entrance', cameraFeedId: 'cam1'},
+    'Z2': { path: "M100,52 L100,148 L2,148 L2,52 Z", name: 'West Gate Queue Hall', cameraFeedId: 'cam2' },
+    'Z3': { path: "M2,150 L2,248 L98,248 L98,150 Z", name: 'Prasad Counter', cameraFeedId: 'cam3'},
+    'Z4': { path: "M100,150 L100,248 L198,248 L198,150 Z", name: 'Ghat Steps', cameraFeedId: 'cam4' },
+};
+
+
 export default function SecurityDashboardPage() {
   const { language } = useLanguage();
   const t = content[language];
   const densityMap = t.densityLevels;
 
+  const [hoveredZone, setHoveredZone] = useState<string | null>(null);
+  const [selectedZone, setSelectedZone] = useState<string | null>('Z1');
+
+  const getZoneFill = (zoneId: string, feed?: CameraFeed) => {
+    if (!feed) return 'fill-muted/20';
+    if (selectedZone === zoneId) return 'fill-primary/40';
+    if (hoveredZone === zoneId) return 'fill-primary/20';
+
+    switch (feed.crowd_density) {
+      case 'High': return 'fill-red-500/30';
+      case 'Moderate': return 'fill-yellow-400/30';
+      case 'Low': return 'fill-green-500/30';
+      default: return 'fill-muted/20';
+    }
+  }
+  
+  const getZoneStroke = (zoneId: string) => {
+    if (selectedZone === zoneId) return 'stroke-primary';
+    return 'stroke-border';
+  }
+  
+  const activeFeed = cameraFeeds.find(f => f.id === zoneData[selectedZone || '']?.cameraFeedId);
+
   return (
     <div className="container mx-auto py-8 md:py-12">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8">
-          <ShieldCheck className="h-12 w-12 text-primary mx-auto mb-4 animate-pulse" />
+          <ShieldCheck className="h-12 w-12 text-primary mx-auto mb-4" />
           <h1 className="font-headline text-4xl md:text-5xl text-primary">{t.title}</h1>
           <p className="text-lg text-muted-foreground mt-2">{t.description}</p>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <Card className="lg:col-span-3 bg-card/60 backdrop-blur-sm">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
+                    <CardDescription>{hoveredZone ? zoneData[hoveredZone]?.name : t.hoverZone}. {t.selectZone}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                   <svg viewBox="0 0 200 250" className="w-full aspect-[4/5] max-h-[500px]">
+                        {Object.entries(zoneData).map(([id, zone]) => {
+                           const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
+                           return (
+                                <path
+                                    key={id}
+                                    d={zone.path}
+                                    className={cn("transition-all duration-200 cursor-pointer", getZoneFill(id, feed), getZoneStroke(id))}
+                                    strokeWidth="1"
+                                    onMouseEnter={() => setHoveredZone(id)}
+                                    onMouseLeave={() => setHoveredZone(null)}
+                                    onClick={() => setSelectedZone(id)}
+                                />
+                           )
+                        })}
+                   </svg>
+                </CardContent>
+            </Card>
+
+            <Card className="lg:col-span-2 bg-card/60 backdrop-blur-sm">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/>{t.crowdAnalyticsTitle}</CardTitle>
+                    <CardDescription>{t.crowdThroughoutDay}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                        <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
+                            <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                            <Tooltip
+                                contentStyle={{
+                                    backgroundColor: "hsl(var(--background))",
+                                    borderColor: "hsl(var(--border))",
+                                }}
+                            />
+                            <Line type="monotone" dataKey="density" name="Crowd Density" stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
+                        </LineChart>
+                    </ResponsiveContainer>
+                </CardContent>
+            </Card>
+        </div>
+        
+        <h2 className="font-headline text-3xl text-center text-primary mb-6">{t.liveFeedsTitle}</h2>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {cameraFeeds.map((feed) => {
+          {(activeFeed ? [activeFeed] : cameraFeeds).map((feed) => {
             const img = PlaceHolderImages.find((p) => p.id === feed.imageUrlId);
             const typedDensity = feed.crowd_density as keyof typeof densityMap;
 
