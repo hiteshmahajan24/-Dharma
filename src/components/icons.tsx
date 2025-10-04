@@ -63,9 +63,6 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
                 {/* Inner Ring */}
                 <circle cx="0" cy="0" r="70" fill="url(#gold-gradient)" stroke="#B8860B" strokeWidth="2"/>
 
-                {/* Center Hole */}
-                <circle cx="0" cy="0" r="20" fill="transparent" />
-
                 {/* Spokes */}
                 {[...Array(8)].map((_, i) => {
                     const angle = (i / 8) * 360;
@@ -80,8 +77,9 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
                         />
                     );
                 })}
+                {/* Center Hole - this should be rendered last to appear on top */}
+                <circle cx="0" cy="0" r="20" fill="hsl(var(--background))" />
             </g>
         </svg>
     )
 }
-
