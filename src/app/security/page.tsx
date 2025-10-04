@@ -8,7 +8,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cameraFeeds, crowdData, type CameraFeed, zoneDetails, type ZoneDetail } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { Video, Users, Package, AlertTriangle, ShieldCheck, TrendingUp, Map, Siren, UserCheck, Ambulance, DoorOpen } from 'lucide-react';
+import { Video, Users, Package, ShieldCheck, TrendingUp, Map, Siren, DoorOpen, UserCheck, Ambulance } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 import { useState } from 'react';
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from 'recharts';
@@ -27,6 +27,7 @@ const content = {
       High: 'High',
     },
     liveFeedsTitle: 'Live Camera Feeds',
+    liveFeedsDescription: 'Click a zone on the map to highlight its corresponding camera feed below.',
     crowdAnalyticsTitle: 'Crowd Analytics',
     crowdThroughoutDay: 'Crowd throughout the day',
     interactiveMapTitle: 'Interactive Temple Map',
@@ -54,6 +55,7 @@ const content = {
       High: 'उच्च',
     },
     liveFeedsTitle: 'लाइव कैमरा फीड',
+    liveFeedsDescription: 'नीचे संबंधित कैमरा फ़ीड को हाइलाइट करने के लिए मानचित्र पर एक ज़ोन पर क्लिक करें।',
     crowdAnalyticsTitle: 'भीड़ विश्लेषण',
     crowdThroughoutDay: 'दिन भर की भीड़',
     interactiveMapTitle: 'इंटरैक्टिव मंदिर मानचित्र',
@@ -81,6 +83,7 @@ const content = {
       High: 'વધુ',
     },
     liveFeedsTitle: 'લાઈવ કેમેરા ફીડ્સ',
+    liveFeedsDescription: 'નીચે તેના સંબંધિત કૅમેરા ફીડને હાઇલાઇટ કરવા માટે નકશા પર એક ઝોન પર ક્લિક કરો.',
     crowdAnalyticsTitle: 'ભીડ વિશ્લેષણ',
     crowdThroughoutDay: 'દિવસ દરમિયાન ભીડ',
     interactiveMapTitle: 'ઇન્ટરેક્ટિવ મંદિરનો નકશો',
@@ -108,6 +111,7 @@ const content = {
       High: 'उच्च',
     },
     liveFeedsTitle: 'थेट कॅमेरा फीड',
+    liveFeedsDescription: 'खाली संबंधित कॅमेरा फीड हायलाइट करण्यासाठी नकाशावर एका झोनवर क्लिक करा.',
     crowdAnalyticsTitle: 'गर्दी विश्लेषण',
     crowdThroughoutDay: 'दिवसभरातील गर्दी',
     interactiveMapTitle: 'परस्परसंवादी मंदिर नकाशा',
@@ -135,6 +139,7 @@ const content = {
       High: 'উচ্চ',
     },
     liveFeedsTitle: 'লাইভ ক্যামেরা ফিড',
+    liveFeedsDescription: 'নীচে সম্পর্কিত ক্যামেরা ফিড হাইলাইট করতে মানচিত্রে একটি জোনে ক্লিক করুন।',
     crowdAnalyticsTitle: 'ভিড় বিশ্লেষণ',
     crowdThroughoutDay: 'দিনভর ভিড়',
     interactiveMapTitle: 'ইন্টারেক্টিভ মন্দির মানচিত্র',
@@ -162,6 +167,7 @@ const content = {
       High: 'அதிக',
     },
     liveFeedsTitle: 'நேரடி கேமரா ஊட்டங்கள்',
+    liveFeedsDescription: 'கீழே உள்ள தொடர்புடைய கேமரா ஊட்டத்தை முன்னிலைப்படுத்த வரைபடத்தில் ஒரு மண்டலத்தைக் கிளிக் செய்யவும்.',
     crowdAnalyticsTitle: 'கூட்ட பகுப்பாய்வு',
     crowdThroughoutDay: 'நாள் முழுவதும் கூட்டம்',
     interactiveMapTitle: 'ஊடாடும் கோயில் வரைபடம்',
@@ -233,7 +239,7 @@ export default function SecurityDashboardPage() {
     return 'stroke-border';
   }
   
-  const activeFeed = cameraFeeds.find(f => f.id === zoneData[selectedZone || '']?.cameraFeedId);
+  const activeFeedId = zoneData[selectedZone || '']?.cameraFeedId;
   const hoveredZoneDetails: ZoneDetail | undefined = hoveredZone ? zoneDetails[hoveredZone as keyof typeof zoneDetails] : undefined;
 
 
@@ -250,7 +256,7 @@ export default function SecurityDashboardPage() {
             <Card className="lg:col-span-2 bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
-                    <CardDescription>{hoveredZone && zoneData[hoveredZone] ? `${t.zoneInfo}: ${zoneData[hoveredZone].name}` : t.hoverZone}. {t.selectZone}</CardDescription>
+                    <CardDescription>{hoveredZone && zoneData[hoveredZone] ? `${t.zoneInfo}: ${zoneData[hoveredZone].name}` : t.hoverZone}</CardDescription>
                 </CardHeader>
                 <CardContent>
                    <svg viewBox="0 0 400 320" className="w-full aspect-[4/3]">
@@ -287,27 +293,6 @@ export default function SecurityDashboardPage() {
             <div className="space-y-6">
                 <Card className="bg-card/60 backdrop-blur-sm flex-1">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/>{t.crowdAnalyticsTitle}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <ResponsiveContainer width="100%" height={150}>
-                            <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
-                                <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                                <Tooltip
-                                    contentStyle={{
-                                        backgroundColor: "hsl(var(--background))",
-                                        borderColor: "hsl(var(--border))",
-                                    }}
-                                />
-                                <Line type="monotone" dataKey="density" name="Crowd Density" stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
-                            </LineChart>
-                        </ResponsiveContainer>
-                    </CardContent>
-                </Card>
-                <Card className="bg-card/60 backdrop-blur-sm flex-1">
-                    <CardHeader>
                       <CardTitle className="text-lg flex items-center gap-2 text-primary"><Map className="w-5 h-5"/>{t.zoneInfo}</CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -333,10 +318,13 @@ export default function SecurityDashboardPage() {
             </div>
         </div>
         
-        <h2 className="font-headline text-3xl text-center text-primary mb-6">{t.liveFeedsTitle}</h2>
+        <div className="mb-8">
+            <h2 className="font-headline text-3xl text-center text-primary mb-2">{t.liveFeedsTitle}</h2>
+            <p className="text-center text-muted-foreground">{t.liveFeedsDescription}</p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {(activeFeed ? [activeFeed] : cameraFeeds).map((feed) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {cameraFeeds.map((feed) => {
             const img = PlaceHolderImages.find((p) => p.id === feed.imageUrlId);
             const typedDensity = feed.crowd_density as keyof typeof densityMap;
 
@@ -346,8 +334,9 @@ export default function SecurityDashboardPage() {
                 className={cn(
                   'bg-card/60 backdrop-blur-sm transition-all duration-300',
                   feed.sos_active
-                    ? 'border-red-500/50 ring-4 ring-red-500/20 shadow-2xl shadow-red-500/20'
-                    : 'border-primary/20'
+                    ? 'border-red-500/50 shadow-2xl shadow-red-500/20'
+                    : 'border-primary/20',
+                   activeFeedId === feed.id ? 'ring-4 ring-primary/80' : ''
                 )}
               >
                 <CardHeader className="p-4">
@@ -376,8 +365,8 @@ export default function SecurityDashboardPage() {
                       <AlertTitle className="text-sm">{t.sosSignal}</AlertTitle>
                     </Alert>
                   )}
-
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  
+                   <div className="space-y-2 text-xs">
                      <div className="flex flex-col gap-1 p-2 rounded-lg bg-background/50">
                       <h4 className="font-semibold flex items-center gap-1 text-muted-foreground">
                         <Users className="w-3 h-3" />
@@ -400,7 +389,21 @@ export default function SecurityDashboardPage() {
                         ))}
                       </div>
                     </div>
+                    {feed.active_alerts.length > 0 && <div className="flex flex-col gap-1 p-2 rounded-lg bg-background/50">
+                      <h4 className="font-semibold flex items-center gap-1 text-muted-foreground">
+                        <Siren className="w-3 h-3" />
+                        {t.activeAlerts}
+                      </h4>
+                      <div className="flex flex-wrap gap-1">
+                        {feed.active_alerts.map((alert) => (
+                          <Badge key={alert} variant="destructive" className="text-xs">
+                            {alert}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>}
                   </div>
+
                 </CardContent>
               </Card>
             );
@@ -410,3 +413,5 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
+
+    

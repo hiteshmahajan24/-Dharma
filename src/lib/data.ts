@@ -183,46 +183,6 @@ export const cameraFeeds: CameraFeed[] = [
     active_alerts: [],
     incidents_reported: 0,
   },
-  {
-    id: 'cam9',
-    location: 'South Corridor',
-    imageUrlId: 'security-cam-corridor-1',
-    crowd_density: 'Low',
-    detected_objects: ['person', 'window', 'plant'],
-    sos_active: false,
-    active_alerts: [],
-    incidents_reported: 0,
-  },
-  {
-    id: 'cam10',
-    location: 'North Corridor',
-    imageUrlId: 'security-cam-corridor-2',
-    crowd_density: 'Moderate',
-    detected_objects: ['person', 'bench', 'artwork'],
-    sos_active: false,
-    active_alerts: [],
-    incidents_reported: 0,
-  },
-  {
-    id: 'cam11',
-    location: 'Donation & Admin Office',
-    imageUrlId: 'security-cam-office',
-    crowd_density: 'Low',
-    detected_objects: ['person', 'desk', 'computer', 'chair'],
-    sos_active: false,
-    active_alerts: [],
-    incidents_reported: 0,
-  },
-  {
-    id: 'cam12',
-    location: 'West Wing Exit',
-    imageUrlId: 'security-cam-exit',
-    crowd_density: 'Low',
-    detected_objects: ['person', 'door', 'signage'],
-    sos_active: false,
-    active_alerts: [],
-    incidents_reported: 0,
-  },
 ];
 
 export const crowdData = [
@@ -248,3 +208,5 @@ export const zoneDetails: Record<string, ZoneDetail> = {
     'Z7': { name: 'Exit Path', estimatedCrowd: 60, evacuationTime: '1 min', emergencyExits: 3, securityGuards: 2, medics: 0 },
     'parking': { name: 'Parking', estimatedCrowd: 70, evacuationTime: '5 min', emergencyExits: 4, securityGuards: 4, medics: 0 },
 };
+
+    
