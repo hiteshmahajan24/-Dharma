@@ -29,26 +29,52 @@ export function TempleIcon(props: SVGProps<SVGSVGElement>) {
 
 export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
     return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 100 40" 
             {...props}
         >
-            <circle cx="12" cy="12" r="10" />
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
-            <path d="M12 2L12 5" />
-            <path d="M22 12L19 12" />
-            <path d="M12 22L12 19" />
-            <path d="M2 12L5 12" />
-            <path d="M19.07 4.93L17 7" />
-            <path d="M19.07 19.07L17 17" />
-            <path d="M4.93 19.07L7 17" />
-            <path d="M4.93 4.93L7 7" />
+            <defs>
+                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style={{stopColor: '#FFDF00', stopOpacity: 1}} />
+                    <stop offset="100%" style={{stopColor: '#B8860B', stopOpacity: 1}} />
+                </linearGradient>
+            </defs>
+            
+            {/* Outer Ring */}
+            <ellipse cx="50" cy="20" rx="48" ry="12" fill="url(#gold-gradient)" stroke="#DAA520" strokeWidth="0.5"/>
+            
+            {/* Inner Ring */}
+            <ellipse cx="50" cy="20" rx="35" ry="9" fill="url(#gold-gradient)" stroke="#B8860B" strokeWidth="0.5"/>
+
+            {/* Center Hole */}
+            <ellipse cx="50" cy="20" rx="25" ry="6" fill="#F5F5DC" />
+
+            {/* Blades */}
+            {[...Array(24)].map((_, i) => {
+                const angle = (i / 24) * 2 * Math.PI;
+                const isTop = Math.sin(angle) > 0;
+                
+                const startX = 50 + 38 * Math.cos(angle);
+                const startY = 20 + 9.5 * Math.sin(angle);
+                
+                const endX = 50 + 50 * Math.cos(angle);
+                const endY = 20 + 13 * Math.sin(angle);
+                
+                const ctrlX = 50 + 45 * Math.cos(angle + (Math.PI / 12));
+                const ctrlY = 20 + 11 * Math.sin(angle + (Math.PI / 12));
+
+                return (
+                    <path
+                        key={i}
+                        d={`M${startX},${startY} Q${ctrlX},${ctrlY} ${endX},${endY}`}
+                        fill="url(#gold-gradient)"
+                        stroke="#B8860B"
+                        strokeWidth="0.3"
+                        style={{ zIndex: isTop ? 1 : -1 }}
+                    />
+                );
+            })}
         </svg>
     )
 }
