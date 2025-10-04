@@ -351,7 +351,7 @@ export default function SecurityDashboardPage() {
                                 <div className="p-2 bg-background/50 rounded-md"><Siren className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.evacTime}</p><p className="font-bold">{hoveredZoneDetails.evacuationTime}</p></div>
                             </div>
                         ) : (
-                          <div className="flex items-center justify-center h-full text-muted-foreground">
+                          <div className="flex items-center justify-center h-full text-muted-foreground p-8">
                             <p>{t.hoverZone}</p>
                           </div>
                         )}
