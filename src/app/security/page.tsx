@@ -261,11 +261,11 @@ export default function SecurityDashboardPage() {
           <p className="text-lg text-muted-foreground mt-2">{t.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            <Card className="lg:col-span-2 bg-card/60 backdrop-blur-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <Card className="lg:col-span-3 bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
-                    <CardDescription>{hoveredZone && zoneData[hoveredZone] ? `${t.zoneInfo}: ${zoneData[hoveredZone].name}` : t.hoverZone}</CardDescription>
+                    <CardDescription>{t.selectZone}</CardDescription>
                 </CardHeader>
                 <CardContent>
                    <svg viewBox="0 0 400 320" className="w-full aspect-[4/3]">
@@ -299,43 +299,64 @@ export default function SecurityDashboardPage() {
                 </CardContent>
             </Card>
 
-            <div className="space-y-6">
-                 <Card className="bg-card/60 backdrop-blur-sm">
-                  <CardHeader>
-                      <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/> {t.crowdAnalyticsTitle}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                      <p className="text-sm text-muted-foreground mb-4">{t.crowdThroughoutDay}</p>
-                      <div className="h-48 w-full">
-                          <ResponsiveContainer width="100%" height="100%">
-                              <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)"/>
-                                  <XAxis dataKey="time" fontSize={12} tickLine={false} axisLine={false} />
-                                  <YAxis fontSize={12} tickLine={false} axisLine={false} label={{ value: 'Density', angle: -90, position: 'insideLeft', offset: 10, style:{fontSize: '12px'}}} />
-                                  <Tooltip
-                                    content={({ active, payload, label }) =>
-                                        active && payload && payload.length ? (
-                                        <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                            <div className="grid grid-cols-2 gap-2">
-                                            <div className="flex flex-col">
-                                                <span className="text-[0.70rem] uppercase text-muted-foreground">Time</span>
-                                                <span className="font-bold text-muted-foreground">{label}</span>
-                                            </div>
-                                            <div className="flex flex-col">
-                                                <span className="text-[0.70rem] uppercase text-muted-foreground">Density</span>
-                                                <span className="font-bold">{payload[0].value}%</span>
-                                            </div>
-                                            </div>
-                                        </div>
-                                        ) : null
-                                    }
-                                    />
-                                  <Line type="monotone" dataKey="density" stroke="hsl(var(--primary))" strokeWidth={2} dot={{r: 4, fill: "hsl(var(--primary))"}} activeDot={{ r: 8, className: "ring-2 ring-primary/20" }}/>
-                              </LineChart>
-                          </ResponsiveContainer>
-                      </div>
-                  </CardContent>
+            <div className="lg:col-span-2 space-y-6">
+              <Card className="bg-card/60 backdrop-blur-sm">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/> {t.crowdAnalyticsTitle}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">{t.crowdThroughoutDay}</p>
+                    <div className="h-40 w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)"/>
+                                <XAxis dataKey="time" fontSize={12} tickLine={false} axisLine={false} />
+                                <YAxis fontSize={12} tickLine={false} axisLine={false} label={{ value: 'Density', angle: -90, position: 'insideLeft', offset: 10, style:{fontSize: '12px'}}} />
+                                <Tooltip
+                                  content={({ active, payload, label }) =>
+                                      active && payload && payload.length ? (
+                                      <div className="rounded-lg border bg-background p-2 shadow-sm">
+                                          <div className="grid grid-cols-2 gap-2">
+                                          <div className="flex flex-col">
+                                              <span className="text-[0.70rem] uppercase text-muted-foreground">Time</span>
+                                              <span className="font-bold text-muted-foreground">{label}</span>
+                                          </div>
+                                          <div className="flex flex-col">
+                                              <span className="text-[0.70rem] uppercase text-muted-foreground">Density</span>
+                                              <span className="font-bold">{payload[0].value}%</span>
+                                          </div>
+                                          </div>
+                                      </div>
+                                      ) : null
+                                  }
+                                  />
+                                <Line type="monotone" dataKey="density" stroke="hsl(var(--primary))" strokeWidth={2} dot={{r: 4, fill: "hsl(var(--primary))"}} activeDot={{ r: 8, className: "ring-2 ring-primary/20" }}/>
+                            </LineChart>
+                        </ResponsiveContainer>
+                    </div>
+                </CardContent>
               </Card>
+               <Card className="bg-card/60 backdrop-blur-sm h-48">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 text-primary">{t.zoneInfo}</CardTitle>
+                        <CardDescription>{hoveredZoneDetails ? hoveredZoneDetails.name : t.hoverZone}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        {hoveredZoneDetails ? (
+                            <div className="grid grid-cols-3 gap-2 text-sm text-center">
+                                <div className="p-2 bg-background/50 rounded-md"><Users className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.estimatedCrowd}</p><p className="font-bold">{hoveredZoneDetails.estimatedCrowd}</p></div>
+                                <div className="p-2 bg-background/50 rounded-md"><DoorOpen className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.emergencyExits}</p><p className="font-bold">{hoveredZoneDetails.emergencyExits}</p></div>
+                                <div className="p-2 bg-background/50 rounded-md"><UserCheck className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.securityGuards}</p><p className="font-bold">{hoveredZoneDetails.securityGuards}</p></div>
+                                <div className="p-2 bg-background/50 rounded-md"><Ambulance className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.medics}</p><p className="font-bold">{hoveredZoneDetails.medics}</p></div>
+                                <div className="p-2 bg-background/50 rounded-md"><Siren className="mx-auto mb-1 h-5 w-5 text-secondary" /><p className="text-xs text-muted-foreground">{t.evacTime}</p><p className="font-bold">{hoveredZoneDetails.evacuationTime}</p></div>
+                            </div>
+                        ) : (
+                          <div className="flex items-center justify-center h-full text-muted-foreground">
+                            <p>{t.hoverZone}</p>
+                          </div>
+                        )}
+                    </CardContent>
+                </Card>
             </div>
         </div>
         
@@ -434,5 +455,3 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
-
-    
