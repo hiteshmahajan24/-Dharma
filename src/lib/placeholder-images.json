@@ -9,25 +9,25 @@
     {
       "id": "dwarka",
       "description": "The majestic Dwarkadhish Temple in Gujarat.",
-      "imageUrl": "https://images.unsplash.com/photo-1653675838191-2f17f0cdf278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkd2Fya2ElMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1722404348790-85bf847dd863?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkd2Fya2ElMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDg0MjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dwarka temple"
     },
     {
       "id": "somnath",
       "description": "The historic Somnath Temple by the sea.",
-      "imageUrl": "https://images.unsplash.com/photo-1717310686662-d1d0ca8427ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb21uYXRoJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ4NDI0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1735192683809-3fcd83233e19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzb21uYXRoJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ4NDI0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "somnath temple"
     },
     {
       "id": "ambaji",
       "description": "The vibrant Ambaji Temple, a major pilgrimage site.",
-      "imageUrl": "https://images.unsplash.com/photo-1665003815164-8f5bc853ef44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW5kaWFuJTIwdGVtcGxlfGVufDB8fHx8MTc1OTQ3NjYwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1529733772151-bab41484710a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjB0ZW1wbGV8ZW58MHx8fHwxNzU5NDc2NjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian temple"
     },
     {
       "id": "pavagadh",
       "description": "The Kalika Mata Temple atop Pavagadh Hill.",
-      "imageUrl": "https://images.unsplash.com/photo-1668770110128-a66cc386732e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZW1wbGUlMjBoaWxsfGVufDB8fHx8MTc1OTU2MTkwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1624077881116-7cc1228ce575?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGVtcGxlJTIwaGlsbHxlbnwwfHx8fDE3NTk1NjE5MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "temple hill"
     },
     {
@@ -39,38 +39,38 @@
     {
       "id": "attraction2",
       "description": "A large, ancient banyan tree with sprawling roots.",
-      "imageUrl": "https://images.unsplash.com/photo-1714888763573-dd893edc1730?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiYW55YW4lMjB0cmVlfGVufDB8fHx8MTc1OTU2MTkwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1501084291732-13b1ba8f0ebc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiYW55YW4lMjB0cmVlfGVufDB8fHx8MTc1OTU2MTkwNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "banyan tree"
     },
     {
       "id": "attraction3",
       "description": "A bustling Indian market with colorful stalls.",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5NTAxNzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1589820745206-c6b6d3602361?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5NTAxNzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian market"
     },
     {
       "id": "avatar1",
       "description": "Avatar for a user.",
-      "imageUrl": "https://images.unsplash.com/photo-1618926749434-0578ceecdfab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW5kaWFuJTIwbWFufGVufDB8fHx8MTc1OTU1MjQzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1616002851413-ebcc9611139d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmRpYW4lMjBtYW58ZW58MHx8fHwxNzU5NTUyNDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian man"
     },
     {
       "id": "security-cam-1",
-      "description": "A CCTV view of a crowded temple entrance.",
-      "imageUrl": "https://images.unsplash.com/photo-1653971413085-f317b55f5690?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZW1wbGUlMjBjcm93ZHxlbnwwfHx8fDE3NTk1NjE5MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple crowd"
+      "description": "A CCTV view of a crowded temple entrance gate.",
+      "imageUrl": "https://images.unsplash.com/photo-1679211998985-6bd7b6611cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZW1wbGUlMjBnYXRlfGVufDB8fHx8MTc1OTU2MjEyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple gate"
     },
     {
       "id": "security-cam-2",
-      "description": "A CCTV view of a temple queue hall.",
-      "imageUrl": "https://images.unsplash.com/photo-1721046939648-8a2e25f3a657?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZW1wbGUlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NTk0ODg2ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "temple interior"
+      "description": "A CCTV view of an indoor temple queue hall with barriers.",
+      "imageUrl": "https://images.unsplash.com/photo-1720067234000-22ba9b130c56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWV1ZSUyMGhhbGx8ZW58MHx8fHwxNzU5NTYyMTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "queue hall"
     },
     {
       "id": "security-cam-3",
-      "description": "A CCTV view of a prasad counter area.",
-      "imageUrl": "https://images.unsplash.com/photo-1662899311670-7e6bbe986166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYXJrZXQlMjBzdGFsbHxlbnwwfHx8fDE3NTk0NzA1MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "market stall"
+      "description": "A CCTV view of a prasad distribution counter inside a temple.",
+      "imageUrl": "https://images.unsplash.com/photo-1744099764467-5e5d2a51115f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZW1wbGUlMjBjb3VudGVyfGVufDB8fHx8MTc1OTU2MjEyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple counter"
     },
     {
       "id": "security-cam-4",
@@ -80,26 +80,26 @@
     },
     {
       "id": "security-cam-5",
-      "description": "A CCTV view of the assembly hall.",
-      "imageUrl": "https://images.unsplash.com/photo-1729969689702-f2661793a55e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZW1wbGUlMjBoYWxsfGVufDB8fHx8MTc1OTU2MTkwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A CCTV view of a temple assembly hall with decorated pillars.",
+      "imageUrl": "https://images.unsplash.com/photo-1619899783066-13dc0a5682ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGVtcGxlJTIwaGFsbHxlbnwwfHx8fDE3NTk1NjE5MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "temple hall"
     },
     {
       "id": "security-cam-6",
-      "description": "A CCTV view of the main sanctum.",
-      "imageUrl": "https://images.unsplash.com/photo-1642152654247-5b9a9c5e8092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZW1wbGUlMjBzYW5jdHVtfGVufDB8fHx8MTc1OTU2MTkwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A CCTV view of a temple's inner sanctum from a distance.",
+      "imageUrl": "https://images.unsplash.com/photo-1642152653367-2f9e2ba2945e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0ZW1wbGUlMjBzYW5jdHVtfGVufDB8fHx8MTc1OTU2MTkwNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "temple sanctum"
     },
     {
       "id": "security-cam-7",
-      "description": "A CCTV view of the exit path.",
-      "imageUrl": "https://images.unsplash.com/photo-1720433963013-91fd65fdcb4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGVtcGxlJTIwZXhpdHxlbnwwfHx8fDE3NTk1NjE5MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A CCTV view of a temple exit path with signage.",
+      "imageUrl": "https://images.unsplash.com/photo-1680143761933-22bebe0df5c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZW1wbGUlMjBleGl0fGVufDB8fHx8MTc1OTU2MTkwNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "temple exit"
     },
     {
       "id": "security-cam-parking",
       "description": "A CCTV view of a parking lot near a temple in India.",
-      "imageUrl": "https://images.unsplash.com/photo-1724992638710-3e365cafc968?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmRpYSUyMHBhcmtpbmd8ZW58MHx8fHwxNzU5NTYxOTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1666154728591-b568cd00cb4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYSUyMHBhcmtpbmd8ZW58MHx8fHwxNzU5NTYxOTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "india parking"
     }
   ]
