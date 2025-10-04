@@ -72,8 +72,8 @@ export default {
           to: { height: "0" },
         },
         "spin-3d": {
-          "from": { transform: "rotate3d(1, 1, 1, 0deg)" },
-          "to": { transform: "rotate3d(1, 1, 1, 360deg)" },
+          "from": { transform: "rotate3d(0, 1, 0, 0deg)" },
+          "to": { transform: "rotate3d(0, 1, 0, 360deg)" },
         },
         "aura-pulse": {
             "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--primary) / 0.4)" },

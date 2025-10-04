@@ -49,17 +49,20 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
                 </filter>
             </defs>
             <g fill="url(#gold-gradient)" stroke="#D97706" strokeWidth="1" filter="url(#glow)">
+                {/* Main Ring */}
+                <circle cx="50" cy="50" r="30" fill="transparent" strokeWidth="4"/>
+                
                 {/* Blades */}
                 {[...Array(24)].map((_, i) => (
                     <path
                         key={i}
-                        d="M 0 -35 L 10 -50 L -10 -50 Z"
-                        transform={`rotate(${i * 15})`}
+                        d="M50 50 L 50 10 L 45 15 C 47 25 47 35 50 50"
+                        transform={`rotate(${i * 15} 50 50)`}
                     />
                 ))}
                 
-                {/* Main Ring */}
-                <path d="M 0 0 m -35, 0 a 35,35 0 1,0 70,0 a 35,35 0 1,0 -70,0 M 0 0 m -25, 0 a 25,25 0 1,1 50,0 a 25,25 0 1,1 -50,0" fillRule="evenodd" />
+                {/* Center hole */}
+                <circle cx="50" cy="50" r="8" fill="hsl(var(--background))" stroke="none" />
             </g>
         </svg>
     )
