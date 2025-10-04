@@ -80,3 +80,38 @@ export const groupMembers = [
     { name: 'R. Sharma', relation: 'Self' },
     { name: 'S. Sharma', relation: 'Spouse' },
 ];
+
+export const cameraFeeds = [
+  {
+    id: 'cam1',
+    location: 'Main Temple Entrance',
+    imageUrlId: 'security-cam-1',
+    crowd_density: 'High',
+    detected_objects: ['person', 'bag', 'phone'],
+    sos_active: true,
+  },
+  {
+    id: 'cam2',
+    location: 'West Gate Queue Hall',
+    imageUrlId: 'security-cam-2',
+    crowd_density: 'Moderate',
+    detected_objects: ['person', 'stroller'],
+    sos_active: false,
+  },
+  {
+    id: 'cam3',
+    location: 'Prasad Counter',
+    imageUrlId: 'security-cam-3',
+    crowd_density: 'Low',
+    detected_objects: ['person', 'bag'],
+    sos_active: false,
+  },
+    {
+    id: 'cam4',
+    location: 'Ghat Steps',
+    imageUrlId: 'security-cam-4',
+    crowd_density: 'Moderate',
+    detected_objects: ['person', 'boat', 'umbrella'],
+    sos_active: false,
+  },
+];

@@ -22,6 +22,7 @@ import {
   CalendarDays,
   Globe,
   Bot,
+  ArrowRight,
 } from 'lucide-react';
 import { getSmartReroutingSuggestion, type SmartReroutingActionState } from '@/app/actions';
 import Link from 'next/link';
@@ -82,6 +83,7 @@ const content = {
         supportDescription: 'Special assistance is active for your group.',
         requestService: 'Request Priority Service',
         safetyTitle: 'Safety & Alerts',
+        viewSecurityDashboard: 'View Security Dashboard',
         emergencyTitle: 'Emergency Evacuation',
         emergencyDescription: 'Follow the green-lit path to Exit Gate 4 immediately.',
         divineGuidanceTitle: 'Divine Guidance',
@@ -130,6 +132,7 @@ const content = {
         supportDescription: 'आपके समूह के लिए विशेष सहायता सक्रिय है।',
         requestService: 'प्राथमिकता सेवा का अनुरोध करें',
         safetyTitle: 'सुरक्षा और अलर्ट',
+        viewSecurityDashboard: 'सुरक्षा डैशबोर्ड देखें',
         emergencyTitle: 'आपातकालीन निकासी',
         emergencyDescription: 'तुरंत निकास गेट 4 के लिए हरे-प्रकाश वाले पथ का अनुसरण करें।',
         divineGuidanceTitle: 'दिव्य मार्गदर्शन',
@@ -178,6 +181,7 @@ const content = {
         supportDescription: 'તમારા જૂથ માટે વિશેષ સહાય સક્રિય છે.',
         requestService: 'પ્રાથમિકતા સેવાની વિનંતી કરો',
         safetyTitle: 'સુરક્ષા અને ચેતવણીઓ',
+        viewSecurityDashboard: 'સુરક્ષા ડેશબોર્ડ જુઓ',
         emergencyTitle: 'કટોકટી ખાલી કરાવવી',
         emergencyDescription: 'તરત જ એક્ઝિટ ગેટ 4 પર લીલા-પ્રકાશિત માર્ગને અનુસરો.',
         divineGuidanceTitle: 'દૈવી માર્ગદર્શન',
@@ -226,6 +230,7 @@ const content = {
         supportDescription: 'तुमच्या गटासाठी विशेष सहाय्य सक्रिय आहे.',
         requestService: 'प्राधान्य सेवेची विनंती करा',
         safetyTitle: 'सुरक्षितता आणि सूचना',
+        viewSecurityDashboard: 'सुरक्षा डॅशबोर्ड पहा',
         emergencyTitle: 'आपत्कालीन निर्वासन',
         emergencyDescription: 'कृपया लगेच एक्झिट गेट 4 कडे हिरव्या-प्रकाशित मार्गाचे अनुसरण करा.',
         divineGuidanceTitle: 'दैवी मार्गदर्शन',
@@ -274,6 +279,7 @@ const content = {
         supportDescription: 'আপনার গ্রুপের জন্য বিশেষ সহায়তা সক্রিয় আছে।',
         requestService: 'অগ্রাধিকার পরিষেবার অনুরোধ করুন',
         safetyTitle: 'নিরাপত্তা ও সতর্কতা',
+        viewSecurityDashboard: 'নিরাপত্তা ড্যাশবোর্ড দেখুন',
         emergencyTitle: 'জরুরী নির্বাসন',
         emergencyDescription: 'অবিলম্বে প্রস্থান গেট 4 এর দিকে সবুজ-আলোযুক্ত পথ অনুসরণ করুন।',
         divineGuidanceTitle: 'দিব্য নির্দেশনা',
@@ -322,6 +328,7 @@ const content = {
         supportDescription: 'உங்கள் குழுவிற்கு சிறப்பு உதவி செயலில் உள்ளது.',
         requestService: 'முன்னுரிமை சேவையைக் கோருங்கள்',
         safetyTitle: 'பாதுகாப்பு மற்றும் எச்சரிக்கைகள்',
+        viewSecurityDashboard: 'பாதுகாப்பு டாஷ்போர்டைக் காண்க',
         emergencyTitle: 'அவசர வெளியேற்றம்',
         emergencyDescription: 'உடனடியாக வெளியேறும் வாயில் 4 க்கு பச்சை விளக்கு பாதை பின்பற்றவும்.',
         divineGuidanceTitle: 'தெய்வீக வழிகாட்டுதல்',
@@ -674,6 +681,12 @@ function ProfileAndSupport({t}: {t: typeof content.en}) {
                 <AlertTitle>{t.emergencyTitle}</AlertTitle>
                 <AlertDescription>{t.emergencyDescription}</AlertDescription>
             </Alert>
+            <Button asChild variant="outline" className="w-full mt-4">
+              <Link href="/security">
+                {t.viewSecurityDashboard}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </CardContent>
       </Card>
     </div>
@@ -716,5 +729,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    

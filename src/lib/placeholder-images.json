@@ -27,7 +27,7 @@
     {
       "id": "attraction3",
       "description": "A bustling Indian market with colorful stalls.",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzM5MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzM十九MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian market"
     },
     {
@@ -71,6 +71,30 @@
       "description": "The Kalika Mata Temple atop Pavagadh Hill.",
       "imageUrl": "https://images.unsplash.com/photo-1672215041347-c76cd1b652fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYXZhZ2FkaCUyMHRlbXBsZXxlbnwwfHx8fDE3NTk1MDM2MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pavagadh temple"
+    },
+    {
+      "id": "security-cam-1",
+      "description": "A CCTV view of a crowded temple entrance.",
+      "imageUrl": "https://images.unsplash.com/photo-1592933517548-f65267a96178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjY3R2JTIwY3Jvd2R8ZW58MHx8fHwxNzU5NTU4MzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cctv crowd"
+    },
+    {
+      "id": "security-cam-2",
+      "description": "A CCTV view of a queue hall.",
+      "imageUrl": "https://images.unsplash.com/photo-1662966514219-5f7d7c3cc6e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2N0diUyMHF1ZXVlfGVufDB8fHx8MTc1OTU1ODM2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cctv queue"
+    },
+    {
+      "id": "security-cam-3",
+      "description": "A CCTV view of a counter area.",
+      "imageUrl": "https://images.unsplash.com/photo-1710448987634-b87f116f4d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjY3R2JTIwY291bnRlcnxlbnwwfHx8fDE3NTk1NTgzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cctv counter"
+    },
+    {
+      "id": "security-cam-4",
+      "description": "A CCTV view of ghat steps by the river.",
+      "imageUrl": "https://images.unsplash.com/photo-1659951345409-b517e77edbc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjY3R2JTIwZ2hhdHxlbnwwfHx8fDE3NTk1NTgzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cctv ghat"
     }
   ]
 }
