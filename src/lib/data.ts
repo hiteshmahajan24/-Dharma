@@ -94,34 +94,58 @@ export const groupMembers = [
 export const cameraFeeds: CameraFeed[] = [
   {
     id: 'cam1',
-    location: 'Main Temple Entrance',
+    location: 'Main Gate & Security',
     imageUrlId: 'security-cam-1',
     crowd_density: 'High',
-    detected_objects: ['person', 'bag', 'phone'],
+    detected_objects: ['person', 'bag', 'phone', 'metal_detector'],
     sos_active: true,
   },
   {
     id: 'cam2',
-    location: 'West Gate Queue Hall',
+    location: 'Main Queue Hall',
     imageUrlId: 'security-cam-2',
     crowd_density: 'Moderate',
-    detected_objects: ['person', 'stroller'],
+    detected_objects: ['person', 'stroller', 'barricade'],
     sos_active: false,
   },
   {
     id: 'cam3',
-    location: 'Prasad Counter',
+    location: 'Prasad Counters',
     imageUrlId: 'security-cam-3',
     crowd_density: 'Low',
-    detected_objects: ['person', 'bag'],
+    detected_objects: ['person', 'bag', 'counter'],
     sos_active: false,
   },
     {
     id: 'cam4',
-    location: 'Ghat Steps',
+    location: 'Ghat Area',
     imageUrlId: 'security-cam-4',
     crowd_density: 'Moderate',
-    detected_objects: ['person', 'boat', 'umbrella'],
+    detected_objects: ['person', 'boat', 'umbrella', 'river'],
+    sos_active: false,
+  },
+  {
+    id: 'cam5',
+    location: 'Assembly Hall (Mandapa)',
+    imageUrlId: 'security-cam-1', // Re-using for demo
+    crowd_density: 'Low',
+    detected_objects: ['person', 'pillar', 'donation_box'],
+    sos_active: false,
+  },
+  {
+    id: 'cam6',
+    location: 'Main Sanctum (Garbhagriha)',
+    imageUrlId: 'security-cam-2', // Re-using for demo
+    crowd_density: 'High',
+    detected_objects: ['person', 'deity', 'priest', 'lamp'],
+    sos_active: false,
+  },
+  {
+    id: 'cam7',
+    location: 'Exit Path & Cloakroom',
+    imageUrlId: 'security-cam-3', // Re-using for demo
+    crowd_density: 'Moderate',
+    detected_objects: ['person', 'bag', 'lockers'],
     sos_active: false,
   },
 ];

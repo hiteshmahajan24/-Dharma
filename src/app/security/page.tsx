@@ -144,10 +144,13 @@ function getDensityClass(density: string) {
 }
 
 const zoneData: Record<string, { path: string; name: string, cameraFeedId: string }> = {
-    'Z1': { path: "M50,2 L98,50 L50,98 L2,50 Z", name: 'Main Temple Entrance', cameraFeedId: 'cam1'},
-    'Z2': { path: "M100,52 L100,148 L2,148 L2,52 Z", name: 'West Gate Queue Hall', cameraFeedId: 'cam2' },
-    'Z3': { path: "M2,150 L2,248 L98,248 L98,150 Z", name: 'Prasad Counter', cameraFeedId: 'cam3'},
-    'Z4': { path: "M100,150 L100,248 L198,248 L198,150 Z", name: 'Ghat Steps', cameraFeedId: 'cam4' },
+    'Z1': { path: "M100,2 L198,50 L100,98 L2,50 Z", name: 'Main Gate & Security', cameraFeedId: 'cam1'},
+    'Z2': { path: "M2,100 L2,198 L198,198 L198,100 Z", name: 'Main Queue Hall', cameraFeedId: 'cam2' },
+    'Z3': { path: "M200,100 L200,198 L298,198 L298,100 Z", name: 'Prasad Counters', cameraFeedId: 'cam3'},
+    'Z4': { path: "M300,2 L398,50 L300,98 L202,50 Z", name: 'Ghat Area', cameraFeedId: 'cam4' },
+    'Z5': { path: "M2,200 L2,298 L98,298 L98,200 Z", name: 'Assembly Hall (Mandapa)', cameraFeedId: 'cam5'},
+    'Z6': { path: "M100,200 L100,298 L198,298 L198,200 Z", name: 'Main Sanctum (Garbhagriha)', cameraFeedId: 'cam6'},
+    'Z7': { path: "M200,200 L200,298 L298,298 L298,200 Z", name: 'Exit Path & Cloakroom', cameraFeedId: 'cam7'},
 };
 
 
@@ -192,10 +195,10 @@ export default function SecurityDashboardPage() {
             <Card className="lg:col-span-3 bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
-                    <CardDescription>{hoveredZone ? zoneData[hoveredZone]?.name : t.hoverZone}. {t.selectZone}</CardDescription>
+                    <CardDescription>{hoveredZone && zoneData[hoveredZone] ? zoneData[hoveredZone].name : t.hoverZone}. {t.selectZone}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                   <svg viewBox="0 0 200 250" className="w-full aspect-[4/5] max-h-[500px]">
+                   <svg viewBox="0 0 400 300" className="w-full aspect-[4/3] max-h-[500px]">
                         {Object.entries(zoneData).map(([id, zone]) => {
                            const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
                            return (
