@@ -10,19 +10,19 @@
     --card-foreground: 224 76% 15%;
     --popover: 49 100% 97%;
     --popover-foreground: 224 76% 15%;
-    --primary: 45 86% 57%; /* Soft Gold */
+    --primary: 35 91% 55%; /* Saffron/Marigold */
     --primary-foreground: 224 76% 10%;
-    --secondary: 205 60% 45%; /* Deep Blue accent */
+    --secondary: 215 81% 35%; /* Royal Blue */
     --secondary-foreground: 49 100% 97%;
     --muted: 49 50% 92%;
     --muted-foreground: 224 40% 40%;
-    --accent: 49 40% 94%;
+    --accent: 45 86% 57%; /* Gold Accent */
     --accent-foreground: 224 76% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 45 60% 88%;
     --input: 45 60% 88%;
-    --ring: 45 86% 57%;
+    --ring: 35 91% 55%; /* Saffron/Marigold for rings */
     --radius: 0.8rem;
   }
  
@@ -33,19 +33,19 @@
     --card-foreground: 49 100% 97%;
     --popover: 224 76% 8%;
     --popover-foreground: 49 100% 97%;
-    --primary: 45 86% 57%; /* Soft Gold (#D4AF37) */
+    --primary: 35 91% 55%; /* Saffron/Marigold */
     --primary-foreground: 224 76% 10%;
-    --secondary: 205 57% 41%; /* Deep Blue (#2E86AB) */
+    --secondary: 215 81% 45%; /* Lighter Royal Blue for dark mode */
     --secondary-foreground: 49 100% 97%;
     --muted: 224 76% 18%;
     --muted-foreground: 224 20% 65%;
-    --accent: 224 76% 22%;
+    --accent: 45 86% 57%; /* Gold Accent */
     --accent-foreground: 49 100% 97%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 100%;
     --border: 224 76% 20%;
     --input: 224 76% 20%;
-    --ring: 45 86% 57%;
+    --ring: 35 91% 55%;
   }
 }
 
