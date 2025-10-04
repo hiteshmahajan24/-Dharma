@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Image from 'next/image';
@@ -253,8 +252,8 @@ export default function SecurityDashboardPage() {
                     <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
                     <CardDescription>{hoveredZone && zoneData[hoveredZone] ? `${t.zoneInfo}: ${zoneData[hoveredZone].name}` : t.hoverZone}. {t.selectZone}</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                   <svg viewBox="0 0 400 320" className="w-full aspect-[4/3] max-h-[500px]">
+                <CardContent className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                   <svg viewBox="0 0 400 320" className="w-full aspect-[4/3] lg:col-span-2">
                         {Object.entries(zoneData).map(([id, zone]) => {
                            const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
                            const isInteractive = !!zone.cameraFeedId;
@@ -282,7 +281,7 @@ export default function SecurityDashboardPage() {
                            )
                         })}
                    </svg>
-                   <Card className="bg-background/80 flex items-center justify-center">
+                   <Card className="bg-background/80 flex items-center justify-center lg:col-span-1">
                         {hoveredZoneDetails ? (
                            <CardContent className="p-4 space-y-3 w-full">
                                 <CardTitle className="text-lg text-primary">{hoveredZoneDetails.name}</CardTitle>
@@ -426,3 +425,5 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
+
+    
