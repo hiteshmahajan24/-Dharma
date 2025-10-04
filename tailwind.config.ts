@@ -71,9 +71,9 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "spin": {
-            from: { transform: "rotate(0deg)" },
-            to: { transform: "rotate(360deg)" },
+        "spin-3d": {
+          "from": { transform: "rotate3d(1, 1, 1, 0deg)" },
+          "to": { transform: "rotate3d(1, 1, 1, 360deg)" },
         },
         "aura-pulse": {
             "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--primary) / 0.4)" },
@@ -95,8 +95,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "spin": "spin 1s linear infinite",
-        "spin-once": "spin 2s ease-in-out",
+        "spin-3d": "spin-3d 3s linear infinite",
         "aura-pulse-once": "aura-pulse 2s ease-in-out",
         "glow": "glow 3s ease-in-out infinite",
         "spark-pulse": "spark-pulse 1.5s ease-in-out infinite",

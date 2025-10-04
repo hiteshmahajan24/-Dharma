@@ -10,7 +10,7 @@ export default function Header() {
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-3">
-            <SudarshanChakraIcon className="h-10 w-10 text-primary animate-spin-once animate-aura-pulse-once" />
+            <SudarshanChakraIcon className="h-10 w-10 text-primary animate-spin-3d" />
             <span className="font-bold font-headline text-xl tracking-wider">Dharma</span>
           </Link>
         </div>
