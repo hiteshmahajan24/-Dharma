@@ -116,7 +116,7 @@ const content = {
     crowdThroughoutDay: 'दिवसभरातील गर्दी',
     interactiveMapTitle: 'परस्परसंवादी मंदिर नकाशा',
     hoverZone: 'तपशील पाहण्यासाठी झोनवर होव्हर करा',
-    selectZone: 'खाली त्याच्या फीडवर लक्ष केंद्रित करण्यासाठी एका झोनवर क्लिक करा.',
+    selectZone: 'खाली त्याच्या फीडवर लक्ष केंद्रित करण्यासाठी एका झोनवर क्लिक करा।',
     zoneInfo: 'झोन माहिती',
     estimatedCrowd: 'अंदाजे गर्दी',
     evacTime: 'रिकामी वेळ',
@@ -422,3 +422,5 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
+
+    

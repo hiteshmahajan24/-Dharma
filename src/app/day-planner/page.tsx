@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useActionState } from 'react';
@@ -194,7 +193,7 @@ const content = {
             sunriseSunset: "সূর্যোদয়/সূর্যাস্ত পয়েন্ট",
         },
         pacingLabel: "গতি",
-        pacingDescription: "আপনি আপনার দিনটি কতটা ব্যস্ত রাখতে চান?",
+        pacingDescription: "আপনি আপনার দিনটি কতটা व्यस्त রাখতে চান?",
         paceOptions: {
             relaxed: "느긋 (کم جگہ، زیادہ وقت)",
             standard: "স্ট্যান্ডার্ড (একটি ভাল ভারসাম্য)",
@@ -203,7 +202,7 @@ const content = {
         lunchLabel: "পছন্দের মধ্যাহ্নভোজের সময়",
         lunchDescription: "আপনি কখন মধ্যাহ্নভোজের জন্য বিরতি নিতে চান?",
         otherPrefsLabel: "অন্যান্য পছন্দ",
-        otherPrefsDescription: "আপনার নিখুঁت দিন পরিকল্পনা করার জন্য আমাদের আর কিছু জানা দরকার?",
+        otherPrefsDescription: "আপনার নিখুঁত দিন পরিকল্পনা করার জন্য আমাদের আর কিছু জানা দরকার?",
         otherPrefsPlaceholder: "যেমন, 'আমার হুইলচেয়ার অ্যাক্সেস দরকার,' অথবা ' খাঁটি স্যুভেনিர் কেনার জন্য কোন জায়গা আছে কি?'",
         generateButton: "পরিকল্পনা তৈরি করুন",
         generatingButton: "পরিকল্পনা তৈরি করা হচ্ছে...",
@@ -247,7 +246,7 @@ const content = {
         generatingButton: "திட்டத்தை உருவாக்குகிறது...",
         resultTitle: "உங்கள் தனிப்பயனாக்கப்பட்ட திட்டம்",
         idleMessage: "உங்கள் தனிப்பயனாக்கப்பட்ட திட்டம் இங்கே தோன்றும்.",
-        idleHint: "AIக்கு உங்கள் விருப்பங்களைத் தெரிவியுங்கள், അത് നിങ്ങളുടെ நாளைத் திட்டமிடட்டும்!",
+        idleHint: "AIக்கு உங்கள் விருப்பங்களைத் தெரிவியுங்கள், அது உங்கள் நாளைத் திட்டமிடட்டும்!",
         pendingMessage: "உங்கள் தெய்வீக பயணம் உருவாக்கப்படுகிறது...",
         pendingHint: "దయచేసి ఒక్క క్షణం వేచి ఉండండి.",
         errorTitle: "பிழை",
@@ -549,8 +548,7 @@ export default function DayPlannerPage() {
                     name="pace"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t.pacingLabel}</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormLabel>{t.pacingLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder={t.pacingDescription} />
@@ -573,8 +571,7 @@ export default function DayPlannerPage() {
                     name="lunchTime"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t.lunchLabel}</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormLabel>{t.lunchLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder={t.lunchDescription} />
@@ -599,8 +596,7 @@ export default function DayPlannerPage() {
                   name="otherPreferences"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.otherPrefsLabel}</FormLabel>
-                       <FormControl>
+                      <FormLabel>{t.otherPrefsLabel}</FormLabel>                       <FormControl>
                           <Textarea
                               placeholder={t.otherPrefsPlaceholder}
                               {...field}
@@ -628,5 +624,7 @@ export default function DayPlannerPage() {
     </div>
   );
 }
+
+    
 
     
