@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, Suspense } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getItinerary, type ItineraryActionState } from '@/app/actions';
 import { AlertCircle, Bot, CalendarCheck, Car, Loader2, Utensils, VenetianMask, ShoppingBasket, Trees, Sunrise, MapPin } from 'lucide-react';
@@ -60,6 +60,7 @@ const content = {
         pendingMessage: "Crafting your divine journey...",
         pendingHint: "Please wait a moment.",
         errorTitle: "Error",
+        loading: "Loading Planner...",
     },
     hi: {
         title: "AI दिन योजनाकार",
@@ -98,6 +99,7 @@ const content = {
         pendingMessage: "आपकी दिव्य यात्रा तैयार की जा रही है...",
         pendingHint: "कृपया एक क्षण प्रतीक्षा करें।",
         errorTitle: "त्रुटि",
+        loading: "योजनाकार लोड हो रहा है...",
     },
     gu: {
         title: "AI દિવસ આયોજક",
@@ -136,6 +138,7 @@ const content = {
         pendingMessage: "તમારી દિવ્ય યાત્રા તૈયાર કરી રહી છે...",
         pendingHint: "કૃપા કરીને થોડીવાર રાહ જુઓ.",
         errorTitle: "ભૂલ",
+        loading: "આયોજક લોડ કરી રહ્યું છે...",
     },
     mr: {
         title: "AI दिवस नियोजक",
@@ -174,6 +177,7 @@ const content = {
         pendingMessage: "तुमची दिव्य यात्रा तयार होत आहे...",
         pendingHint: "कृपया थोडा वेळ थांबा.",
         errorTitle: "त्रुटी",
+        loading: "नियोजक लोड होत आहे...",
     },
     bn: {
         title: "এআই দিন পরিকল্পনাকারী",
@@ -203,7 +207,7 @@ const content = {
         lunchDescription: "আপনি কখন মধ্যাহ্নভোজের জন্য বিরতি নিতে চান?",
         otherPrefsLabel: "অন্যান্য পছন্দ",
         otherPrefsDescription: "আপনার নিখুঁত দিন পরিকল্পনা করার জন্য আমাদের আর কিছু জানা দরকার?",
-        otherPrefsPlaceholder: "যেমন, 'আমার হুইলচেয়ার অ্যাক্সেস দরকার,' অথবা ' খাঁটি স্যুভেনিர் কেনার জন্য কোন জায়গা আছে কি?'",
+        otherPrefsPlaceholder: "যেমন, 'আমার হুইলচেয়ার অ্যাক্সেস দরকার,' অথবা ' খাঁটি স্যুভেনির্ কেনার জন্য কোন জায়গা আছে কি?'",
         generateButton: "পরিকল্পনা তৈরি করুন",
         generatingButton: "পরিকল্পনা তৈরি করা হচ্ছে...",
         resultTitle: "আপনার ব্যক্তিগতकृत পরিকল্পনা",
@@ -212,6 +216,7 @@ const content = {
         pendingMessage: "আপনার दिव्य যাত্রা তৈরি করা হচ্ছে...",
         pendingHint: "অনুগ্রহ করে এক মুহূর্ত অপেক্ষা করুন।",
         errorTitle: "ত্রুটি",
+        loading: "পরিকল্পনাকারী লোড হচ্ছে...",
     },
     ta: {
         title: "AI நாள் திட்டமிடுபவர்",
@@ -250,6 +255,7 @@ const content = {
         pendingMessage: "உங்கள் தெய்வீக பயணம் உருவாக்கப்படுகிறது...",
         pendingHint: "దయచేసి ఒక్క క్షణం వేచి ఉండండి.",
         errorTitle: "பிழை",
+        loading: "திட்டமிடுபவர் ஏற்றப்படுகிறார்...",
     },
 };
 
@@ -346,7 +352,8 @@ function ItineraryResult({ state, t }: { state: ItineraryActionState; t: typeof 
   return null;
 }
 
-export default function DayPlannerPage() {
+
+function DayPlanner() {
   const searchParams = useSearchParams();
   const locationFromURL = searchParams.get('location');
   const darshanTimeFromURL = searchParams.get('darshanTime');
@@ -387,244 +394,255 @@ export default function DayPlannerPage() {
   const selectedLocationDetails = allLocations.find(l => l.id === selectedLocationId);
 
   return (
-    <div className="container mx-auto py-12">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
-          <CardHeader>
-            <CardTitle className="font-headline text-4xl text-primary">{t.title}</CardTitle>
-            {hasBooking ? (
-                 <CardDescription className="text-lg">
-                    {t.descriptionWithBooking.replace('{location}', selectedLocationDetails?.name.split(',')[0] || '')}
-                 </CardDescription>
-            ) : (
-                <CardDescription className="text-lg">
-                    {t.descriptionWithoutBooking}
-                </CardDescription>
-            )}
-          </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form action={formAction} className="space-y-6">
-                
-                {/* Hidden fields to pass location and darshan time to server action */}
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <input type="hidden" {...field} />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="darshanTime"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <input type="hidden" {...field} />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-
-                {hasBooking ? (
-                     <Alert className="bg-green-600/10 border-green-600/20 text-green-700 dark:text-green-300">
-                        <MapPin className="h-4 w-4 !text-current" />
-                        <AlertTitle>{t.planningFor.replace('{location}', selectedLocationDetails?.name || '')}</AlertTitle>
-                        <AlertDescription>{t.darshanTime.replace('{time}', darshanTimeFromURL || '')}</AlertDescription>
-                    </Alert>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t.selectLocation}</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t.chooseSite} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {allLocations.map(loc => (
-                                <SelectItem 
-                                  key={loc.id} 
-                                  value={loc.id}
-                                  disabled={!pilgrimageLocations.some(pl => pl.id === loc.id)}
-                                >
-                                  {loc.name.split(',')[0]}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                     <FormField
-                      control={form.control}
-                      name="darshanTime"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t.estDarshanTime}</FormLabel>
-                           <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                                <SelectTrigger>
-                                    <SelectValue placeholder={t.selectTime}/>
-                                </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                <SelectItem value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</SelectItem>
-                                <SelectItem value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</SelectItem>
-                                <SelectItem value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</SelectItem>
-                                <SelectItem value="5:00 PM - 6:00 PM">5:00 PM - 6:00 PM</SelectItem>
-                            </SelectContent>
-                           </Select>
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+    <div className="max-w-4xl mx-auto space-y-8">
+      <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
+        <CardHeader>
+          <CardTitle className="font-headline text-4xl text-primary">{t.title}</CardTitle>
+          {hasBooking ? (
+               <CardDescription className="text-lg">
+                  {t.descriptionWithBooking.replace('{location}', selectedLocationDetails?.name.split(',')[0] || '')}
+               </CardDescription>
+          ) : (
+              <CardDescription className="text-lg">
+                  {t.descriptionWithoutBooking}
+              </CardDescription>
+          )}
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form action={formAction} className="space-y-6">
+              
+              {/* Hidden fields to pass location and darshan time to server action */}
+              <FormField
+                control={form.control}
+                name="location"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <input type="hidden" {...field} />
+                    </FormControl>
+                  </FormItem>
                 )}
-                
-                <FormField
-                  control={form.control}
-                  name="interests"
-                  render={() => (
-                    <FormItem>
-                      <div className="mb-4">
-                        <FormLabel className="text-base">{t.interestsLabel}</FormLabel>
-                        <FormDescription>
-                          {t.interestsDescription}
-                        </FormDescription>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      {interests.map((interest) => (
-                        <FormField
-                          key={interest.id}
-                          control={form.control}
-                          name="interests"
-                          render={({ field }) => {
-                            return (
-                              <FormItem
-                                key={interest.id}
-                                className="flex flex-row items-start space-x-3 space-y-0"
-                              >
-                                <FormControl>
-                                  <Checkbox
-                                    value={interest.label}
-                                    checked={field.value?.includes(interest.label)}
-                                    onCheckedChange={(checked) => {
-                                      return checked
-                                        ? field.onChange([...(field.value || []), interest.label])
-                                        : field.onChange(
-                                            field.value?.filter(
-                                              (value) => value !== interest.label
-                                            )
-                                          )
-                                    }}
-                                  />
-                                </FormControl>
-                                <FormLabel className="font-normal flex items-center gap-2">
-                                  <interest.icon className="w-4 h-4" /> {interest.label}
-                                </FormLabel>
-                              </FormItem>
-                            )
-                          }}
-                        />
-                      ))}
-                      </div>
-                    </FormItem>
-                  )}
-                />
+              />
+              <FormField
+                control={form.control}
+                name="darshanTime"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <input type="hidden" {...field} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
 
+              {hasBooking ? (
+                   <Alert className="bg-green-600/10 border-green-600/20 text-green-700 dark:text-green-300">
+                      <MapPin className="h-4 w-4 !text-current" />
+                      <AlertTitle>{t.planningFor.replace('{location}', selectedLocationDetails?.name || '')}</AlertTitle>
+                      <AlertDescription>{t.darshanTime.replace('{time}', darshanTimeFromURL || '')}</AlertDescription>
+                  </Alert>
+              ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
-                    name="pace"
+                    name="location"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t.pacingLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormLabel>{t.selectLocation}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder={t.pacingDescription} />
+                              <SelectValue placeholder={t.chooseSite} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="relaxed">{t.paceOptions.relaxed}</SelectItem>
-                            <SelectItem value="standard">{t.paceOptions.standard}</SelectItem>
-                            <SelectItem value="packed">{t.paceOptions.packed}</SelectItem>
+                            {allLocations.map(loc => (
+                              <SelectItem 
+                                key={loc.id} 
+                                value={loc.id}
+                                disabled={!pilgrimageLocations.some(pl => pl.id === loc.id)}
+                              >
+                                {loc.name.split(',')[0]}
+                              </SelectItem>
+                            ))}
                           </SelectContent>
                         </Select>
-                         <FormDescription>
-                          {t.pacingDescription}
-                        </FormDescription>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
-                  <FormField
+                   <FormField
                     control={form.control}
-                    name="lunchTime"
+                    name="darshanTime"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{t.lunchLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormLabel>{t.estDarshanTime}</FormLabel>
+                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder={t.lunchDescription} />
-                            </SelectTrigger>
+                              <SelectTrigger>
+                                  <SelectValue placeholder={t.selectTime}/>
+                              </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="12:00 PM">12:00 PM</SelectItem>
-                            <SelectItem value="1:00 PM">1:00 PM</SelectItem>
-                            <SelectItem value="2:00 PM">2:00 PM</SelectItem>
+                              <SelectItem value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</SelectItem>
+                              <SelectItem value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</SelectItem>
+                              <SelectItem value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</SelectItem>
+                              <SelectItem value="5:00 PM - 6:00 PM">5:00 PM - 6:00 PM</SelectItem>
                           </SelectContent>
-                        </Select>
-                        <FormDescription>
-                          {t.lunchDescription}
-                        </FormDescription>
+                         </Select>
                       </FormItem>
                     )}
                   />
                 </div>
-                
+              )}
+              
+              <FormField
+                control={form.control}
+                name="interests"
+                render={() => (
+                  <FormItem>
+                    <div className="mb-4">
+                      <FormLabel className="text-base">{t.interestsLabel}</FormLabel>
+                      <FormDescription>
+                        {t.interestsDescription}
+                      </FormDescription>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {interests.map((interest) => (
+                      <FormField
+                        key={interest.id}
+                        control={form.control}
+                        name="interests"
+                        render={({ field }) => {
+                          return (
+                            <FormItem
+                              key={interest.id}
+                              className="flex flex-row items-start space-x-3 space-y-0"
+                            >
+                              <FormControl>
+                                <Checkbox
+                                  value={interest.label}
+                                  checked={field.value?.includes(interest.label)}
+                                  onCheckedChange={(checked) => {
+                                    return checked
+                                      ? field.onChange([...(field.value || []), interest.label])
+                                      : field.onChange(
+                                          field.value?.filter(
+                                            (value) => value !== interest.label
+                                          )
+                                        )
+                                  }}
+                                />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-2">
+                                <interest.icon className="w-4 h-4" /> {interest.label}
+                              </FormLabel>
+                            </FormItem>
+                          )
+                        }}
+                      />
+                    ))}
+                    </div>
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}
-                  name="otherPreferences"
+                  name="pace"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t.otherPrefsLabel}</FormLabel>                       <FormControl>
-                          <Textarea
-                              placeholder={t.otherPrefsPlaceholder}
-                              {...field}
-                          />
-                       </FormControl>
+                      <FormLabel>{t.pacingLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t.pacingDescription} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="relaxed">{t.paceOptions.relaxed}</SelectItem>
+                          <SelectItem value="standard">{t.paceOptions.standard}</SelectItem>
+                          <SelectItem value="packed">{t.paceOptions.packed}</SelectItem>
+                        </SelectContent>
+                      </Select>
                        <FormDescription>
-                          {t.otherPrefsDescription}
-                       </FormDescription>
+                        {t.pacingDescription}
+                      </FormDescription>
                     </FormItem>
                   )}
                 />
+                <FormField
+                  control={form.control}
+                  name="lunchTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t.lunchLabel}</FormLabel>                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t.lunchDescription} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="12:00 PM">12:00 PM</SelectItem>
+                          <SelectItem value="1:00 PM">1:00 PM</SelectItem>
+                          <SelectItem value="2:00 PM">2:00 PM</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormDescription>
+                        {t.lunchDescription}
+                      </FormDescription>
+                    </FormItem>
+                  )}
+                />
+              </div>
+              
+              <FormField
+                control={form.control}
+                name="otherPreferences"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t.otherPrefsLabel}</FormLabel>                       <FormControl>
+                        <Textarea
+                            placeholder={t.otherPrefsPlaceholder}
+                            {...field}
+                        />
+                     </FormControl>
+                     <FormDescription>
+                        {t.otherPrefsDescription}
+                     </FormDescription>
+                  </FormItem>
+                )}
+              />
 
-                <SubmitButton t={t}/>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
+              <SubmitButton t={t}/>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
 
-        <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
-          <CardContent className="p-6">
-            <ItineraryResult state={state} t={t}/>
-          </CardContent>
-        </Card>
-      </div>
+      <Card className="bg-card/80 backdrop-blur-sm border-primary/20">
+        <CardContent className="p-6">
+          <ItineraryResult state={state} t={t}/>
+        </CardContent>
+      </Card>
     </div>
   );
 }
 
-    
-
-    
+export default function DayPlannerPage() {
+    const { language } = useLanguage();
+    const t = content[language];
+    return (
+        <div className="container mx-auto py-12">
+            <Suspense fallback={
+              <div className="flex items-center justify-center h-96">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <p className="ml-4 text-muted-foreground">{t.loading}</p>
+              </div>
+            }>
+                <DayPlanner />
+            </Suspense>
+        </div>
+    )
+}
