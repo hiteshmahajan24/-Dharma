@@ -246,14 +246,14 @@ export default function SecurityDashboardPage() {
           <p className="text-lg text-muted-foreground mt-2">{t.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <Card className="bg-card/60 backdrop-blur-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <Card className="lg:col-span-2 bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Map className="w-6 h-6 text-primary"/>{t.interactiveMapTitle}</CardTitle>
                     <CardDescription>{hoveredZone && zoneData[hoveredZone] ? `${t.zoneInfo}: ${zoneData[hoveredZone].name}` : t.hoverZone}. {t.selectZone}</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                   <svg viewBox="0 0 400 320" className="w-full aspect-[4/3] lg:col-span-2">
+                <CardContent>
+                   <svg viewBox="0 0 400 320" className="w-full aspect-[4/3]">
                         {Object.entries(zoneData).map(([id, zone]) => {
                            const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
                            const isInteractive = !!zone.cameraFeedId;
@@ -281,10 +281,39 @@ export default function SecurityDashboardPage() {
                            )
                         })}
                    </svg>
-                   <Card className="bg-background/80 flex items-center justify-center lg:col-span-1">
+                </CardContent>
+            </Card>
+
+            <div className="space-y-6">
+                <Card className="bg-card/60 backdrop-blur-sm flex-1">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/>{t.crowdAnalyticsTitle}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <ResponsiveContainer width="100%" height={150}>
+                            <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
+                                <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                                <Tooltip
+                                    contentStyle={{
+                                        backgroundColor: "hsl(var(--background))",
+                                        borderColor: "hsl(var(--border))",
+                                    }}
+                                />
+                                <Line type="monotone" dataKey="density" name="Crowd Density" stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
+                            </LineChart>
+                        </ResponsiveContainer>
+                    </CardContent>
+                </Card>
+                <Card className="bg-card/60 backdrop-blur-sm flex-1">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-center gap-2 text-primary"><Map className="w-5 h-5"/>{t.zoneInfo}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
                         {hoveredZoneDetails ? (
-                           <CardContent className="p-4 space-y-3 w-full">
-                                <CardTitle className="text-lg text-primary">{hoveredZoneDetails.name}</CardTitle>
+                           <div className="space-y-3 w-full">
+                                <h3 className="font-bold text-lg">{hoveredZoneDetails.name}</h3>
                                 <div className="grid grid-cols-2 gap-3 text-sm">
                                   <div className="flex items-center gap-2"><Users className="w-4 h-4 text-secondary"/><div><div className="text-muted-foreground">{t.estimatedCrowd}</div><div className="font-bold">{hoveredZoneDetails.estimatedCrowd}</div></div></div>
                                   <div className="flex items-center gap-2"><DoorOpen className="w-4 h-4 text-secondary"/><div><div className="text-muted-foreground">{t.emergencyExits}</div><div className="font-bold">{hoveredZoneDetails.emergencyExits}</div></div></div>
@@ -292,44 +321,21 @@ export default function SecurityDashboardPage() {
                                   <div className="flex items-center gap-2"><UserCheck className="w-4 h-4 text-secondary"/><div><div className="text-muted-foreground">{t.securityGuards}</div><div className="font-bold">{hoveredZoneDetails.securityGuards}</div></div></div>
                                   {hoveredZoneDetails.medics > 0 && <div className="flex items-center gap-2 col-span-2"><Ambulance className="w-4 h-4 text-secondary"/><div><div className="text-muted-foreground">{t.medics}</div><div className="font-bold">{hoveredZoneDetails.medics}</div></div></div>}
                                 </div>
-                            </CardContent>
+                            </div>
                         ) : (
                           <div className="text-center text-muted-foreground p-4">
                             <Map className="w-8 h-8 mx-auto mb-2"/>
                             <p>{t.hoverZone}</p>
                           </div>
                         )}
-                   </Card>
-                </CardContent>
-            </Card>
-
-            <Card className="bg-card/60 backdrop-blur-sm">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><TrendingUp className="w-6 h-6 text-primary"/>{t.crowdAnalyticsTitle}</CardTitle>
-                    <CardDescription>{t.crowdThroughoutDay}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                        <LineChart data={crowdData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
-                            <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: "hsl(var(--background))",
-                                    borderColor: "hsl(var(--border))",
-                                }}
-                            />
-                            <Line type="monotone" dataKey="density" name="Crowd Density" stroke="hsl(var(--primary))" strokeWidth={2} activeDot={{ r: 8 }} />
-                        </LineChart>
-                    </ResponsiveContainer>
-                </CardContent>
-            </Card>
+                   </CardContent>
+                </Card>
+            </div>
         </div>
         
         <h2 className="font-headline text-3xl text-center text-primary mb-6">{t.liveFeedsTitle}</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {(activeFeed ? [activeFeed] : cameraFeeds).map((feed) => {
             const img = PlaceHolderImages.find((p) => p.id === feed.imageUrlId);
             const typedDensity = feed.crowd_density as keyof typeof densityMap;
@@ -344,14 +350,14 @@ export default function SecurityDashboardPage() {
                     : 'border-primary/20'
                 )}
               >
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Video className="w-6 h-6 text-secondary" />
+                <CardHeader className="p-4">
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <Video className="w-5 h-5 text-secondary" />
                     {feed.location}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="aspect-video w-full overflow-hidden rounded-lg border-2 bg-background shadow-inner-sm">
+                <CardContent className="space-y-3 p-4 pt-0">
+                  <div className="aspect-video w-full overflow-hidden rounded-md border bg-background shadow-inner-sm">
                     {img && (
                       <Image
                         src={img.imageUrl}
@@ -367,53 +373,32 @@ export default function SecurityDashboardPage() {
                   {feed.sos_active && (
                     <Alert variant="destructive">
                       <Siren className="h-4 w-4" />
-                      <AlertTitle>{t.sosSignal}</AlertTitle>
-                      <AlertDescription>{t.sosDescription}</AlertDescription>
+                      <AlertTitle className="text-sm">{t.sosSignal}</AlertTitle>
                     </Alert>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                     <div className="flex flex-col gap-2 p-3 rounded-lg bg-background/50">
-                      <h4 className="font-semibold flex items-center gap-2 text-sm text-muted-foreground">
-                        <Users className="w-4 h-4" />
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                     <div className="flex flex-col gap-1 p-2 rounded-lg bg-background/50">
+                      <h4 className="font-semibold flex items-center gap-1 text-muted-foreground">
+                        <Users className="w-3 h-3" />
                         {t.crowdDensity}
                       </h4>
-                      <Badge className={cn('w-fit text-base', getDensityClass(feed.crowd_density))}>
+                      <Badge className={cn('w-fit text-xs', getDensityClass(feed.crowd_density))}>
                         {densityMap[typedDensity]}
                       </Badge>
                     </div>
-                     <div className="flex flex-col gap-2 p-3 rounded-lg bg-background/50">
-                      <h4 className="font-semibold flex items-center gap-2 text-sm text-muted-foreground">
-                        <ShieldCheck className="w-4 h-4" />
-                        {t.activeAlerts}
-                      </h4>
-                      <div className="flex flex-wrap gap-1">
-                        {feed.active_alerts.length > 0 ? feed.active_alerts.map((obj) => (
-                          <Badge key={obj} variant="destructive" className="text-xs">
-                            {obj}
-                          </Badge>
-                        )) : <span className="text-sm text-muted-foreground">None</span>}
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-2 p-3 rounded-lg bg-background/50">
-                      <h4 className="font-semibold flex items-center gap-2 text-sm text-muted-foreground">
-                        <Package className="w-4 h-4" />
+                     <div className="flex flex-col gap-1 p-2 rounded-lg bg-background/50">
+                      <h4 className="font-semibold flex items-center gap-1 text-muted-foreground">
+                        <Package className="w-3 h-3" />
                         {t.detectedObjects}
                       </h4>
                       <div className="flex flex-wrap gap-1">
-                        {feed.detected_objects.map((obj) => (
+                        {feed.detected_objects.slice(0,3).map((obj) => (
                           <Badge key={obj} variant="outline" className="text-xs">
                             {obj}
                           </Badge>
                         ))}
                       </div>
-                    </div>
-                    <div className="flex flex-col gap-2 p-3 rounded-lg bg-background/50">
-                      <h4 className="font-semibold flex items-center gap-2 text-sm text-muted-foreground">
-                        <AlertTriangle className="w-4 h-4" />
-                        {t.reportedIncidents}
-                      </h4>
-                       <span className="font-bold text-lg">{feed.incidents_reported}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -425,5 +410,3 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
-
-    

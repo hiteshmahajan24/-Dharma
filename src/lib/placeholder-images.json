@@ -101,6 +101,30 @@
       "description": "A CCTV view of a parking lot.",
       "imageUrl": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJraW5nJTIwbG90fGVufDB8fHx8MTc2MDY2NjU4OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "parking lot"
+    },
+    {
+      "id": "security-cam-corridor-1",
+      "description": "A CCTV view of a temple corridor.",
+      "imageUrl": "https://images.unsplash.com/photo-1604724838618-245c78d78b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZW1wbGUlMjBjb3JyaWRvcnxlbnwwfHx8fDE3NjA2ODEwMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple corridor"
+    },
+    {
+      "id": "security-cam-corridor-2",
+      "description": "A CCTV view of another temple corridor.",
+      "imageUrl": "https://images.unsplash.com/photo-1583003468925-5a5f1b835974?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZW1wbGUlMjBjb3JyaWRvcnxlbnwwfHx8fDE3NjA2ODEwMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple corridor"
+    },
+    {
+      "id": "security-cam-office",
+      "description": "A CCTV view of an office.",
+      "imageUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvZmZpY2V8ZW58MHx8fHwxNzYwNjgxMTg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office space"
+    },
+    {
+      "id": "security-cam-exit",
+      "description": "A CCTV view of an exit door.",
+      "imageUrl": "https://images.unsplash.com/photo-1552528352-5a5e381413a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxleGl0JTIwZG9vcnxlbnwwfHx8fDE3NjA2ODEyNTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "exit door"
     }
   ]
 }
