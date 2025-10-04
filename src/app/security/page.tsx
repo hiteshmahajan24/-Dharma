@@ -143,14 +143,14 @@ function getDensityClass(density: string) {
   }
 }
 
-const zoneData: Record<string, { path: string; name: string, cameraFeedId: string }> = {
-    'Z1': { path: "M100,2 L198,50 L100,98 L2,50 Z", name: 'Main Gate & Security', cameraFeedId: 'cam1'},
-    'Z2': { path: "M2,100 L2,198 L198,198 L198,100 Z", name: 'Main Queue Hall', cameraFeedId: 'cam2' },
-    'Z3': { path: "M200,100 L200,198 L298,198 L298,100 Z", name: 'Prasad Counters', cameraFeedId: 'cam3'},
-    'Z4': { path: "M300,2 L398,50 L300,98 L202,50 Z", name: 'Ghat Area', cameraFeedId: 'cam4' },
-    'Z5': { path: "M2,200 L2,298 L98,298 L98,200 Z", name: 'Assembly Hall (Mandapa)', cameraFeedId: 'cam5'},
-    'Z6': { path: "M100,200 L100,298 L198,298 L198,200 Z", name: 'Main Sanctum (Garbhagriha)', cameraFeedId: 'cam6'},
-    'Z7': { path: "M200,200 L200,298 L298,298 L298,200 Z", name: 'Exit Path & Cloakroom', cameraFeedId: 'cam7'},
+const zoneData: Record<string, { path: string; name: string; cameraFeedId: string; textCoords: {x: number, y: number} }> = {
+    'Z1': { path: "M150,10 L250,10 L250,60 L150,60 Z", name: 'Main Gate', cameraFeedId: 'cam1', textCoords: {x: 200, y: 40}},
+    'Z2': { path: "M100,70 L300,70 L300,130 L100,130 Z", name: 'Queue Hall', cameraFeedId: 'cam2', textCoords: {x: 200, y: 105} },
+    'Z3': { path: "M20,140 L80,140 L80,200 L20,200 Z", name: 'Prasad', cameraFeedId: 'cam3', textCoords: {x: 50, y: 175}},
+    'Z4': { path: "M320,140 L380,140 L380,200 L320,200 Z", name: 'Ghat Area', cameraFeedId: 'cam4', textCoords: {x: 350, y: 175} },
+    'Z5': { path: "M100,140 L300,140 L300,200 L100,200 Z", name: 'Assembly Hall', cameraFeedId: 'cam5', textCoords: {x: 200, y: 175}},
+    'Z6': { path: "M150,210 L250,210 L250,260 L150,260 Z", name: 'Sanctum', cameraFeedId: 'cam6', textCoords: {x: 200, y: 240}},
+    'Z7': { path: "M100,270 L300,270 L300,310 L100,310 Z", name: 'Exit Path', cameraFeedId: 'cam7', textCoords: {x: 200, y: 295}},
 };
 
 
@@ -198,19 +198,29 @@ export default function SecurityDashboardPage() {
                     <CardDescription>{hoveredZone && zoneData[hoveredZone] ? zoneData[hoveredZone].name : t.hoverZone}. {t.selectZone}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                   <svg viewBox="0 0 400 300" className="w-full aspect-[4/3] max-h-[500px]">
+                   <svg viewBox="0 0 400 320" className="w-full aspect-[4/3] max-h-[500px]">
                         {Object.entries(zoneData).map(([id, zone]) => {
                            const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
                            return (
-                                <path
-                                    key={id}
-                                    d={zone.path}
-                                    className={cn("transition-all duration-200 cursor-pointer", getZoneFill(id, feed), getZoneStroke(id))}
-                                    strokeWidth="1"
-                                    onMouseEnter={() => setHoveredZone(id)}
-                                    onMouseLeave={() => setHoveredZone(null)}
-                                    onClick={() => setSelectedZone(id)}
-                                />
+                                <g key={id}>
+                                    <path
+                                        d={zone.path}
+                                        className={cn("transition-all duration-200 cursor-pointer", getZoneFill(id, feed), getZoneStroke(id))}
+                                        strokeWidth="1"
+                                        onMouseEnter={() => setHoveredZone(id)}
+                                        onMouseLeave={() => setHoveredZone(null)}
+                                        onClick={() => setSelectedZone(id)}
+                                    />
+                                    <text 
+                                      x={zone.textCoords.x} 
+                                      y={zone.textCoords.y}
+                                      className="text-[10px] font-semibold fill-current text-foreground pointer-events-none"
+                                      textAnchor="middle"
+                                      dominantBaseline="middle"
+                                    >
+                                      {zone.name}
+                                    </text>
+                                </g>
                            )
                         })}
                    </svg>
