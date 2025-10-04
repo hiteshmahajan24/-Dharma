@@ -7,7 +7,18 @@ export type CameraFeed = {
     crowd_density: 'Low' | 'Moderate' | 'High';
     detected_objects: string[];
     sos_active: boolean;
+    active_alerts: string[];
+    incidents_reported: number;
 };
+
+export type ZoneDetail = {
+    name: string;
+    estimatedCrowd: number;
+    evacuationTime: string;
+    emergencyExits: number;
+    securityGuards: number;
+    medics: number;
+}
 
 export const userQueueStatus = {
   batchNumber: 128,
@@ -94,67 +105,83 @@ export const groupMembers = [
 export const cameraFeeds: CameraFeed[] = [
   {
     id: 'cam1',
-    location: 'Main Gate & Security',
+    location: 'Z1: Main Gate & Security',
     imageUrlId: 'security-cam-1',
     crowd_density: 'High',
-    detected_objects: ['person', 'bag', 'phone', 'metal_detector'],
+    detected_objects: ['person', 'bag', 'phone', 'metal_detector', 'police_officer'],
     sos_active: true,
+    active_alerts: ['Unattended Bag', 'Overcrowding'],
+    incidents_reported: 2,
   },
   {
     id: 'cam2',
-    location: 'Main Queue Hall',
+    location: 'Z2: Main Queue Hall',
     imageUrlId: 'security-cam-2',
     crowd_density: 'Moderate',
-    detected_objects: ['person', 'stroller', 'barricade'],
+    detected_objects: ['person', 'stroller', 'barricade', 'wheelchair'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 0,
   },
   {
     id: 'cam3',
-    location: 'Prasad Counters',
+    location: 'Z3: Prasad Counters',
     imageUrlId: 'security-cam-3',
     crowd_density: 'Low',
-    detected_objects: ['person', 'bag', 'counter'],
+    detected_objects: ['person', 'bag', 'counter', 'staff'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 0,
   },
     {
     id: 'cam4',
-    location: 'Ghat Area',
+    location: 'Z4: Ghat Area',
     imageUrlId: 'security-cam-4',
     crowd_density: 'Moderate',
-    detected_objects: ['person', 'boat', 'umbrella', 'river'],
+    detected_objects: ['person', 'boat', 'umbrella', 'river', 'animal'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 1,
   },
   {
     id: 'cam5',
-    location: 'Assembly Hall (Mandapa)',
+    location: 'Z5: Assembly Hall (Mandapa)',
     imageUrlId: 'security-cam-1', // Re-using for demo
     crowd_density: 'Low',
-    detected_objects: ['person', 'pillar', 'donation_box'],
+    detected_objects: ['person', 'pillar', 'donation_box', 'guard'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 0,
   },
   {
     id: 'cam6',
-    location: 'Main Sanctum (Garbhagriha)',
+    location: 'Z6: Main Sanctum (Garbhagriha)',
     imageUrlId: 'security-cam-2', // Re-using for demo
     crowd_density: 'High',
-    detected_objects: ['person', 'deity', 'priest', 'lamp'],
+    detected_objects: ['person', 'deity', 'priest', 'lamp', 'flower_garland'],
     sos_active: false,
+    active_alerts: ['High Noise Level'],
+    incidents_reported: 0,
   },
   {
     id: 'cam7',
-    location: 'Exit Path & Cloakroom',
+    location: 'Z7: Exit Path & Cloakroom',
     imageUrlId: 'security-cam-3', // Re-using for demo
     crowd_density: 'Moderate',
-    detected_objects: ['person', 'bag', 'lockers'],
+    detected_objects: ['person', 'bag', 'lockers', 'signage'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 0,
   },
   {
     id: 'cam8',
     location: 'Parking Area',
     imageUrlId: 'security-cam-parking',
     crowd_density: 'Low',
-    detected_objects: ['car', 'person', 'two-wheeler'],
+    detected_objects: ['car', 'person', 'two-wheeler', 'bus'],
     sos_active: false,
+    active_alerts: [],
+    incidents_reported: 0,
   },
 ];
 
@@ -171,4 +198,13 @@ export const crowdData = [
   { time: '6 PM', density: 75 },
 ];
 
-    
+export const zoneDetails: Record<string, ZoneDetail> = {
+    'Z1': { name: 'Main Gate', estimatedCrowd: 120, evacuationTime: '3 min', emergencyExits: 2, securityGuards: 8, medics: 0 },
+    'Z2': { name: 'Queue Hall', estimatedCrowd: 250, evacuationTime: '5 min', emergencyExits: 4, securityGuards: 6, medics: 2 },
+    'Z3': { name: 'Prasad Counters', estimatedCrowd: 40, evacuationTime: '2 min', emergencyExits: 2, securityGuards: 2, medics: 0 },
+    'Z4': { name: 'Ghat Area', estimatedCrowd: 80, evacuationTime: '4 min', emergencyExits: 3, securityGuards: 3, medics: 0 },
+    'Z5': { name: 'Assembly Hall', estimatedCrowd: 150, evacuationTime: '4 min', emergencyExits: 4, securityGuards: 5, medics: 0 },
+    'Z6': { name: 'Sanctum', estimatedCrowd: 90, evacuationTime: '2 min', emergencyExits: 2, securityGuards: 4, medics: 1 },
+    'Z7': { name: 'Exit Path', estimatedCrowd: 60, evacuationTime: '1 min', emergencyExits: 3, securityGuards: 2, medics: 0 },
+    'parking': { name: 'Parking', estimatedCrowd: 70, evacuationTime: '5 min', emergencyExits: 4, securityGuards: 4, medics: 0 },
+};
