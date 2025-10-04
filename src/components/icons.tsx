@@ -84,3 +84,4 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
         </svg>
     )
 }
+
