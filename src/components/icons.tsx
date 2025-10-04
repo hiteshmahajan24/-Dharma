@@ -29,9 +29,9 @@ export function TempleIcon(props: SVGProps<SVGSVGElement>) {
 
 export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
     return (
-        <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 100 40" 
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 200 200"
             {...props}
         >
             <defs>
@@ -41,40 +41,46 @@ export function SudarshanChakraIcon(props: SVGProps<SVGSVGElement>) {
                 </linearGradient>
             </defs>
             
-            {/* Outer Ring */}
-            <ellipse cx="50" cy="20" rx="48" ry="12" fill="url(#gold-gradient)" stroke="#DAA520" strokeWidth="0.5"/>
-            
-            {/* Inner Ring */}
-            <ellipse cx="50" cy="20" rx="35" ry="9" fill="url(#gold-gradient)" stroke="#B8860B" strokeWidth="0.5"/>
-
-            {/* Center Hole */}
-            <ellipse cx="50" cy="20" rx="25" ry="6" fill="#F5F5DC" />
-
-            {/* Blades */}
-            {[...Array(24)].map((_, i) => {
-                const angle = (i / 24) * 2 * Math.PI;
-                const isTop = Math.sin(angle) > 0;
+            <g transform="translate(100, 100)">
+                {/* Outer Ring */}
+                <circle cx="0" cy="0" r="90" fill="url(#gold-gradient)" stroke="#DAA520" strokeWidth="2"/>
                 
-                const startX = 50 + 38 * Math.cos(angle);
-                const startY = 20 + 9.5 * Math.sin(angle);
-                
-                const endX = 50 + 50 * Math.cos(angle);
-                const endY = 20 + 13 * Math.sin(angle);
-                
-                const ctrlX = 50 + 45 * Math.cos(angle + (Math.PI / 12));
-                const ctrlY = 20 + 11 * Math.sin(angle + (Math.PI / 12));
+                {/* Blades */}
+                {[...Array(32)].map((_, i) => {
+                    const angle = (i / 32) * 360;
+                    return (
+                        <path
+                            key={i}
+                            d="M 80 0 L 100 0 L 95 10 L 80 5 Z"
+                            fill="url(#gold-gradient)"
+                            stroke="#B8860B"
+                            strokeWidth="0.5"
+                            transform={`rotate(${angle})`}
+                        />
+                    );
+                })}
 
-                return (
-                    <path
-                        key={i}
-                        d={`M${startX},${startY} Q${ctrlX},${ctrlY} ${endX},${endY}`}
-                        fill="url(#gold-gradient)"
-                        stroke="#B8860B"
-                        strokeWidth="0.3"
-                        style={{ zIndex: isTop ? 1 : -1 }}
-                    />
-                );
-            })}
+                {/* Inner Ring */}
+                <circle cx="0" cy="0" r="70" fill="url(#gold-gradient)" stroke="#B8860B" strokeWidth="2"/>
+
+                {/* Center Hole */}
+                <circle cx="0" cy="0" r="20" fill="transparent" />
+
+                {/* Spokes */}
+                {[...Array(8)].map((_, i) => {
+                    const angle = (i / 8) * 360;
+                    return (
+                        <line
+                            key={i}
+                            x1="20" y1="0"
+                            x2="70" y2="0"
+                            stroke="#DAA520"
+                            strokeWidth="3"
+                            transform={`rotate(${angle})`}
+                        />
+                    );
+                })}
+            </g>
         </svg>
     )
 }
