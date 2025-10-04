@@ -27,7 +27,7 @@
     {
       "id": "attraction3",
       "description": "A bustling Indian market with colorful stalls.",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzM十九MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1553617569-8ef7a8da3146?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmRpYW4lMjBtYXJrZXR8ZW58MHx8fHwxNzU5MzM5MTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian market"
     },
     {
@@ -95,6 +95,12 @@
       "description": "A CCTV view of ghat steps by the river.",
       "imageUrl": "https://images.unsplash.com/photo-1659951345409-b517e77edbc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjY3R2JTIwZ2hhdHxlbnwwfHx8fDE3NTk1NTgzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cctv ghat"
+    },
+    {
+      "id": "security-cam-parking",
+      "description": "A CCTV view of a parking lot.",
+      "imageUrl": "https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJraW5nJTIwbG90fGVufDB8fHx8MTc2MDY2NjU4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "parking lot"
     }
   ]
 }

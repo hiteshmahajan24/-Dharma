@@ -148,6 +148,14 @@ export const cameraFeeds: CameraFeed[] = [
     detected_objects: ['person', 'bag', 'lockers'],
     sos_active: false,
   },
+  {
+    id: 'cam8',
+    location: 'Parking Area',
+    imageUrlId: 'security-cam-parking',
+    crowd_density: 'Low',
+    detected_objects: ['car', 'person', 'two-wheeler'],
+    sos_active: false,
+  },
 ];
 
 export const crowdData = [
@@ -162,3 +170,5 @@ export const crowdData = [
   { time: '5 PM', density: 85 },
   { time: '6 PM', density: 75 },
 ];
+
+    

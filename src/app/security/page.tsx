@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Image from 'next/image';
@@ -143,14 +144,17 @@ function getDensityClass(density: string) {
   }
 }
 
-const zoneData: Record<string, { path: string; name: string; cameraFeedId: string; textCoords: {x: number, y: number} }> = {
-    'Z1': { path: "M150,10 L250,10 L250,60 L150,60 Z", name: 'Main Gate', cameraFeedId: 'cam1', textCoords: {x: 200, y: 40}},
-    'Z2': { path: "M100,70 L300,70 L300,130 L100,130 Z", name: 'Queue Hall', cameraFeedId: 'cam2', textCoords: {x: 200, y: 105} },
-    'Z3': { path: "M20,140 L80,140 L80,200 L20,200 Z", name: 'Prasad', cameraFeedId: 'cam3', textCoords: {x: 50, y: 175}},
-    'Z4': { path: "M320,140 L380,140 L380,200 L320,200 Z", name: 'Ghat Area', cameraFeedId: 'cam4', textCoords: {x: 350, y: 175} },
-    'Z5': { path: "M100,140 L300,140 L300,200 L100,200 Z", name: 'Assembly Hall', cameraFeedId: 'cam5', textCoords: {x: 200, y: 175}},
-    'Z6': { path: "M150,210 L250,210 L250,260 L150,260 Z", name: 'Sanctum', cameraFeedId: 'cam6', textCoords: {x: 200, y: 240}},
-    'Z7': { path: "M100,270 L300,270 L300,310 L100,310 Z", name: 'Exit Path', cameraFeedId: 'cam7', textCoords: {x: 200, y: 295}},
+const zoneData: Record<string, { path: string; name: string; cameraFeedId: string | null; textCoords: {x: number, y: number} }> = {
+    'boundary': { path: "M5,5 L395,5 L395,315 L5,315 Z", name: 'Boundary Wall', cameraFeedId: null, textCoords: {x: 0, y: 0}},
+    'front-road': { path: "M5,265 L395,265 L395,315 L5,315 Z", name: 'Front Road', cameraFeedId: null, textCoords: {x: 200, y: 290}},
+    'parking': { path: "M10,270 L150,270 L150,310 L10,310 Z", name: 'Parking', cameraFeedId: 'cam8', textCoords: {x: 80, y: 290}},
+    'Z1': { path: "M175,220 L225,220 L225,260 L175,260 Z", name: 'Main Gate', cameraFeedId: 'cam1', textCoords: {x: 200, y: 240}},
+    'Z2': { path: "M100,150 L300,150 L300,210 L100,210 Z", name: 'Queue Hall', cameraFeedId: 'cam2', textCoords: {x: 200, y: 180} },
+    'Z3': { path: "M20,80 L80,80 L80,140 L20,140 Z", name: 'Prasad', cameraFeedId: 'cam3', textCoords: {x: 50, y: 110}},
+    'Z4': { path: "M320,80 L380,80 L380,140 L320,140 Z", name: 'Ghat Area', cameraFeedId: 'cam4', textCoords: {x: 350, y: 110} },
+    'Z5': { path: "M100,80 L300,80 L300,140 L100,140 Z", name: 'Assembly Hall', cameraFeedId: 'cam5', textCoords: {x: 200, y: 110}},
+    'Z6': { path: "M160,20 L240,20 L240,70 L160,70 Z", name: 'Sanctum', cameraFeedId: 'cam6', textCoords: {x: 200, y: 45}},
+    'Z7': { path: "M100,70 L300,70 L300,80 L100,80 Z", name: 'Exit Path', cameraFeedId: 'cam7', textCoords: {x: 200, y: 75}},
 };
 
 
@@ -163,7 +167,8 @@ export default function SecurityDashboardPage() {
   const [selectedZone, setSelectedZone] = useState<string | null>('Z1');
 
   const getZoneFill = (zoneId: string, feed?: CameraFeed) => {
-    if (!feed) return 'fill-muted/20';
+    if (zoneId === 'boundary' || zoneId === 'front-road') return 'fill-muted/20';
+    if (!feed) return 'fill-muted/30';
     if (selectedZone === zoneId) return 'fill-primary/40';
     if (hoveredZone === zoneId) return 'fill-primary/20';
 
@@ -171,12 +176,13 @@ export default function SecurityDashboardPage() {
       case 'High': return 'fill-red-500/30';
       case 'Moderate': return 'fill-yellow-400/30';
       case 'Low': return 'fill-green-500/30';
-      default: return 'fill-muted/20';
+      default: return 'fill-muted/30';
     }
   }
   
   const getZoneStroke = (zoneId: string) => {
     if (selectedZone === zoneId) return 'stroke-primary';
+    if (zoneId === 'boundary') return 'stroke-primary/30'
     return 'stroke-border';
   }
   
@@ -201,17 +207,19 @@ export default function SecurityDashboardPage() {
                    <svg viewBox="0 0 400 320" className="w-full aspect-[4/3] max-h-[500px]">
                         {Object.entries(zoneData).map(([id, zone]) => {
                            const feed = cameraFeeds.find(f => f.id === zone.cameraFeedId);
+                           const isInteractive = !!zone.cameraFeedId;
                            return (
                                 <g key={id}>
                                     <path
                                         d={zone.path}
-                                        className={cn("transition-all duration-200 cursor-pointer", getZoneFill(id, feed), getZoneStroke(id))}
-                                        strokeWidth="1"
-                                        onMouseEnter={() => setHoveredZone(id)}
-                                        onMouseLeave={() => setHoveredZone(null)}
-                                        onClick={() => setSelectedZone(id)}
+                                        className={cn("transition-all duration-200", getZoneFill(id, feed), getZoneStroke(id), isInteractive && "cursor-pointer")}
+                                        strokeWidth={id === 'boundary' ? 4 : 1}
+                                        strokeLinejoin="round"
+                                        onMouseEnter={() => isInteractive && setHoveredZone(id)}
+                                        onMouseLeave={() => isInteractive && setHoveredZone(null)}
+                                        onClick={() => isInteractive && setSelectedZone(id)}
                                     />
-                                    <text 
+                                    {zone.textCoords.x > 0 && <text 
                                       x={zone.textCoords.x} 
                                       y={zone.textCoords.y}
                                       className="text-[10px] font-semibold fill-current text-foreground pointer-events-none"
@@ -219,7 +227,7 @@ export default function SecurityDashboardPage() {
                                       dominantBaseline="middle"
                                     >
                                       {zone.name}
-                                    </text>
+                                    </text>}
                                 </g>
                            )
                         })}
@@ -330,3 +338,5 @@ export default function SecurityDashboardPage() {
     </div>
   );
 }
+
+    
